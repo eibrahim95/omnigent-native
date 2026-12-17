@@ -1,0 +1,29 @@
+# SYNTHETIC (not captured from omnigent): synthetic_design_running_stream.http (the hub-session-01 running-streaming design turn) interrupted as sse_interrupt_plain.http (v0.24.0, 2026-12-13) shows: session.interrupted, response.cancelled, then session.status idle.
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:48:47 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3236512-ec08882b8bb941d6b6e20028a1398083
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 32652c8696e14eb1b61d60e90c717e58
+content-length: 3960
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: response.created
+data: {"sequence_number": null, "type": "response.created", "response": {"id": "resp_00000000000000000000000a", "object": "response", "status": "in_progress"}}
+
+event: response.output_text.delta
+data: {"sequence_number": null, "type": "response.output_text.delta", "delta": "Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork renders the grid, so the pane only forwards resize, input and scrollback. Next I wire selection and copy, then the read-only mode. Porting the pane: the gpui_xterm fork", "message_id": null, "index": null, "final": null}
+
+event: session.interrupted
+data: {"sequence_number": null, "type": "session.interrupted", "data": {"requested_at": 1797173439, "response_id": null}}
+
+event: response.cancelled
+data: {"sequence_number": 10, "type": "response.cancelled", "response": {"id": "resp_00000000000000000000000a", "object": "response", "status": "cancelled", "model": "hello_world", "created_at": 1797173439, "completed_at": null, "output": [], "error": null, "incomplete_details": null}}
+
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "0000000000000000000000000000000a", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+

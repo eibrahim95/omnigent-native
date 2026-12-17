@@ -1,0 +1,10 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7170/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/resources/terminals?order=asc&limit=1000' on a claude-native-ui session (Claude Code TUI running in tmux) (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+# [redacted] metadata.direct_attach_url token= value replaced with REDACTED; content-length recomputed for the redacted body (server sent 635)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 12:13:55 GMT
+server: uvicorn
+content-length: 600
+content-type: application/json
+x-request-id: 2c440a23158c441a8f478c189f7503ac
+
+{"object":"list","data":[{"id":"terminal_claude_main","object":"session.resource","type":"terminal","session_id":"0cf3037401794f24a7f5b0b9201bc6c3","name":"claude:main","metadata":{"terminal_name":"claude","session_key":"main","running":true,"tmux_socket":"/tmp/omnigent-terminal-vu1shlvf/tmux.sock","tmux_target":"main","direct_attach_url":"ws://127.0.0.1:41047/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/resources/terminals/terminal_claude_main/attach?token=REDACTED"},"environment":"env_terminal_claude_main"}],"first_id":"terminal_claude_main","last_id":"terminal_claude_main","has_more":false}

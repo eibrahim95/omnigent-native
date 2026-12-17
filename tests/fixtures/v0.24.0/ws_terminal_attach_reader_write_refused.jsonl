@@ -1,0 +1,2 @@
+# [ran] reader@example.test (READ grant, level 1) attaches WITHOUT read_only (write attach needs LEVEL_OWNER)
+{"t": 46, "dir": "in", "kind": "handshake", "request_headers": {"X-Forwarded-Email": "reader@example.test"}, "status": 403, "reason": "Forbidden", "headers": {"Date": "Tue, 15 Dec 2026 14:31:22 GMT", "Connection": "close", "Content-Length": "0", "Content-Type": "text/plain; charset=utf-8"}, "body": ""}

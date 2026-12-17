@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): GET /v1/sessions/projects of the design once docs-site is a project (id d0c5…), not muted; wire shape of the v0.24.0 capture session_projects_after_promote.http (spec21 notes/research.md).
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+[{"id":"d0c5d0c5d0c5d0c5d0c5d0c5d0c5d0c5","name":"docs-site","icon":null,"muted":false},{"id":"696e6672610000000000000000000000","name":"infra","icon":null,"muted":true},{"id":"6c65646765722d617069000000000000","name":"ledger-api","icon":null,"muted":false},{"id":"6f6d6e6967656e742d6e617469766500","name":"omnigent-native","icon":null,"muted":false}]

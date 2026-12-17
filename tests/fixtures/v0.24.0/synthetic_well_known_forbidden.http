@@ -1,0 +1,8 @@
+# SYNTHETIC (not omnigent; a stand-in gateway, notes/scripts/gateway_stub.py): curl -sS -i http://127.0.0.1:48132/.well-known/omnigent.json (omnigent 0.24.0, SYNTHETIC, not omnigent: gateway_stub.py forbidden, 2026-12-11; notes/scripts)
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Fri, 11 Dec 2026 19:43:51 GMT
+content-type: text/html; charset=utf-8
+content-length: 49
+
+<html><body><h1>403 Forbidden</h1></body></html>

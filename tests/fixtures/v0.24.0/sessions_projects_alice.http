@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions/projects' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:43 GMT
+server: uvicorn
+content-length: 413
+content-type: application/json
+x-request-id: 4afde42bc045477b883ed48fc08b7430
+
+[{"id":"beced0a094d04938a8b83d96885d63af","name":"docs-site","icon":null,"muted":false},{"id":"6ffd9df2e46447b5bd9930fd45a0267e","name":"empty-project","icon":null,"muted":false},{"id":null,"name":"infra","icon":null,"muted":false},{"id":"3fbbad6d159b4fa298265bef1f357245","name":"ledger-api","icon":null,"muted":false},{"id":"c68872fa592241a6834cb3f2840a5c47","name":"omnigent-native","icon":null,"muted":false}]

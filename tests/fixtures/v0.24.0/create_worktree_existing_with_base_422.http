@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7190/v1/sessions' -d '{"agent_id":"<hello_world>","host_id":"<host>","workspace":"/home/user/live/s29/run/workspace/repo","git":{"branch_name":"existing-one","existing_branch":true,"base_branch":"main"}}' (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 422 Unprocessable Entity
+date: Tue, 15 Dec 2026 15:28:10 GMT
+server: uvicorn
+content-length: 263
+content-type: application/json
+x-request-id: 4186f8fdc0b7417c8689ee5d79759b4d
+
+{"detail":[{"type":"value_error","loc":["git"],"msg":"Value error, base_branch cannot be set when existing_branch is true","input":{"branch_name":"existing-one","existing_branch":true,"base_branch":"main"},"url":"https://errors.pydantic.dev/2.14/v/value_error"}]}

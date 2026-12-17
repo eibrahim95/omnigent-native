@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:6877/v1/me (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-10)
+HTTP/1.1 200 OK
+date: Thu, 10 Dec 2026 12:22:05 GMT
+server: uvicorn
+content-length: 35
+content-type: application/json
+x-request-id: a82425e54ae543d7a252cbe96ade9c28
+
+{"user_id":"local","is_admin":true}

@@ -1,0 +1,171 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:7090/v1/sessions/75be84d6437c47c6b21f2c8d6ae955c5/stream' for 200s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 20:20:49 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 2869718-124a1d1979c94adf9843b0cc2cb4b4ee
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 8dbdffe9ded649dea3e286ab8e2c1a0a
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "75be84d6437c47c6b21f2c8d6ae955c5", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-9a30s2q7/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "75be84d6437c47c6b21f2c8d6ae955c5", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "75be84d6437c47c6b21f2c8d6ae955c5", "viewers": []}
+
+
+195
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "6c4d134541654d6c9f071786a1c610f1", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "Document the reconnect rules [turn-6bd66834]"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "75be84d6437c47c6b21f2c8d6ae955c5", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1d2
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_00ddf71871ff441ebf6eaa79", "object": "response", "status": "in_progress", "model": "approval_probe", "created_at": 1797193253, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+75b
+event: response.elicitation_request
+data: {"sequence_number": null, "type": "response.elicitation_request", "elicitation_id": "elicit_6a93df9f16445ab203ef1fcaa148e016", "method": "elicitation/create", "params": {"mode": "form", "message": "Claude wants to call **AskUserQuestion**", "requestedSchema": null, "url": null, "phase": "pre_tool_use", "policy_name": "claude_native_permission", "content_preview": "AskUserQuestion({\"questions\": [{\"question\": \"What should the banner say while the client refetches after a 45 s stall?\", \"header\": \"Banner\", \"multiSelect\": false, \"options\": [{\"label\": \"Reconnecting\u2026\", \"description\": \"Short, matches the web app\"}, {\"label\": \"Resyncing\u2026\", \"description\": \"Says that data is being refetched\"}, {\"label\": \"Connection lost, retrying\u2026\", \"description\": \"Most explicit\"}]}, {\"question\": \"Which sections should mention partial output?\", \"header\": \"Docs\", \"multiSelect\": true, \"options\": [{\"label\": \"Overview\", \"description\": \"One sentence\"}, {\"label\": \"Reconnect rules\"}, {\"label\": \"FAQ\", \"description\": \"With an example\"}]}]})", "target_session_id": null, "tool_name": "AskUserQuestion", "ask_user_question": {"questions": [{"question": "What should the banner say while the client refetches after a 45 s stall?", "options": [{"label": "Reconnecting\u2026", "description": "Short, matches the web app"}, {"label": "Resyncing\u2026", "description": "Says that data is being refetched"}, {"label": "Connection lost, retrying\u2026", "description": "Most explicit"}], "multiSelect": false, "header": "Banner"}, {"question": "Which sections should mention partial output?", "options": [{"label": "Overview", "description": "One sentence"}, {"label": "Reconnect rules"}, {"label": "FAQ", "description": "With an example"}], "multiSelect": true, "header": "Docs"}]}}}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 3, "type": "response.heartbeat", "server_time": "2026-12-13T20:21:08Z", "last_event_seq": 2}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 4, "type": "response.heartbeat", "server_time": "2026-12-13T20:21:23Z", "last_event_seq": 2}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 5, "type": "response.heartbeat", "server_time": "2026-12-13T20:21:38Z", "last_event_seq": 2}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 6, "type": "response.heartbeat", "server_time": "2026-12-13T20:21:53Z", "last_event_seq": 2}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 7, "type": "response.heartbeat", "server_time": "2026-12-13T20:22:08Z", "last_event_seq": 2}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 8, "type": "response.heartbeat", "server_time": "2026-12-13T20:22:23Z", "last_event_seq": 2}
+
+
+d0
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_6a93df9f16445ab203ef1fcaa148e016", "action": "accept", "reason": null}
+
+
+d0
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_6a93df9f16445ab203ef1fcaa148e016", "action": "accept", "reason": null}
+
+
+92
+event: response.heartbeat
+data: {"sequence_number": 9, "type": "response.heartbeat", "server_time": "2026-12-13T20:22:38Z", "last_event_seq": 2}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+93
+event: response.heartbeat
+data: {"sequence_number": 10, "type": "response.heartbeat", "server_time": "2026-12-13T20:22:53Z", "last_event_seq": 2}
+
+
+b7
+event: response.output_text.delta
+data: {"sequence_number": 11, "type": "response.output_text.delta", "delta": "Mock LLM response", "message_id": null, "index": null, "final": null}
+
+
+182
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "21d8239299464d87b28a98c83721e434", "response_id": "resp_00ddf71871ff441ebf6eaa79", "type": "message", "status": "completed", "created_at": 1797193374, "role": "assistant", "content": [{"type": "output_text", "text": "Mock LLM response"}], "model": "approval_probe"}}
+
+
+9e
+event: session.model
+data: {"sequence_number": null, "type": "session.model", "conversation_id": "75be84d6437c47c6b21f2c8d6ae955c5", "model": "gpt-4o-mini"}
+
+
+1a2
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "75be84d6437c47c6b21f2c8d6ae955c5", "context_tokens": 15, "context_window": 128000, "total_cost_usd": 4.5e-06, "cost_hidden": null, "usage_by_model": {"gpt-4o-mini": {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": 4.5e-06}}}
+
+
+2b7
+event: response.completed
+data: {"sequence_number": 12, "type": "response.completed", "response": {"id": "resp_00ddf71871ff441ebf6eaa79", "object": "response", "status": "completed", "model": "approval_probe", "created_at": 1797193374, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 10, "output_tokens": 5, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 15, "context_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "gpt-4o-mini", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "75be84d6437c47c6b21f2c8d6ae955c5", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+d0
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_6a93df9f16445ab203ef1fcaa148e016", "action": "accept", "reason": null}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+

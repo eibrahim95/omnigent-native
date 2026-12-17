@@ -1,0 +1,962 @@
+_version: 1
+app:
+  title: Omnigent
+language:
+  label: اللغة
+theme:
+  label: المظهر
+  system: النظام
+  light: فاتح
+  dark: داكن
+settings:
+  title: الإعدادات
+  back: رجوع
+  general_group: عام
+  general: عام
+  general_description: اضبط سلوك Omnigent العام.
+  terminal_group: الطرفية
+  terminal_clipboard: النسخ من الطرفيات
+  terminal_clipboard_description: تحكّم في النسخ من جلسات هذا الخادم وطرفياته.
+  copy_ask: السؤال قبل النسخ
+  copy_allow: السماح بالنسخ
+  copy_block: حظر النسخ
+  appearance: المظهر
+  appearance_description: اختر شكل Omnigent على هذا الجهاز.
+  theme_group: السمة
+  mode: الوضع
+  mode_description: اتبع النظام، أو اختر الفاتح أو الداكن.
+  terminal_theme: سمة الطرفية
+  terminal_theme_description: استخدم طرفية فاتحة أو داكنة، أو طابق التطبيق.
+  terminal_theme_auto: مطابقة التطبيق
+  chat_defaults_group: إعدادات المحادثة الافتراضية
+  transcript_view: العرض الافتراضي للمحادثة
+  transcript_view_description: افتح المحادثات ذات الطرفية في عرض المحادثة أو الطرفية.
+  transcript_view_chat: المحادثة
+  transcript_view_terminal: الطرفية
+  language_group: اللغة
+  language: لغة التطبيق
+  language_description: لغة قوائم Omnigent وصفحاته.
+  servers: الخوادم
+  servers_description: خوادم Omnigent المحفوظة على هذا الجهاز، وتسجيل دخولك في كل منها.
+  saved_servers: الخوادم المحفوظة
+  connected: متصل
+  switch: تبديل
+  switch_to: "التبديل إلى %{label}"
+  add_server: إضافة خادم
+  new_server: خادم جديد
+  new_server_description: "أدخل عنوان الخادم. يكفي المضيف والمنفذ؛ localhost يستخدم http وغيره https."
+  connect_to_new_server: الاتصال بخادم جديد…
+  not_saved: "لم يُحفظ الإعداد: %{error}"
+menu_bar:
+  file: ملف
+  new_session: جلسة جديدة
+  new_window: نافذة جديدة
+  new_window_on_different_server: نافذة جديدة على خادم آخر…
+  new_terminal: طرفية جديدة
+  settings: الإعدادات…
+  close: إغلاق
+  close_window: إغلاق النافذة
+  quit: إنهاء Omnigent
+  edit: تحرير
+  undo: تراجع
+  redo: إعادة
+  cut: قص
+  copy: نسخ
+  paste: لصق
+  delete: حذف
+  select_all: تحديد الكل
+  view: عرض
+  reload: إعادة التحميل
+  toggle_full_screen: تبديل ملء الشاشة
+  go: انتقال
+  back: رجوع
+  forward: تقدم
+  previous_tab: اللسان السابق
+  next_tab: اللسان التالي
+  session: الجلسة
+  pin_session: تثبيت الجلسة
+  archive_session: أرشفة الجلسة
+  server: الخادم
+  change_server: تغيير الخادم…
+  sign_out_of_server: تسجيل الخروج من الخادم
+  window: نافذة
+  minimize: تصغير
+  zoom: تكبير
+  help: مساعدة
+  check_for_updates: التحقق من وجود تحديثات…
+  about: حول Omnigent
+profile_menu:
+  recents: الأخيرة
+  sign_out: تسجيل الخروج من %{server}
+  open: "\u200F%{name}. الخادم: %{description}. افتح قائمة الملف الشخصي"
+compatibility:
+  warning_version: "تحذير: يعمل هذا الخادم بالإصدار %{reported}،\nوهذا التطبيق مبني للإصدار %{supported}.\nقد لا تعمل بعض الميزات."
+  warning_features: "تحذير: ميزات هذا الخادم تختلف عن الإصدار %{supported}،\nوهو الإصدار الذي بُني له هذا التطبيق.\nقد لا تعمل بعض الميزات."
+  warning_version_and_features: "تحذير: يعمل هذا الخادم بالإصدار %{reported} بميزات مختلفة،\nوهذا التطبيق مبني للإصدار %{supported}.\nقد لا تعمل بعض الميزات."
+  summary_version: "الإصدار %{reported} (التطبيق مبني للإصدار %{supported})"
+  summary_features: "ميزات مختلفة (التطبيق مبني للإصدار %{supported})"
+  summary_version_and_features: "الإصدار %{reported} بميزات مختلفة (التطبيق مبني للإصدار %{supported})"
+connect:
+  subtitle: اتصل بخادم Omnigent.
+  subtitle_window_only: "اربط هذه النافذة بخادم آخر.\nالعنوان لهذه النافذة فقط ولا يُحفظ."
+  url_label: عنوان الخادم
+  connect: اتصال
+  connecting: جارٍ الاتصال…
+  authenticating: جارٍ المصادقة…
+  cancel_sign_in: إلغاء تسجيل الدخول
+  cancel_connection: إلغاء الاتصال
+  invalid_url: أدخل عنوان خادم، مثل http://localhost:6767.
+  unsupported_scheme: "البروتوكول %{scheme} غير مدعوم. استخدم http أو https."
+  plain_http_remote: "تحذير: HTTP غير مشفّر لخادم بعيد. اضغط «اتصال» مجددًا."
+  refused: رُفض الاتصال. تأكد أن الخادم يعمل.
+  host_not_found: الخادم غير موجود. تحقق من العنوان.
+  timed_out: لم يرد الخادم في الوقت المحدد.
+  tls: فشل الاتصال الآمن.
+  unreachable: تعذّر الاتصال بالخادم.
+  http_status: "ردّ الخادم: %{status}"
+  not_omnigent: هذا العنوان لا يستجيب كخادم Omnigent.
+  header_without_identity: "لا يعرف %{server} هويتك، إذ لا وكيل موثوق أمامه.\nاطلب من مسؤوله وضعه خلف وكيل موثوق، ثم اضغط «اتصال»."
+  undiscovered: "تعذّر معرفة طريقة الدخول إلى %{server}.\nتأكد أنه يشغّل Omnigent 0.24.0 ثم اضغط «اتصال»."
+  unsupported_auth_mode: "لا يدعم التطبيق طريقة الدخول إلى %{server}."
+  needs_setup: "لا يوجد حساب مسؤول على هذا الخادم بعد.\nأنشئه من واجهة الويب للخادم، ثم اتصل مجددًا."
+  not_saved: "تم الاتصال، لكن لم يُحفظ الخادم: %{error}"
+  sign_in_ended: "أنهى %{server} جلستك.\nاضغط «اتصال» لتسجيل الدخول مجددًا."
+  sign_in_expired: "انتهت صلاحية دخولك إلى %{server}.\nاضغط «اتصال» للدخول مجددًا."
+  grant_not_removed: "تعذّر حذف الدخول القديم من سلسلة مفاتيح النظام:\n%{error}"
+  sign_out_unfinished: "تعذّر إكمال الخروج من %{server}،\nوقد يبقى دخوله المحفوظ صالحًا.\nاتصل ثم اخرج مجددًا."
+  sign_out_not_revoked: "خرجت من %{server} على هذا الجهاز،\nلكن الخادم لم يؤكد إلغاء الدخول."
+  server_unreachable: تعذّر الوصول إلى الخادم — جارٍ إعادة الاتصال…
+  browser_sign_in_needed: "سجّل الدخول إلى %{server} للمتابعة.\nاضغط «اتصال» لفتح المتصفح."
+  browser_sign_in_failed: "تعذّر تسجيل الدخول إلى %{server}.\nاضغط «اتصال» للمحاولة مجددًا."
+  browser_sign_in_cancelled: أُلغي تسجيل الدخول
+  browser_sign_in_timed_out: "انتهت مهلة تسجيل الدخول إلى %{server}.\nاضغط «اتصال» للمحاولة مجددًا."
+  browser_sign_in_refused: "تعذّر تسجيل الدخول إلى %{server}:\n%{reason}"
+  browser_unavailable: "تعذّر فتح المتصفح لتسجيل الدخول إلى %{server}."
+  browser_session_rejected: "لم يقبل %{server} الجلسة.\nاضغط «اتصال» لتسجيل الدخول مجددًا في المتصفح."
+  browser_unreachable: "تعذّر الوصول إلى %{server}.\nتحقق من اتصالك وحاول مجددًا."
+  named_server: "\u200F%{name} (%{host})"
+  recent_servers: الخوادم الأخيرة
+  connect_to_recent: "اتصل بالخادم الأخير %{label}"
+  copy_url: نسخ العنوان
+  copied: تم النسخ
+  copy_recent: "نسخ عنوان الخادم الأخير %{label}"
+  copied_recent: "تم نسخ عنوان الخادم الأخير %{label}"
+sign_in:
+  heading: تسجيل الدخول
+  welcome: مرحبًا بك في Omnigent.
+  username: اسم المستخدم
+  username_hint: "في التثبيت الجديد، اسم المستخدم هو اسم دخولك إلى الجهاز\n(ناتج الأمر `whoami`)، ما لم يحدد المسؤول اسمًا آخر."
+  password: كلمة المرور
+  sign_in: تسجيل الدخول
+  signing_in: جارٍ تسجيل الدخول…
+  first_admin: "في التثبيت الجديد تضع كلمة مرور المسؤول الأول بنفسك،\nولا تُنشأ أي بيانات دخول تلقائيًا. الخادم الجديد كليًا\nيعرض نموذج إنشاء المسؤول بدل هذا النموذج،\nويمكن ضبط كلمة المرور مسبقًا عبر\n`OMNIGENT_ACCOUNTS_INIT_ADMIN_PASSWORD`"
+  change_server: تغيير الخادم…
+  keychain_unread: "تعذّرت قراءة دخولك المحفوظ من سلسلة مفاتيح النظام.\nسجّل الدخول مجددًا."
+  keychain_not_kept: "سلسلة مفاتيح النظام غير متاحة أو رُفض الوصول إليها.\nلا يستطيع Omnigent حفظ دخولك بعد إعادة التشغيل،\nلذا ستُطالب بتسجيل الدخول مجددًا بعد الإغلاق."
+  not_saved: "تم الدخول، لكن لم يُحفظ الخادم: %{error}"
+  not_accepted: لم يقبل الخادم تسجيل الدخول. حاول مجددًا.
+  not_renewed: "تعذّر تجديد دخولك إلى %{server}.\nسجّل الدخول مجددًا."
+  expired: "انتهت صلاحية دخولك إلى %{server}.\nسجّل الدخول مجددًا."
+sidebar:
+  close: إغلاق الشريط الجانبي
+  open: فتح الشريط الجانبي
+  collapse: طي الشريط الجانبي
+  search: بحث
+  new_session: جلسة جديدة
+  inbox: صندوق الوارد
+  inbox_waiting_one: عنصر واحد بانتظارك في صندوق الوارد
+  inbox_waiting_other: "\u200F%{count} عناصر بانتظارك في صندوق الوارد"
+  settings: الإعدادات
+  local_user: المستخدم المحلي
+  home: الرئيسية
+notifications:
+  asks_for_input: الوكيل يطلب إدخالك.
+  finished: أنهى الوكيل عمله وهو جاهز لإدخالك.
+inbox:
+  title: صندوق الوارد
+  approvals_one: موافقة واحدة
+  approvals_other: "\u200F%{count} موافقات"
+  unread: "\u200F%{count} غير مقروءة"
+  tab_all: الكل
+  tab_unread: غير المقروءة
+  tab_awaiting: بانتظار الرد
+  kind_approval: مطلوب موافقة
+  kind_question: سؤال
+  kind_done: تمّ
+  kind_error: خطأ
+  preview: "\u200F— %{preview}"
+  group_just_now: الآن
+  group_earlier_today: في وقت سابق اليوم
+  group_yesterday: أمس
+  group_this_week: هذا الأسبوع
+  group_older: أقدم
+  empty_all_title: لا شيء بانتظارك
+  empty_all_body: ستظهر هنا ردود الوكلاء وطلباتهم.
+  empty_unread_title: لقد اطّلعت على كل شيء
+  empty_unread_body: ستظهر هنا ردود الوكلاء الجديدة.
+  empty_awaiting_title: لا موافقات بانتظارك
+  empty_awaiting_body: ستظهر هنا طلبات الوكلاء.
+  loading: جارٍ تحميل صندوق الوارد…
+  checking: جارٍ فحص بقية الجلسات…
+  failed_one: تعذّر تحميل عناصر جلسة واحدة.
+  failed_other: "تعذّر تحميل عناصر \u200F%{count} جلسات."
+  retry: إعادة المحاولة
+sessions:
+  pinned: المثبتة
+  projects: المشاريع
+  sessions: الجلسات
+  filter: تجميع الجلسات وترتيبها وتصفيتها
+  no_projects: لا توجد مشاريع
+  no_sessions: لا توجد جلسات
+  folder_empty: لا توجد جلسات. ابدأ جلسة جديدة.
+  loading_sessions: جارٍ تحميل الجلسات…
+  loading: جارٍ التحميل…
+  failed_to_load: "تعذّر التحميل: %{message}"
+  retry: إعادة المحاولة
+  load_more: تحميل المزيد
+  show_more: عرض المزيد
+  some_failed: تعذّر تحميل بعض الجلسات.
+  untitled: جلسة جديدة
+  shared_with_others: مشتركة مع آخرين
+  shared_with_you: مشتركة معك
+  muted: مكتومة
+  status_running: الجلسة قيد التشغيل
+  status_failed: آخر رسالة خطأ
+  status_background: تعمل في الخلفية
+  new_messages: رسائل جديدة
+  needs_response: تحتاج ردًا
+  may_need_input: قد تحتاج إدخالًا
+  waiting_requests_one: طلب موافقة واحد بانتظارك
+  waiting_requests_other: "طلبات موافقة بانتظارك: %{count}"
+  waiting_terminal_prompt: قد تحتاج ردك في طرفية الوكيل
+  waiting_terminal: "بانتظارك في طرفية الوكيل (%{reason})"
+  shared: مشتركة معي
+  filter_grouping: التجميع
+  filter_display: العرض
+  filter_ordering: الترتيب
+  filter_show: إظهار
+  show_harness: الحاضنة
+  show_project: المشروع
+  show_updated: آخر تحديث
+  show_environment: البيئة
+  show_repo: المستودع
+  show_branch: الفرع
+  branch: "الفرع: %{branch}"
+  grouping_default: افتراضي
+  ordering_updated: آخر تحديث
+  display_all: كل الجلسات
+  display_mine: جلساتي
+  display_shared: مشتركة معي
+  display_archived: الجلسات المؤرشفة
+  no_archived: لا توجد جلسات مؤرشفة
+  project_actions: إجراءات المشروع %{name}
+  new_session_in: جلسة جديدة في %{name}
+  new_session_in_project: جلسة جديدة في المشروع
+  mute_project: كتم المشروع
+  unmute_project: إلغاء كتم المشروع
+  mute_project_failed: تعذّر كتم المشروع.
+  unmute_project_failed: تعذّر إلغاء كتم المشروع.
+  actions: إجراءات المحادثة
+  pin: تثبيت
+  pin_conversation: تثبيت المحادثة
+  archive: أرشفة
+  archive_conversation: أرشفة المحادثة
+  open_in_new_window: فتح في نافذة جديدة
+  window_failed: تعذّر فتح نافذة جديدة
+  mute: كتم
+  unmute: إلغاء الكتم
+  muted_with_project: مكتومة مع المشروع
+  stop_session: إيقاف الجلسة
+  stop_not_owner: لا يوقف هذه الجلسة إلا مالكها
+  stop_title: إيقاف الجلسة؟
+  stop_body: "يُنهي هذا الإجراء الجلسة الجارية لـ\n\u200F%{session}\nتبقى سجلات المحادثات محفوظة."
+  stop_body_host: "يُنهي هذا الإجراء الجلسة الجارية لـ\n\u200F%{session}\nويوقف مشغّلها والمحادثات الجانبية العاملة عليه.\nتبقى سجلات المحادثات محفوظة."
+  stop_cancel: إلغاء
+  stop_failed: "تعذّر إيقاف الجلسة:\n%{reason}"
+  stop_no_answer: تعذّر الاتصال بالخادم
+  still_saving: ما زال الحفظ جاريًا. حاول مجددًا بعد لحظة.
+  mute_failed: تعذّر كتم الجلسة.
+  unmute_failed: تعذّر إلغاء كتم الجلسة.
+  mark_as_unread: تعليم كغير مقروءة
+  mark_as_read: تعليم كمقروءة
+  marked_as_unread: عُلّمت كغير مقروءة
+  marked_as_read: عُلّمت كمقروءة
+  unmute_to_mark_unread: ألغِ كتم الجلسة لتعليمها كغير مقروءة.
+search:
+  label: لوحة الأوامر
+  placeholder: ابحث في الجلسات أو نفّذ أمرًا
+  recent: الجلسات
+  sessions: الجلسات
+  in_messages: في الرسائل
+  searching: جارٍ البحث…
+  no_results: لا توجد نتائج
+  failed: تعذّر تحميل الجلسات.
+  more_failed: تعذّر تحميل المزيد من الجلسات.
+  retry: إعادة المحاولة
+  archived: مؤرشفة
+  other: أخرى
+  show_more: عرض المزيد
+  loading: جارٍ التحميل…
+landing:
+  heading: ماذا سنبني؟
+new_session:
+  sandbox:
+    unnamed: بيئة معزولة جديدة
+    named: "بيئة %{name} المعزولة"
+    cloud: السحابة
+    host_label: "المضيف: %{host}"
+    repository: المستودع
+    repositories: "\u200F%{count} مستودعات"
+    chip_label: "مستودعات البيئة المعزولة: %{repos}"
+    none_selected: لا شيء محدد
+    heading: المستودعات (اختياري)
+    url_placeholder: https://github.com/org/repo
+    url_label: رابط المستودع
+    add: إضافة
+    branch_placeholder: الفرع الافتراضي
+    branch_label: "فرع %{name}"
+    remove: "إزالة %{name}"
+    help_one: يُنسخ عند البدء ليكون مجلد العمل. اتركه فارغًا لمساحة فارغة.
+    help_many: تُنسخ المستودعات عند البدء جنبًا إلى جنب. اتركها فارغة لمساحة فارغة.
+    duplicate: هذا المستودع محدد بالفعل. امسح الرابط للمتابعة.
+    too_long: يجب ألا يتجاوز الرابط والفرع معًا ٢٥٦ حرفًا.
+    invalid_url: أدخل رابط HTTPS أو SSH ينتهي باسم مستودع.
+    invalid_branch: أدخل اسم فرع صالحًا أو اتركه فارغًا.
+    blocked_too_many_one: هذا المزوّد ينسخ مستودعًا واحدًا فقط، أزل الزائد
+    blocked_too_many: "هذا المزوّد ينسخ %{count} مستودعات على الأكثر، أزل الزائد"
+    blocked_pending: أكمل رابط المستودع أو امسحه قبل البدء
+    blocked_branch: الرجاء إدخال فرع مستودع صالح
+    blocked_url: الرجاء إدخال رابط مستودع صالح
+  placeholder: صِف مهمة لبدء جلسة جديدة…
+  placeholder_project: ابدأ جلسة جديدة في %{project}
+  start: بدء الجلسة
+  blocked_host_unavailable: المضيف المحدد غير متاح. أعد توصيله أو اختر مضيفًا آخر.
+  blocked_choose_host: يُرجى اختيار مضيف ومجلد عمل
+  blocked_enter_message: اكتب رسالة للبدء
+  host_label: "المضيف: %{host}، %{status}"
+  host_online: متصل
+  host_offline: غير متصل
+  no_host_selected: لم يُحدَّد مضيف
+  this_machine: هذا الجهاز
+  host_offline_title: "\u200F%{name} — %{status}"
+  my_machines: أجهزتي
+  no_hosts_connected: لا توجد مضيفات متصلة بعد.
+  no_hosts_online: لا توجد مضيفات متصلة.
+  offline_hosts: "المضيفات غير المتصلة (%{count})"
+  show_more_hosts: "عرض المزيد (%{count} متبقية)"
+  connect_new_host: توصيل مضيف جديد
+  connect_host_title: توصيل مضيف
+  connect_host_hint: "شغّل هذا على الجهاز الذي تريده، ثم اختره من قائمة المضيفين:"
+  connect_host_copy: نسخ الأمر
+  connect_host_copied: تم النسخ
+  hosts_failed: تعذّر تحميل المضيفات.
+  agents_heading: الوكلاء
+  no_agents: لا وكلاء
+  no_agents_title: لا يتوفر وكلاء هنا.
+  no_agents_detail: يحدّ هذا النشر من الوكلاء المعروضين في الجلسة الجديدة.
+  agents_failed_title: تعذّر تحميل الوكلاء.
+  agents_failed_detail: تحقّق من اتصالك وحاول مجددًا.
+  other_agents: غير ذلك...
+  loading_agents: جارٍ تحميل الوكلاء
+  effort:
+    none: بلا
+    minimal: أدنى
+    low: منخفض
+    medium: متوسط
+    high: مرتفع
+    xhigh: مرتفع جدًا
+    max: أقصى
+  sdk:
+    heading: حزمة SDK للوكيل
+    auto_hint: يختار التوجيه الذكي بيئة التشغيل والنموذج لكل مهمة
+  harness:
+    effort_heading: الجهد
+    thinking_level: مستوى التفكير
+    heading: بيئات التشغيل
+    default: الافتراضي
+    edit: تعديل
+    other_named: "غير ذلك... (%{name})"
+    models: النماذج
+    loading_models: جارٍ تحميل النماذج…
+    models_unavailable: النماذج غير متاحة
+    smart_routing: التوجيه الذكي
+    smart_routing_hint: بيئة التشغيل + النموذج
+    badge_needs_setup: يحتاج إلى إعداد
+    badge_binary_missing: البرنامج غير مثبت
+    badge_needs_auth: يحتاج إلى تسجيل الدخول
+    badge_outdated: قديم
+    badge_not_responding: لا يستجيب
+    badge_needs_tmux: يحتاج إلى tmux
+  agent:
+    polly_blurb: برمجة متعددة الوكلاء
+    debby_blurb: نقاش متعدد الوكلاء
+  workspace_label: "مجلد العمل: %{path}"
+  workspace_not_selected: غير محدد
+  workspace_tooltip_none: لم يُحدَّد مجلد العمل
+  recents: الأخيرة
+  open_folder: فتح مجلد
+  worktree:
+    none: لا شيء
+    no_worktree: بلا شجرة عمل
+    choose: اختر شجرة عمل
+    heading: أشجار العمل
+    new: جديدة
+    name_placeholder: feature/my-branch
+    generate: توليد اسم فرع فريد
+    base_placeholder: الفرع الأساس (الحالي افتراضيًا)
+    base: الفرع الأساس
+    existing: استخدام فرع موجود
+    use: "استخدام شجرة العمل %{name}"
+    unavailable_non_git: اختر مجلد عمل في Git لاستخدام أشجار العمل
+    unavailable: أشجار العمل غير متاحة لهذا المجلد.
+    host_offline: أشجار العمل غير متاحة والمضيف غير متصل.
+    loading: جارٍ تحميل حالة شجرة العمل
+    new_branch: "فرع شجرة عمل جديد: %{branch}"
+    new_generated: "فرع شجرة عمل جديد مولَّد تلقائيًا: %{branch}"
+    existing_branch: "فرع موجود في شجرة عمل جديدة: %{branch}"
+    existing_worktree: "فرع شجرة عمل موجودة: %{branch}"
+    existing_detached: "شجرة عمل منفصلة موجودة: %{path}"
+    create_or_select: أنشئ شجرة عمل أو اخترها
+    create_from_main: "أنشئ شجرة عمل أو اخترها من فرع المستودع الرئيسي: %{branch}"
+    create_from_main_plain: أنشئ شجرة عمل أو اخترها من المستودع الرئيسي
+    create_from_detached: أنشئ شجرة عمل أو اخترها من المستودع الرئيسي المنفصل
+    detached_head: HEAD منفصل
+    checked_out: مسحوب
+    detached: منفصل
+    age_now: الآن
+    age_minutes: "\u200F%{count} د"
+    age_hours: "\u200F%{count} س"
+    age_days: "\u200F%{count} ي"
+    age_weeks: "\u200F%{count} أ"
+    age_months: "\u200F%{count} ش"
+    age_years: "\u200F%{count} سنة"
+    age_unknown: غير معروف
+  folder:
+    title: اختيار مجلد العمل
+    description: اختر مجلدًا للجلسة الجديدة.
+    up: مستوى واحد لأعلى
+    new_folder: مجلد جديد
+    show_hidden: إظهار الملفات المخفية
+    hide_hidden: إخفاء الملفات المخفية
+    sort_by_date: الترتيب حسب تاريخ التعديل
+    sort_by_name: الترتيب حسب الاسم
+    refresh: تحديث
+    close: إغلاق
+    search: ابحث أو اكتب مسارًا
+    loading: جارٍ تحميل المجلد…
+    empty: (مجلد فارغ)
+    no_match: لا توجد عناصر مطابقة
+    missing: "\u200F%{path} غير موجود على هذا المضيف (أو ليس مجلدًا)."
+    missing_home: هذا المجلد غير موجود على هذا المضيف (أو ليس مجلدًا).
+    failed: "تعذّر سرد المجلد (HTTP %{status})."
+    truncated: العناصر أكثر من أن تُسرد كلها — اكتب مسارًا أعلاه للانتقال إليه مباشرة.
+    cancel: إلغاء
+    confirm: تأكيد
+    confirm_title: "تأكيد المجلد: %{name}"
+  starting: جارٍ بدء الجلسة
+  unconfirmed: لم يؤكد الخادم هذه الجلسة بعد. قد تبدأ لاحقًا.
+  discard: تجاهل
+  create_failed: "تعذّر إنشاء الجلسة (HTTP %{status})."
+about:
+  back: رجوع
+  app: "تطبيق Omnigent لـ %{platform}"
+  version: الإصدار
+# GPUI Kit's own strings. It does not translate them to Arabic itself.
+composer:
+  placeholder: أرسل رسالة…
+  placeholder_working: أرسل متابعة (تنتظر دورها) — Esc للإيقاف
+  placeholder_waiting: أجب عن الطلب المعلّق أعلاه للمتابعة
+  placeholder_read_only: لديك صلاحية القراءة فقط في هذه الجلسة
+  placeholder_closed: جلسة الوكيل الفرعي هذه مغلقة
+  placeholder_sub_agent: الوكلاء الفرعيون في Claude Code للقراءة فقط
+  input_label: راسل الوكيل
+  add: إضافة
+  send: إرسال
+  interrupt: مقاطعة
+  configure: إعداد الجلسة
+  models: النماذج
+  model_pending: تغيير النموذج معلّق
+  model_current: "\u200F%{model} (الحالي)"
+  host_online: "المضيف %{host}، متصل"
+  host_offline: "المضيف %{host}، غير متصل"
+  host_unknown: "المضيف %{host}، حالته غير معروفة"
+  no_host: لا مضيف مرتبط
+  workspace: "مجلد العمل: %{path}"
+  no_workspace: لا مجلد عمل
+  no_workspace_label: "مجلد العمل: غير محدد"
+  worktree: "شجرة العمل: %{branch}"
+  send_failed: حدث خطأ ما
+  runner_unavailable: مشغّل الجلسة غير متصل بالخادم.
+  runner_unavailable_detail: لم يتصل المشغّل في الوقت المحدد. حاول مجددًا.
+  retry: إعادة المحاولة
+  denied: منعت سياسة هذه الرسالة.
+  files_and_images: ملفات وصور
+  remove_attachment: "إزالة %{name}"
+  attachment_meta: "\u200F%{ext} · %{size}"
+  drop_files: أفلِت الملفات هنا
+  unsupported_attachment: "\u200F\"%{name}\" غير مدعوم كمرفق."
+  attachment_too_large: "\u200F\"%{name}\" أكبر من الحد (%{limit} م.ب)."
+  image_files: ملفات الصور
+  pdf_files: ملفات PDF
+  text_files: الملفات النصية
+  files: الملفات
+  no_answer: تعذّر الاتصال بالخادم
+  remove: إزالة
+  retry_upload: "أعد رفع %{name}"
+  queue_label: الرسائل المنتظرة
+  queue_edit: عدّل الرسالة المنتظرة
+  queue_send_now: أرسل الآن
+  queue_send_now_label: أرسل الرسالة المنتظرة الآن
+  queue_retry: أعد المحاولة
+  queue_retry_label: أعد محاولة إرسال الرسالة المنتظرة
+  queue_remove: أزل الرسالة المنتظرة
+  queue_failed: تعذّر الإرسال
+  remove_failed_upload: "أزل الرفع الفاشل %{name}"
+  unnamed_file: ملف
+  size_b: "\u200F%{size} بايت"
+  size_kb: "\u200F%{size} ك.ب"
+  size_mb: "\u200F%{size} م.ب"
+  read_failed: "تعذّرت قراءة %{name}"
+transcript:
+  sandbox:
+    provisioning: جارٍ تجهيز البيئة المعزولة…
+    cloning: جارٍ نسخ المستودع…
+    starting: جارٍ الاتصال بالمضيف…
+    connecting: جارٍ تشغيل الوكيل…
+    hint: يجري إعداد بيئتك المعزولة، قد يستغرق ذلك دقيقة.
+    failed: فشل تشغيل البيئة المعزولة
+    not_delivered: لم تُسلَّم
+    copy_to_new: انسخ الرسالة إلى جلسة جديدة
+    files_missing: "تعذّر نسخ %{files}. أرفقها مجددًا قبل الإرسال."
+  loading: جارٍ تحميل المحادثة…
+  attachment: مرفق
+  attached_image: صورة مرفقة
+  unavailable_image: صورة غير متاحة
+  loading_earlier: جارٍ تحميل الرسائل السابقة…
+  load_failed: تعذّر تحميل هذه المحادثة
+  not_found: المحادثة غير موجودة
+  load_failed_detail: "تعذّر تحميل %{id}: %{message}"
+  try_again: حاول مرة أخرى
+  stream_unavailable: الاتصال المباشر بالمساعد غير متاح
+  stream_unavailable_detail: أعد تحميل الصفحة لإعادة الاتصال.
+  stream_refused: البث المباشر غير متاح (%{status})
+  notice_message: الرسالة
+  dismiss_error: إغلاق رسالة الخطأ
+  turn_error: "واجه %{agent} خطأً خلال هذا الدور."
+  error_unknown: "حدث خطأ ما"
+  error_notice: "تنبيه"
+  error_try_this: "جرّب هذا: %{step}"
+  failure:
+    required_terminal_exited: "خرجت طرفية الوكيل على غير المتوقع، فلا يمكن متابعة الجلسة."
+    terminal_launch_failed: "تعذّر تشغيل طرفية الوكيل على المضيف."
+    runner_error: "حدث خطأ أثناء تجهيز الدور على المضيف."
+    runner_disconnected: "انقطع الاتصال بالمضيف على غير المتوقع."
+    session_recovery_failed: "فشل الاستئناف التلقائي. أرسل رسالة جديدة للمتابعة."
+    runner_unavailable: "مشغّل الجلسة غير متصل بالخادم."
+    connection_error: "انقطع الاتصال بالوكيل في منتصف الدور؛ إعادة المحاولة تتابع الدور عادةً."
+    context_length_exceeded: "تجاوزت المحادثة نافذة سياق النموذج."
+    output_limit_exceeded: "بلغ ردّ النموذج أقصى طول للمخرجات فقُطع."
+    executor_error: "واجهت بيئة تشغيل الوكيل خطأً أثناء تنفيذ الدور."
+    workspace_missing: "مساحة عمل الجلسة لم تعد موجودة على المضيف."
+    session_agent_missing: "هذا الوكيل لم يعد موجودًا. انسخ هذه الجلسة إلى وكيل آخر للمتابعة."
+    codex_thread_reset: "واجه Codex خطأً في إعادة تحميل المحادثة السابقة، فبدأ سلسلة جديدة."
+    codex_turn_error: "واجه Codex خطأً خلال هذا الدور."
+    databricks_sign_in_pending: "الوكيل ينتظر تسجيل الدخول إلى Databricks."
+    agent_startup_pending: "ما زال الوكيل يبدأ في طرفية الجلسة."
+    databricks_sign_in_completed: "اكتمل تسجيل الدخول إلى Databricks والوكيل جاهز."
+    codex_thread_not_started: "توقّف Codex قبل أن يبدأ، فلم يُنفَّذ هذا الدور."
+    native_turn_error: "واجه الوكيل خطأً خلال هذا الدور."
+    native_prompt_not_recorded: "لم تُسلَّم الرسالة. حاول إرسالها مرة أخرى."
+    rate_limit_exceeded: "بلغ النموذج حدّ المعدل. يمكنك إعادة محاولة هذا الدور."
+    transient_upstream_error: "واجهت خدمة النموذج خطأً مؤقتًا في منتصف الرد؛ إعادة المحاولة تتابع الدور عادةً."
+    budget_exhausted: "رفضت بوابة الذكاء الاصطناعي هذا الدور لأن ميزانية الإنفاق أو حدّ الاستخدام قد نفد. تواصل مع مسؤول لرفعه، أو استخدم ميزانية أخرى."
+    codex_compaction_model_failed: "تعذّر على Codex ضغط المحادثة على النموذج السابق، فلم يُنفَّذ هذا الدور."
+    codex_provider_auth_failed: "تعذّر على Codex الحصول على رمز من أمر تسجيل الدخول لمزوّد النموذج على المضيف."
+    host_disk_full: "قرص المضيف ممتلئ، فلا يستطيع الوكيل حفظ المحادثة."
+  copy_error: نسخ رسالة الخطأ
+  error_copied: تم نسخ رسالة الخطأ
+  start_new_chat: ابدأ محادثة جديدة
+  empty_heading: على ماذا سنعمل؟
+  empty_hint: أرسل رسالة للبدء.
+  code: شيفرة
+  copy_message: نسخ
+  copied: تم النسخ
+  fork_here: تفرّع من هنا
+  copy_link: نسخ الرابط
+  edit_resend: تعديل وإعادة الإرسال
+  time: "\u200F%{hour}:%{minute} %{period}"
+  am: ص
+  pm: م
+  day: "\u200F%{day} %{month}"
+  day_year: "\u200F%{day} %{month} %{year}"
+  day_time: "\u200F%{day}، %{time}"
+  months:
+    "1": يناير
+    "2": فبراير
+    "3": مارس
+    "4": أبريل
+    "5": مايو
+    "6": يونيو
+    "7": يوليو
+    "8": أغسطس
+    "9": سبتمبر
+    "10": أكتوبر
+    "11": نوفمبر
+    "12": ديسمبر
+  copy_code: نسخ الشيفرة
+  wrap_toggle: تبديل التفاف الأسطر
+  wrap_disable: إيقاف التفاف الأسطر
+  wrap_enable: تفعيل التفاف الأسطر
+  download_file: تنزيل الملف
+  download_failed: "تعذّر حفظ الملف: %{error}"
+  image_download_failed: تعذّر التنزيل
+  zoom_image: "تكبير الصورة: %{name}"
+  download_image: "تنزيل الصورة: %{name}"
+  download: تنزيل
+  zoom_out: تصغير
+  zoom_in: تكبير
+  reset_zoom: إعادة ضبط التكبير
+  zoom_percent: "\u200F%{percent}%"
+  close: إغلاق
+  open_in_shell: فتح في صدفة جديدة
+  task: مهمة
+  image_blocked: "[صورة محجوبة: %{alt}]"
+  system: "النظام:"
+  system_note:
+    interrupted: تمت المقاطعة
+    tool: الأداة
+    sub_agent: الوكيل الفرعي
+    client_tool: أداة العميل
+    task_completed: "اكتملت %{kind} %{id}"
+    task_failed: "فشلت %{kind} %{id}"
+    task_cancelled: "أُلغيت %{kind} %{id}"
+    background_completed: اكتملت مهمة في الخلفية
+    background_failed: فشلت مهمة في الخلفية
+    background_cancelled: أُلغيت مهمة في الخلفية
+    background_finished: انتهت مهمة في الخلفية
+    timer_fired: "انطلق المؤقت %{id}"
+    terminal_idle: "الطرفية %{id} خاملة"
+  worked_for: "عمل لمدة %{duration}"
+  interrupted: تمت المقاطعة
+  worked: عمل
+  milliseconds: "\u200F%{count} م.ث"
+  seconds: "\u200F%{count} ث"
+  minutes: "\u200F%{minutes} د"
+  minutes_seconds: "\u200F%{minutes} د %{seconds} ث"
+  hours: "\u200F%{hours} س"
+  hours_minutes: "\u200F%{hours} س %{minutes} د"
+  run_separator: "، "
+  run_shell_one: "نفّذ أوامر الطرفية: %{count}"
+  run_shell_other: "نفّذ أوامر الطرفية: %{count}"
+  run_list_one: "عرض المجلدات: %{count}"
+  run_list_other: "عرض المجلدات: %{count}"
+  run_read_one: "قرأ الملفات: %{count}"
+  run_read_other: "قرأ الملفات: %{count}"
+  run_edit_one: "عدّل الملفات: %{count}"
+  run_edit_other: "عدّل الملفات: %{count}"
+  run_search_one: "نفّذ عمليات البحث: %{count}"
+  run_search_other: "نفّذ عمليات البحث: %{count}"
+  called_other_one: "استدعى أدوات أخرى: %{count}"
+  called_other_other: "استدعى أدوات أخرى: %{count}"
+  called_tools_one: "استدعى الأدوات: %{count}"
+  called_tools_other: "استدعى الأدوات: %{count}"
+  more_lines_one: "أسطر إضافية: %{count}"
+  more_lines_other: "أسطر إضافية: %{count}"
+  tool:
+    view: عرض استدعاء الأداة
+    fields: الحقول
+    raw: الخام
+    input: المدخلات
+    result: النتيجة
+    copy_input: نسخ المدخلات
+    copy_result: نسخ النتيجة
+    command: الأمر
+    output: المخرجات
+    copy_command: نسخ الأمر
+    copy_output: نسخ المخرجات
+    copied: تم النسخ
+    wrap_disable: إيقاف التفاف الأسطر
+    wrap_enable: تفعيل التفاف الأسطر
+    no_output_shell: (لا مخرجات)
+    no_output: لا مخرجات
+    exit_code: "رمز الخروج %{code}"
+    status_timed_out: انتهت المهلة
+    status_failed: فشل
+    status_cancelled: أُلغي
+    status_running: قيد التشغيل
+    status_no_output: لم تُسجَّل مخرجات
+    cancelled: أُلغيت الأداة قبل وصول المخرجات.
+    no_output_recorded: لم تُسجَّل أي مخرجات لاستدعاء الأداة هذا.
+    failed_before_output: لم تُرجع الأداة مخرجات قبل فشل الرد.
+    waiting: بانتظار المخرجات
+    waiting_for: "بانتظار المخرجات منذ %{duration}"
+    none: لا شيء
+    "yes": نعم
+    "no": لا
+    list_more: "و%{count} أخرى"
+    diff: الفرق
+    no_diff: لم يُسجَّل فرق لهذا التعديل.
+    not_applied: "التغيير المطلوب، لم يُطبَّق:"
+    not_confirmed: "التغيير المطلوب؛ المخرجات لا تؤكد تطبيقه:"
+    edit_failed_empty: فشل التعديل دون مخرجات.
+    new_file: " (ملف جديد)"
+    whole_file: " (كُتب الملف كاملًا)"
+    each_match: " (لكل تطابق)"
+    empty_file: ملف فارغ
+    no_line_changes: لا تغييرات في الأسطر
+    copy_diff: نسخ الفرق
+    copy_file: نسخ الملف
+  large:
+    expand: توسيع
+    collapse: طي
+    more_not_shown: "… [%{count} حرفًا إضافيًا غير معروض]"
+    show_full_prompt: "عرض الطلب كاملًا (%{count} حرفًا)"
+    collapse_prompt: طي الطلب
+    output_preview: "معاينة المخرجات (معروض %{lines} / %{chars}؛ %{hidden})"
+    output_full: "عرض المخرجات كاملة (%{lines} / %{chars})"
+    hidden: "مخفي %{what}"
+    hidden_separator: "، "
+    lines_one: "\u200F%{count} سطر"
+    lines_other: "\u200F%{count} سطرًا"
+    chars_one: "\u200F%{count} حرف"
+    chars_other: "\u200F%{count} حرفًا"
+  move_session: نقل الجلسة
+  add_to_project: أضف إلى مشروع
+  actions: إجراءات المحادثة
+  available_when_started: متاح عند بدء الجلسة
+  agent_info: أدوات الوكيل وسياساته
+  view_toggle: التبديل بين المحادثة والطرفية
+  chat_view: عرض المحادثة
+  terminal_view: عرض الطرفية
+  expand_panel: توسيع اللوحة الجانبية
+  collapse_panel: طي اللوحة الجانبية
+  approval:
+    required: الموافقة مطلوبة
+    approve: موافقة
+    reject: رفض
+    approved: تمت الموافقة
+    rejected: تم الرفض
+    cancelled: أُلغي
+    expired: انتهت مهلة الطلب
+    expired_hint: "لم يُجب أحد قبل أن يتوقف الوكيل عن الانتظار.\nأرسل رسالة للمتابعة."
+    elsewhere: حُسم في مكان آخر
+    elsewhere_detail: "أُجيب عن هذا الطلب خارج هذا العرض،\nمثلًا في طرفية الوكيل أو في علامة\nتبويب أخرى أو في صفحة الموافقة."
+  question:
+    title: لدى Claude أسئلة
+    title_antigravity: يحتاج Antigravity إلى ردك
+    title_codex: يحتاج Codex إلى رد
+    title_cursor: لدى Cursor أسئلة
+    title_pi: يحتاج Pi إلى ردك
+    title_devin: يحتاج Devin إلى ردك
+    progress: "السؤال %{n} من %{total}:"
+    own_placeholder: اكتب شيئًا
+    own_label: إجابة خاصة
+    own_select: اختر إجابة خاصة
+    prev: السابق
+    next: التالي
+    submit: إرسال
+    cancel: إلغاء
+    blocked: أجب عن السؤال %{n} للإرسال
+    blocked_header: أجب عن السؤال %{n} (%{header}) للإرسال
+    submitted: أُرسلت
+    secret: "••••••"
+  terminal_wait:
+    permission_prompt: بانتظار موافقتك في طرفية الوكيل.
+    dialog_open: بانتظار نافذة حوار في الطرفية.
+    terminal_prompt: قد تحتاج طرفية الوكيل إلى إدخال منك.
+    other: بانتظارك في طرفية الوكيل (%{reason}).
+    open_view_to_respond: افتح عرض الطرفية للرد.
+    open_view_to_check: افتح عرض الطرفية للتحقق.
+    open_tab_to_respond: افتح علامة تبويب الطرفية للرد.
+  working_labels:
+    working: جارٍ العمل…
+    cooking: جارٍ الطهي…
+    crunching: جارٍ الطحن…
+    tinkering: جارٍ الترقيع…
+    pondering: جارٍ التأمل…
+    brewing: جارٍ التخمير…
+    noodling: جارٍ التفكير…
+    wrangling: جارٍ الترويض…
+    conjuring: جارٍ الاستحضار…
+    assembling: جارٍ التجميع…
+    percolating: جارٍ التقطير…
+    untangling: جارٍ فك التشابك…
+    scheming: جارٍ التدبير…
+    finagling: جارٍ التحايل…
+    whirring: جارٍ الدوران…
+    puzzling: جارٍ حل اللغز…
+gpui_component:
+  Input:
+    Cut: قص
+    Copy: نسخ
+    Paste: لصق
+    Select All: تحديد الكل
+    Clear: مسح
+    Decrement: إنقاص
+    Increment: زيادة
+    Replace: استبدال
+    Replace All: استبدال الكل
+    No Guesses Found: لا توجد اقتراحات
+    Learn Spelling: تعلّم التهجئة
+    Go to Definition: الانتقال إلى التعريف
+    Show Code Actions: إظهار إجراءات الشيفرة
+    Show Password: إظهار كلمة المرور
+    Hide Password: إخفاء كلمة المرور
+terminal:
+  starting_up: جارٍ التشغيل…
+  connects_automatically: ستتصل الطرفية تلقائيًا.
+  connecting: جارٍ الاتصال…
+  reconnecting: جارٍ إعادة الاتصال…
+  bridge_closed: "أُغلق الجسر: %{reason}"
+  bridge_error: خطأ في الجسر
+  closed_code: الرمز %{code}
+  read_only: للقراءة فقط
+  denied: "ليس لديك إذن لفتح هذه الطرفية."
+  no_terminals: لا توجد طرفيات متاحة.
+  unavailable: طرفية الوكيل غير متاحة.
+  harness_off: الحاضنة لا تعمل.
+  resume_to_reconnect: استأنف الجلسة لإعادة توصيل الطرفية.
+  resume: استئناف الجلسة
+  resuming: جارٍ الاستئناف…
+  resume_failed: "تعذّر استئناف الجلسة: %{message}"
+  starting_up_label: الطرفية قيد التشغيل…
+  copy_title: السماح بالنسخ من الطرفيات؟
+  copy_description: لم يُنسخ تحديدك بعد. السماح بالنسخ يتيح لبرامج الطرفية استبدال محتوى الحافظة دون علمك.
+  copy_remember: تذكّر اختياري
+  copy_change_in_settings: غيّر هذا من الإعدادات ← عام.
+  copy_while_open: يسري السماح أو الحظر حتى إغلاق الطرفية فقط.
+  copy_allow: السماح بالنسخ
+  copy_allow_session: السماح لهذه الجلسة
+  copy_once: النسخ مرة واحدة
+  copy_block: حظر
+  copy_dismiss: تجاهل طلب الحافظة
+  copy_blocked: النسخ من هذه الطرفية محظور.
+  copied: نُسخ من الطرفية.
+switcher:
+  heading: الجلسات الأخيرة
+  hint: اضغط Tab للتنقل · أفلت Ctrl للتبديل · Esc للإلغاء
+  current: الجلسة الحالية
+sub_agents:
+  panel: الوكلاء
+  list_view: عرض القائمة
+  graph_view: عرض المخطط
+  loading: جارٍ التحميل…
+  failed: تعذّر تحميل الوكلاء.
+  empty: لا وكلاء فرعيين في هذه الجلسة.
+  main: الرئيسي
+  sub_agent: وكيل فرعي
+  launching: يبدأ
+  working: يعمل
+  needs_response: يحتاج إلى رد
+  done: انتهى
+  failed_status: فشل
+  disconnected: انقطع الاتصال
+  idle: خامل
+  status_details: "‏%{status}: %{details}"
+  expand: توسيع الوكلاء الفرعيين
+  collapse: طي الوكلاء الفرعيين
+  pill_one: "وكيل فرعي واحد: %{parts}"
+  pill_many: "الوكلاء الفرعيون (%{count}): %{parts}"
+  pill_active: "نشط: %{count}"
+  pill_awaiting: "ينتظر إدخالًا: %{count}"
+  pill_disconnected: "منقطع: %{count}"
+  pill_failed_one: "يحتاج إلى انتباه: %{count}"
+  pill_failed_many: "تحتاج إلى انتباه: %{count}"
+  requested_by: طلبه الوكيل الفرعي
+  requested_by_unknown: طلبه
+  requested_link: وكيل فرعي
+  tray: محادثة مع الوكيل الفرعي
+  back_to_parent: العودة إلى الجلسة الأم
+  zoom_in: تكبير
+  zoom_out: تصغير
+  fit_view: ملاءمة العرض
+  graph_node: "‏%{name}، %{status}"
+  graph_child: "‏%{name}، %{status}، فوّضه %{parent}"
+changes:
+  other_files: ملفات أخرى
+  group: "\u200F%{name}، %{count} ملفات متغيرة"
+  title: التغييرات
+  tab_count: "التغييرات: %{count} ملفات تغيّرت"
+  uncommitted: تغييرات غير محفوظة
+  refresh: تحديث الملفات
+  search_label: البحث في الملفات المتغيّرة
+  search_placeholder: ابحث عن ملف متغيّر بالاسم
+  sort_files: ترتيب الملفات
+  sort_label: "الترتيب: %{sort}"
+  sort_filename: اسم الملف
+  sort_last_edited: آخر تعديل
+  sort_size: الحجم
+  sort_type: النوع
+  hidden_tip_one: ملف واحد في مجلدات مخفية. انقر للإظهار.
+  hidden_tip_other: "ملفات في مجلدات مخفية: %{count}. انقر للإظهار."
+  show_hidden: إظهار الملفات المخفية
+  hide_hidden: إخفاء الملفات المخفية
+  loading: جارٍ التحميل…
+  empty: لا تغييرات في مساحة العمل بعد
+  not_git: مساحة العمل ليست مستودع Git، فتظهر فقط ملفات كتبها الوكيل.
+  no_match: "لا ملفات متغيّرة تطابق \"%{query}\""
+  all_hidden: كل التغييرات في ملفات مخفية.
+  some_hidden_one: ملف واحد مخفي.
+  some_hidden_other: "ملفات مخفية: %{count}."
+  click_to_show: انقر للإظهار
+  asleep_badge: نائم
+  asleep_title: الوكيل نائم
+  asleep_body: أرسل رسالة في المحادثة لإعادة الاتصال.
+  failed_title: الفرق غير متاح
+  failed_body: تعذّر تحميل الملفات المتغيّرة.
+  try_again: حاول مجددًا
+  added: مُضاف
+  modified: مُعدّل
+  deleted: محذوف
+  lines: "أُضيف %{added} وحُذف %{removed}"
+  previous: الملف السابق
+  next: الملف التالي
+  loading_diff: جارٍ تحميل الفرق…
+  failed_to_load: "تعذّر التحميل: %{message}"
+  binary: لا معاينة للملفات الثنائية.
+  too_large: أكبر من أن يُقارن
+  unavailable: المحتوى الأصلي غير متاح
+  scope_label: تغيير المراجعات المقارنة
+  scope_branch: كل تغييرات الفرع
+  scope_uncommitted_hint: نسخة العمل مقارنةً بآخر إيداع
+  scope_branch_hint: "كل شيء منذ أن تفرّع هذا الفرع عن %{reference}"
+  scope_commit: "الإيداع %{sha}"
+  tab_commits: الإيداعات
+  tab_changes: التغييرات
+  sections: الفروقات
+  back_to_commits: الإيداعات
+  commits_loading: جارٍ سرد إيداعات هذا الفرع…
+  commits_failed: تعذّر سرد إيداعات هذا الفرع.
+  commits_empty: "لا إيداعات خاصة بهذا الفرع منذ أن تفرّع عن %{reference}."
+  commits_truncated: "تُعرض أحدث 200 إيداع منذ أن تفرّع هذا الفرع عن %{reference}."
+  default_branch: الفرع الافتراضي
+  comparing_branch: جارٍ المقارنة بنقطة التفرّع…
+  comparing: جارٍ المقارنة…
+  comparison_unavailable: المقارنة غير متاحة
+  commit_unavailable_title: تغييرات الإيداع غير متاحة
+  commit_unavailable: تعذّرت قراءة تغييرات هذا الإيداع.
+  branch_clean: "لا تغييرات مقارنةً بـ %{reference}."
+  commit_clean: هذا الإيداع لا يغيّر أي ملف.
+  comparison_changed: تغيّرت هذه المقارنة. حدّث لمقارنتها مجددًا.
+  problem_not_git: مساحة العمل هذه ليست مستودع Git.
+  problem_no_commits: لا إيداعات بعد.
+  problem_no_default_branch: "لا فرع افتراضيًا معيّنًا لمستودع هذا المصدر (يعيّنه `git remote set-head origin --auto`)."
+  problem_no_branch_point: "لا نقطة تفرّع مع %{reference}."
+  problem_no_branch_point_shallow: "لا نقطة تفرّع مع %{reference} (قد تكون النسخة سطحية)."
+  problem_multiple_repositories: نقطة التفرّع تعمل لمستودع Git واحد.
+  problem_partial_clone: تحتاج هذه النسخة الجزئية إلى Git 2.44 أو أحدث للمقارنة بنقطة التفرّع.
+  problem_timeout: استغرقت المقارنة وقتًا طويلًا.
+  problem_missing_object: نقطة التفرّع غير متاحة في هذه النسخة.
+  problem_too_many_files: أكثر من 10,000 ملف متغيّر.
+  problem_listing_too_large: تغييرات أكثر من أن تُسرد هنا (قائمة التغييرات أكبر من 8 ميغابايت).
+  problem_git_unavailable: Git غير متاح على جهاز هذه الجلسة.
+  problem_other: تعذّرت المقارنة بنقطة التفرّع.
+  not_served: "المقارنة بنقطة التفرّع: غير متاحة على هذا المضيف بعد."
+  commits_not_served: "إيداعات هذا الفرع: غير متاحة على هذا المضيف بعد."
+  ago_now: الآن
+  ago_minutes: "\u200f%{count} د"
+  ago_hours: "\u200f%{count} س"
+  ago_days: "\u200f%{count} ي"
+  ago_weeks: "\u200f%{count} أ"
+  ago_months: "\u200f%{count} ش"
+  ago_years: "\u200f%{count} سنة"

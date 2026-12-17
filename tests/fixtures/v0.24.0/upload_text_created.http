@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/e2548a7218734c1aa19378e3d789e0c8/resources/files' -F file=@notes.txt;type=text/plain (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 201 Created
+date: Sat, 12 Dec 2026 20:25:44 GMT
+server: uvicorn
+content-length: 244
+content-type: application/json
+x-request-id: b105febdebdd40339b2c2e4438ea6042
+
+{"id":"d7560319a4c443df892fefcd16c66881","object":"session.resource","type":"file","session_id":"e2548a7218734c1aa19378e3d789e0c8","name":"notes.txt","metadata":{"filename":"notes.txt","bytes":42,"created_at":1797107144,"source_metadata":null}}

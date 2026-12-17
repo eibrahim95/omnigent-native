@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): a 201 to an upload whose id is empty, so no message could name the file.
+HTTP/1.1 201 Created
+content-type: application/json
+content-length: 117
+
+{"id":"","object":"session.resource","type":"file","name":"notes.txt","metadata":{"filename":"notes.txt","bytes":42}}

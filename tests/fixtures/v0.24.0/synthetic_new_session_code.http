@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of notes/fixtures/host_filesystem_workspace.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"name":"docs-site","path":"/tmp/omnigent-ref/code/docs-site","type":"directory","bytes":null,"modified_at":1797269922},{"name":"infra","path":"/tmp/omnigent-ref/code/infra","type":"directory","bytes":null,"modified_at":1797269921},{"name":"ledger-api","path":"/tmp/omnigent-ref/code/ledger-api","type":"directory","bytes":null,"modified_at":1797269920},{"name":"ledger-api-worktrees","path":"/tmp/omnigent-ref/code/ledger-api-worktrees","type":"directory","bytes":null,"modified_at":1797269919},{"name":"omnigent-native","path":"/tmp/omnigent-ref/code/omnigent-native","type":"directory","bytes":null,"modified_at":1797269918},{"name":"omnigent-native-worktrees","path":"/tmp/omnigent-ref/code/omnigent-native-worktrees","type":"directory","bytes":null,"modified_at":1797269917},{"name":"scratch-notes","path":"/tmp/omnigent-ref/code/scratch-notes","type":"directory","bytes":null,"modified_at":1797269916}],"first_id":null,"last_id":null,"has_more":false}

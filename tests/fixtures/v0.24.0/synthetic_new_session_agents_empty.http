@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of notes/fixtures/agents_list.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false,"suppressed_agent_names":[]}

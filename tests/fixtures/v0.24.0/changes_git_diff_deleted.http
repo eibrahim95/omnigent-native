@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7230/v1/sessions/96e35b6f40c6444b8bc0e4106c3f8b72/resources/environments/default/diff/docs/old-reconnect-notes.md (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, git workspace: stream.rs edited, stall_guard.rs and tests/fixtures/transcript_5k.json added, old-reconnect-notes.md deleted, reconnect.bin changed, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 19:09:00 GMT
+server: uvicorn
+content-length: 449
+content-type: application/json
+x-request-id: d3d803db24544166b50ac55fa0d0ec2b
+
+{"object":"session.environment.filesystem.file_diff","path":"docs/old-reconnect-notes.md","before":"# Old reconnect notes\n\n- note 0\n- note 1\n- note 2\n- note 3\n- note 4\n- note 5\n- note 6\n- note 7\n- note 8\n- note 9\n- note 10\n- note 11\n- note 12\n- note 13\n- note 14\n- note 15\n- note 16\n- note 17\n- note 18\n- note 19\n- note 20\n- note 21\n- note 22\n- note 23\n- note 24\n- note 25\n- note 26\n- note 27\n- note 28\n","after":null}

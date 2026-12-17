@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7160/v1/sessions' -H content-type: application/json --data-binary {"agent_id":"12f3aa5213c344c9aa2ee7671f03e410","host_id":"ad3cc3b10fb0407b9e267291f1753715","workspace":"/home/user/fixtures/spec16/workspace/no-such-folder","labels":{"omnigent.client_create_token":"11111111111111111111111111111111"}} (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 400 Bad Request
+date: Mon, 14 Dec 2026 17:39:48 GMT
+server: uvicorn
+content-length: 145
+content-type: application/json
+x-request-id: d26e33fe920b413692f255c4fe268cfb
+
+{"error":{"code":"invalid_input","message":"workspace path does not exist on host 'linux': /home/user/fixtures/spec16/workspace/no-such-folder"}}

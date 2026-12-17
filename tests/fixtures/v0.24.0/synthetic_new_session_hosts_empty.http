@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of notes/fixtures/hosts_list.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"hosts":[]}

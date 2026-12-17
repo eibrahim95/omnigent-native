@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7190/v1/hosts/4672cf8357e3429e9bc1cd3aeadc7684/worktrees?path=%2Fhome%2Fuser%2Flive%2Fs29%2Frun%2Fworkspace%2Frepo-worktrees%2Ffeature-login-redirect' (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15): a linked worktree's own path lists its whole repository
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 15:53:31 GMT
+server: uvicorn
+content-length: 797
+content-type: application/json
+x-request-id: d5369d21043d4eaaa51f9daf152cc452
+
+{"object":"list","data":[{"path":"/home/user/live/s29/run/workspace/repo","branch":"main","is_main":true,"detached":false,"updated_at":1797346691},{"path":"/home/user/live/s29/run/workspace/repo-worktrees/existing-one","branch":"existing-one","is_main":false,"detached":false,"updated_at":1797346691},{"path":"/home/user/live/s29/run/workspace/repo-worktrees/feature-login-redirect","branch":"renamed-by-hand","is_main":false,"detached":false,"updated_at":1797346691},{"path":"/home/user/live/s29/run/workspace/repo-worktrees/worktree-1a2b3c4d","branch":"worktree-1a2b3c4d","is_main":false,"detached":false,"updated_at":1797346691},{"path":"/home/user/live/s29/run/workspace/repo-worktrees/worktree-5e6f7a8b","branch":"worktree-5e6f7a8b","is_main":false,"detached":false,"updated_at":1797346691}]}

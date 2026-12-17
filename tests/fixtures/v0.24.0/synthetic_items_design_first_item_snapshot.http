@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): derived from synthetic_design_first_item_snapshot.http by spec12 notes/scripts/gen_items_fixtures.py: its items as the newest page (GET /v1/sessions/{id}/items?limit=100&order=desc), flat, newest first, shaped as the E5 capture items_desc.json.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"id":"faf48535bb0b4b3f8513dd16f5910ec5","type":"resource_event","status":"completed","response_id":"0000000000000000000000000000000b","created_at":1797068776,"created_by":null,"event_type":"session.resource.created","resource_id":"terminal_tui_main","resource_type":"terminal","resource":{"id":"terminal_tui_main","object":"session.resource","type":"terminal","session_id":"e47ccd861bde40f4b722586bf3790866","name":"tui:main","metadata":{"terminal_name":"tui","session_key":"main","running":true,"tmux_socket":"/tmp/omnigent-terminal-dobbwpo6/tmux.sock","tmux_target":"main"},"environment":"env_terminal_tui_main"}}],"first_id":"faf48535bb0b4b3f8513dd16f5910ec5","last_id":"faf48535bb0b4b3f8513dd16f5910ec5","has_more":false}

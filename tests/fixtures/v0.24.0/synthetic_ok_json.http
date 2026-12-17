@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): some other web service answering any path with a small JSON object.
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 11
+
+{"ok":true}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6990/v1/sessions/9763ea82697a4b828a57c3bcc69a151e/events' -H content-type: application/json --data-binary {"type":"stop_session","data":{}} (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 503 Service Unavailable
+date: Sun, 13 Dec 2026 14:52:58 GMT
+server: uvicorn
+content-length: 116
+content-type: application/json
+x-request-id: 388f8081f1e347ff96d1087b5e90c475
+
+{"error":{"code":"runner_unavailable","message":"Couldn't confirm the session's runner stopped. Please try again."}}

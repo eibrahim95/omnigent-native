@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:48201/.well-known/omnigent.json (omnigent 0.24.0 server --host 127.0.0.1, header mode, OMNIGENT_LOCAL_SINGLE_USER unset (set by omnigent server for a loopback bind), 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:39:42 GMT
+server: uvicorn
+content-length: 202
+content-type: application/json
+x-request-id: 6f74c2e6268741a4ac96b144a2068a3a
+
+{"manifest_version":1,"server_version":"0.24.0","min_desktop_version":null,"ui":{"server_picker":"sidebar"},"auth":{"mode":"header","session_cookie":null,"native_redirect_uris":null},"server_name":null}

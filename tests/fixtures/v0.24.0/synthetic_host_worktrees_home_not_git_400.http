@@ -1,0 +1,9 @@
+# SYNTHETIC (not captured from omnigent): host_worktrees_not_git_400.http naming the spec #16 stack's home folder.
+HTTP/1.1 400 Bad Request
+date: Tue, 15 Dec 2026 15:38:30 GMT
+server: uvicorn
+content-length: 91
+content-type: application/json
+x-request-id: 2239d6e0fdf04b2e9c339766a7880407
+
+{"detail":"worktree listing failed: not a git repository: /home/user/fixtures/spec16/home"}

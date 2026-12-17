@@ -1,0 +1,10 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:47901/auth/login -H 'content-type: application/json' -d '{"username":"probe","password":"<dummy>"}' (web-form shape) (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 10:52:37 GMT
+server: uvicorn
+content-length: 320
+content-type: application/json
+set-cookie: ap_session=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9iZSIsImlhdCI6MTc5Njk4NjM1OCwiZXhwIjoxNzk3MDE1MTU4LCJwcm92aWRlciI6ImFjY291bnRzIiwiYWNjb3VudF9nZW5lcmF0aW9uIjoiYTk3N2Y5OTliOTJkNDY5NTkzNmJiYTJiN2I2NmRmZWUifQ.SNjW9f2esXZmWAJKhFMwIbpmp96JunlsvkXvEhJgh60; HttpOnly; Max-Age=28800; Path=/; SameSite=lax
+x-request-id: 8083c2c2c1d04a909cc3d344de4076c5
+
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9iZSIsImlhdCI6MTc5Njk4NjM1OCwiZXhwIjoxNzk3MDE1MTU4LCJwcm92aWRlciI6ImFjY291bnRzIiwiYWNjb3VudF9nZW5lcmF0aW9uIjoiYTk3N2Y5OTliOTJkNDY5NTkzNmJiYTJiN2I2NmRmZWUifQ.SNjW9f2esXZmWAJKhFMwIbpmp96JunlsvkXvEhJgh60","expires_in":28800,"user":{"id":"probe","is_admin":true}}

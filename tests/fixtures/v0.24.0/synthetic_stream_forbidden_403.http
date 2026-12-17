@@ -1,0 +1,9 @@
+# SYNTHETIC (not captured from omnigent): a 403 on GET /v1/sessions/{id}/stream. The v0.24.0 stream route itself
+# never answers 403 (it needs only read level; a viewer with no grant gets 404 "Conversation not found", see
+# stream_no_grant_404.http), so a 403 comes from a proxy or auth layer in front of it; the official client gives up
+# on it at once (store/chatStore.ts:7521-7526). Body shaped like the server's own v1 errors.
+HTTP/1.1 403 Forbidden
+content-length: 61
+content-type: application/json
+
+{"error":{"code":"forbidden","message":"Forbidden by proxy"}}

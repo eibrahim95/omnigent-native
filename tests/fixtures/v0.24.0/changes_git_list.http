@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7230/v1/sessions/96e35b6f40c6444b8bc0e4106c3f8b72/resources/environments/default/changes (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, git workspace: stream.rs edited, stall_guard.rs and tests/fixtures/transcript_5k.json added, old-reconnect-notes.md deleted, reconnect.bin changed, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 19:09:00 GMT
+server: uvicorn
+content-length: 1420
+content-type: application/json
+x-request-id: 8047dd38dfaf46c99f1945e7c9749afa
+
+{"object":"list","data":[{"object":"session.environment.filesystem.entry","path":"tests/fixtures/transcript_5k.json","name":"transcript_5k.json","status":"created","bytes":2411692,"modified_at":1797361734,"lines_added":null,"lines_removed":null,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"crates/live_sync/src/stream.rs","name":"stream.rs","status":"modified","bytes":2234,"modified_at":1797361734,"lines_added":7,"lines_removed":8,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"crates/live_sync/src/stall_guard.rs","name":"stall_guard.rs","status":"created","bytes":154,"modified_at":1797361734,"lines_added":null,"lines_removed":null,"untracked_lines":7},{"object":"session.environment.filesystem.entry","path":"crates/live_sync/src/lib.rs","name":"lib.rs","status":"modified","bytes":37,"modified_at":1797361734,"lines_added":1,"lines_removed":0,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"assets/icons/reconnect.bin","name":"reconnect.bin","status":"modified","bytes":1280,"modified_at":1797361734,"lines_added":null,"lines_removed":null,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"docs/old-reconnect-notes.md","name":"old-reconnect-notes.md","status":"deleted","bytes":null,"modified_at":null,"lines_added":0,"lines_removed":31,"untracked_lines":null}],"has_more":false}

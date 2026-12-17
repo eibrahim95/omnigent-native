@@ -1,0 +1,6 @@
+# SYNTHETIC model-options for codex-native with no default row (routes/hosts.py:809-820)
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 87
+
+{"models":[{"id":"gpt-5.5","displayName":"GPT-5.5"}],"routable_models":[],"error":null}

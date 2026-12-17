@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST -H 'content-type: application/json' --data '{"action":"decline"}' 'http://127.0.0.1:6994/v1/sessions/d0e0f9308e0145d780c35dc134f84103/elicitations/elicit_42d54d9964a996fdabfbaff1cf4a3b44/resolve' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent approval_probe = policy ask_on_os_tools, 2026-12-13)
+HTTP/1.1 202 Accepted
+date: Sun, 13 Dec 2026 11:20:49 GMT
+server: uvicorn
+content-length: 16
+content-type: application/json
+x-request-id: 672ce8cb3c9b4fb8b257d80131b7f88f
+
+{"queued":false}

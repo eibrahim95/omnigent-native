@@ -1,0 +1,7 @@
+# SYNTHETIC (not captured from omnigent): a reverse proxy answering 502 in front of a stopped server.
+# Matches the official capture state cs-s01 server-unreachable-502, whose error line reads "502 Bad Gateway".
+HTTP/1.1 502 Bad Gateway
+content-type: text/html
+content-length: 11
+
+Bad Gateway

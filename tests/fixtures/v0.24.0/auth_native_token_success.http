@@ -1,0 +1,11 @@
+# [ran] POST http://127.0.0.1:47910/auth/native-token (form code, code_verifier, redirect_uri) (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 15:46:11 GMT
+server: uvicorn
+cache-control: no-store
+pragma: no-cache
+content-length: 310
+content-type: application/json
+x-request-id: 69d3f9ed985d412883b3a7121a903c91
+
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9iZUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NzAwMzk3MiwiZXhwIjoxNzk3MDMyNzcyLCJwcm92aWRlciI6Im9pZGMifQ.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","user_id":"probe@example.com","expires_in":28800,"refresh_token":"redactedGrant100000000000000000000000000000"}

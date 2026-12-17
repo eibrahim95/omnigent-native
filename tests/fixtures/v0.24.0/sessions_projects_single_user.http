@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6942/v1/sessions/projects' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:04:03 GMT
+server: uvicorn
+content-length: 83
+content-type: application/json
+x-request-id: c4b6998901dd4b9c81786e72944ba852
+
+[{"id":"3f8548b0f47d4d71bc0f039be5e246b7","name":"demo","icon":null,"muted":false}]

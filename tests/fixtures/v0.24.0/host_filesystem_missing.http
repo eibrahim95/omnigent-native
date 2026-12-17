@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7160/v1/hosts/ad3cc3b10fb0407b9e267291f1753715/filesystem/nonexistent/dir?limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 404 Not Found
+date: Mon, 14 Dec 2026 17:38:52 GMT
+server: uvicorn
+content-length: 32
+content-type: application/json
+x-request-id: a5ced58c90d947cabc2eeccb99f9c762
+
+{"detail":"path does not exist"}

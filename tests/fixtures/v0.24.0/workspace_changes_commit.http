@@ -1,0 +1,38 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/ListWorkingCopyChanges -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{"comparison":{"kind":"COMPARISON_KIND_REVISIONS","baseRevision":"c650e1741850ccd3b057e89f9e58853a721d6d4e~1","headRevision":"c650e1741850ccd3b057e89f9e58853a721d6d4e"}}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, git workspace on feat/reconnect: two commits since origin/main, README.md edited, NOTES.md untracked, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:18:42 GMT
+server: uvicorn
+content-type: application/json
+content-encoding: identity
+vary: Accept-Encoding
+x-request-id: c8e75808cc8443e09725a62068285384
+content-length: 927
+
+{
+  "base": {
+    "kind": "COMPARISON_KIND_REVISIONS",
+    "head": "c650e1741850ccd3b057e89f9e58853a721d6d4e",
+    "base": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "reference": "c650e1741850ccd3b057e89f9e58853a721d6d4e~1",
+    "referenceCommit": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "mergeBase": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "baseDisplay": "c650e1741850ccd3b057e89f9e58853a721d6d4e~1",
+    "headDisplay": "c650e1741850ccd3b057e89f9e58853a721d6d4e"
+  },
+  "files": [
+    {
+      "path": "src/app.py",
+      "status": "CHANGE_STATUS_MODIFIED",
+      "baseKind": "GIT_ENTRY_KIND_FILE",
+      "workingKind": "GIT_ENTRY_KIND_FILE",
+      "baseObject": "2bb6a021b836c95ebaa7c1da96cfdbbbf0c9eb5e",
+      "baseSize": "31",
+      "linesAdded": "3",
+      "linesRemoved": "0",
+      "committed": {
+        "object": "baf754e90d59697a2107245707a4a2f8545d9887",
+        "size": "65"
+      }
+    }
+  ]
+}

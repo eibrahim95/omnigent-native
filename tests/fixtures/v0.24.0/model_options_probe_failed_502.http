@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7230/v1/hosts/ac9b598d3a054a8a9797ad2e33e5480c/harnesses/claude-native/model-options' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 502 Bad Gateway
+date: Tue, 15 Dec 2026 21:59:19 GMT
+server: uvicorn
+content-length: 63
+content-type: application/json
+x-request-id: 76fa076b054b439c8a680fc5cc1fdf3a
+
+{"detail":"the claude model probe failed — see the host log"}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7170/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/resources/terminals?order=asc&limit=1000' after the agent pane (Claude Code) was killed with tmux kill-pane; runner still online (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 12:17:55 GMT
+server: uvicorn
+content-length: 75
+content-type: application/json
+x-request-id: d4675c40df01431a8d840bcf56c35e5f
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false}

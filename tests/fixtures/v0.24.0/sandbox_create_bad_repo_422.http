@@ -1,0 +1,9 @@
+# [ran] 'curl' '-sS' '-i' '-X' 'POST' 'http://127.0.0.1:7250/v1/sessions' '--form-string' 'metadata={"initial_input": {"type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "hi"}]}}, "agent_id": "45f93fe750a3447dae162875bdf681a7", "host_type": "managed", "workspaces": ["http://git.example.test/demo.git"], "host_id": "773af3c37ef34da0a84e5c085ce513ec", "labels": {"omnigent.client_create_token": "tmp-11098515-e14b-44cc-9ca1-974149e00aeb"}, "sandbox_provider": "local"}' '-F' 'initial_files=@/home/user/live/s17/fixtures/notes.txt;type=text/plain' (omnigent 0.24.0, local-process sandbox launcher, 2026-12-16)
+HTTP/1.1 422 Unprocessable Entity
+date: Wed, 16 Dec 2026 01:47:49 GMT
+server: uvicorn
+content-length: 695
+content-type: application/json
+x-request-id: 34a602c180604301bd64b3f7b6cb34cf
+
+{"detail":[{"type":"value_error","loc":[],"msg":"Value error, host_type 'managed' takes git repository URLs (optionally '#<branch>') as workspace(s): not a supported repository URL — use 'https://<host>/<org>/<repo>' or 'git@<host>:<org>/<repo>'","input":{"initial_input":{"type":"message","data":{"role":"user","content":[{"type":"input_text","text":"hi"}]}},"agent_id":"45f93fe750a3447dae162875bdf681a7","host_type":"managed","workspaces":["http://git.example.test/demo.git"],"host_id":"773af3c37ef34da0a84e5c085ce513ec","labels":{"omnigent.client_create_token":"tmp-11098515-e14b-44cc-9ca1-974149e00aeb"},"sandbox_provider":"local"},"url":"https://errors.pydantic.dev/2.14/v/value_error"}]}

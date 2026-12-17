@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec23 notes/scripts/gen_inbox_fixtures.py from read_state_mine_server_unread.http (a real v0.24.0 list); the newest items of Read state, ending on an assistant reply
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 304
+
+{"object":"list","data":[{"id":"item_tool","type":"function_call","name":"sys_os_shell"},{"id":"item_reply","type":"message","role":"assistant","content":[{"type":"output_text","text":"The schema diff is ready.\nApplying it needs psql."}]}],"first_id":"item_tool","last_id":"item_reply","has_more":false}

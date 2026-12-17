@@ -1,0 +1,58 @@
+# [ran] curl -sS -N 'http://127.0.0.1:7190/v1/sessions/adfe11f86fb1441394b6bab28ffc7930/stream' while the PATCH {"model_override":"gpt-4o"} and the next turn ran (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "adfe11f86fb1441394b6bab28ffc7930", "environment_id": "default"}
+
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "viewers": []}
+
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "c020e1ea2e854c52bac47b4bcff58d46", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "[System: model changed to gpt-4o]"}], "agent": null, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "pending": true}
+
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "pending": false}
+
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "adfe11f86fb1441394b6bab28ffc7930", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-cfor1obq/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "pending": false}
+
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "aaaabbbbccccddddeeeeffff00002222", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "Say hi"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_7d346ffc24fa47fcbb3c7b06", "object": "response", "status": "in_progress", "model": "hello_world", "created_at": 1797351823, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+event: response.output_text.delta
+data: {"sequence_number": 3, "type": "response.output_text.delta", "delta": "Mock LLM response", "message_id": null, "index": null, "final": null}
+
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "8f76c6cb79654f5e924a55124a824b29", "response_id": "resp_7d346ffc24fa47fcbb3c7b06", "type": "message", "status": "completed", "created_at": 1797351824, "role": "assistant", "content": [{"type": "output_text", "text": "Mock LLM response"}], "model": "hello_world"}}
+
+event: session.model
+data: {"sequence_number": null, "type": "session.model", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "model": "gpt-4o"}
+
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "context_tokens": 15, "context_window": 128000, "total_cost_usd": 7.500000000000001e-05, "cost_hidden": null, "usage_by_model": {"gpt-4o": {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": 7.500000000000001e-05}}}
+
+event: response.completed
+data: {"sequence_number": 4, "type": "response.completed", "response": {"id": "resp_7d346ffc24fa47fcbb3c7b06", "object": "response", "status": "completed", "model": "hello_world", "created_at": 1797351824, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 10, "output_tokens": 5, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 15, "context_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "gpt-4o", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "adfe11f86fb1441394b6bab28ffc7930", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+

@@ -1,0 +1,9 @@
+# [ran] ws_listen.py ws_host_offline_online 75.0 against ws://127.0.0.1:7160/v1/sessions/updates (omnigent 0.24.0, 2026-12-14)
+# t=3164 wall=19:40:10.545
+{"type": "hosts_changed"}
+# t=3165 wall=19:40:10.545
+{"type": "hosts_changed"}
+# t=12708 wall=19:40:20.089
+{"type": "hosts_changed"}
+# t=44002 wall=19:40:51.382
+{"type": "heartbeat"}

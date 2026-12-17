@@ -1,0 +1,9 @@
+# [ran] GET http://127.0.0.1:47910/v1/me (no cookie, no bearer) (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 401 Unauthorized
+date: Fri, 11 Dec 2026 15:46:11 GMT
+server: uvicorn
+content-length: 42
+content-type: application/json
+x-request-id: 29eae607ad5a4ceaa44165138ea1f845
+
+{"user_id":null,"login_url":"/auth/login"}

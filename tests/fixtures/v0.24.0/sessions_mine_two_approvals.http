@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7090/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&expand_families=true' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, the stack of session_snapshot_two_approvals_pending.http, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 20:40:48 GMT
+server: uvicorn
+content-length: 1264
+content-type: application/json
+x-request-id: bac1d58772214e88b1f32c924b69d5db
+
+{"object":"list","data":[{"id":"2b68d08474d24e998e3e2287ac39ff12","agent_id":"49218fdf488d40efb197e1216b88c578","agent_name":"approval_probe","harness":"openai-agents","status":"running","created_at":1797194428,"updated_at":1797194430,"title":"Two approvals waiting","labels":{"omnigent.client_surface":"web","omnigent.last_task_error_agent_name":"","omnigent.last_task_error_at":"","omnigent.last_task_error_cause":"","omnigent.last_task_error_code":"","omnigent.last_task_error_item_id":"","omnigent.last_task_error_message":"","omnigent.last_task_error_remediation":"","omnigent.last_task_error_runner_id":"","omnigent.last_task_error_title":"","omnigent.ui":"terminal"},"runner_id":"runner_token_1a3ad7eb0007847f2f76b8c52cf25a37","host_id":"b893433e93d44cfd9bd895c60c10c506","permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":2,"background_work_running":false,"workspace":"/home/user/fixtures/spec19/t88/workspace","archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false}],"first_id":"2b68d08474d24e998e3e2287ac39ff12","last_id":"2b68d08474d24e998e3e2287ac39ff12","has_more":false,"page_boundary":{"id":"2b68d08474d24e998e3e2287ac39ff12","created_at":1797194428,"updated_at":1797194430}}

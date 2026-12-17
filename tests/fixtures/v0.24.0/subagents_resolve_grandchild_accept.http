@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7230/v1/sessions/fbd3846bf0814e1e94f1eae367ed977b/elicitations/elicit_a25375d1b24af81924806d00ac7c1319/resolve' --data '{"action":"accept"}' (resolved from the root's mirrored card, against the grandchild; omnigent 0.24.0, 2026-12-15)
+HTTP/1.1 202 Accepted
+date: Tue, 15 Dec 2026 17:57:26 GMT
+server: uvicorn
+content-length: 16
+content-type: application/json
+x-request-id: c4c6871c8c9e4716b563a2df946edf82
+
+{"queued":false}

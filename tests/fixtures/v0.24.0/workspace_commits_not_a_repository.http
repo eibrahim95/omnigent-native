@@ -1,0 +1,17 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/2acd93c01aa446989fdac393836dc0af/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/ListBranchCommits -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, plain folder, not Git, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:18:42 GMT
+server: uvicorn
+content-type: application/json
+content-encoding: identity
+vary: Accept-Encoding
+x-request-id: d7bebb0c45934a6e8036555c8044a18e
+content-length: 101
+
+{
+  "base": {
+    "unavailable": {
+      "problem": "COMPARISON_PROBLEM_NOT_A_REPOSITORY"
+    }
+  }
+}

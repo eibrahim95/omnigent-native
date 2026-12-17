@@ -1,0 +1,9 @@
+# [ran] curl -si 'http://127.0.0.1:6952/v1/sessions/0123456789abcdef0123456789abcdef?include_items=false&include_liveness=false&include_live_status=false&include_usage=false' against the spec #9 single-user v0.24.0 server (2026-12-12): a session id that does not exist.
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 11:36:53 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+x-request-id: 221c2fed8e144a139fb2801bfaaa46f7
+
+{"error":{"code":"not_found","message":"Session not found"}}

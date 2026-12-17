@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written for spec20 #92 Stop session eligibility tests (shared_pinned list); row shape of the v0.24.0 list captures plus the SessionListItem fields host_id, runner_id, runner_online (schemas.py:3947-3950).
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"id":"00000000000000000000000000000025","agent_id":"32fb1137111841728db61e114a876303","agent_name":"hello_world","harness":"openai-agents","status":"running","created_at":1797014660,"updated_at":1797014660,"title":"Alice's hosted session","labels":{"omnigent.client_surface":"web","omnigent.pinned":"1797015000000"},"runner_id":"runner_0be4","host_id":"host_7f3a","runner_online":true,"permission_level":2,"owner":"alice","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":null,"pull_requests_synced":false}],"first_id":"00000000000000000000000000000025","last_id":"00000000000000000000000000000025","has_more":false}

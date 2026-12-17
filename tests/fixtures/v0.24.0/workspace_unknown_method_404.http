@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/NoSuchMethod -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, git workspace on feat/reconnect: two commits since origin/main, README.md edited, NOTES.md untracked, 2026-12-16)
+HTTP/1.1 404 Not Found
+date: Wed, 16 Dec 2026 01:18:42 GMT
+server: uvicorn
+content-type: application/json
+x-request-id: e28f534603a64c5fa07c4f48867aacd0
+content-length: 37
+
+{"detail":"Unknown workspace method"}

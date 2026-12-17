@@ -1,0 +1,5 @@
+# SYNTHETIC model-options for codex-native whose rows carry supportedReasoningEfforts (NativeModelOption, schemas.py:325-346; HostModelOptionsResponse, routes/hosts.py:809-820)
+HTTP/1.1 200 OK
+content-type: application/json
+
+{"models":[{"id":"gpt-5.5","displayName":"GPT-5.5","isDefault":true,"defaultReasoningEffort":"medium","supportedReasoningEfforts":[{"reasoningEffort":"low"},{"reasoningEffort":"medium"},{"reasoningEffort":"high"},{"reasoningEffort":"xhigh"}]},{"id":"gpt-5.5-mini","displayName":"GPT-5.5 mini","supportedReasoningEfforts":[{"reasoningEffort":"low"},{"reasoningEffort":"medium"}]}],"routable_models":[],"error":null}

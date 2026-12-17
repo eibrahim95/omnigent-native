@@ -1,0 +1,86 @@
+# [ran] curl -sS -N --raw -i http://127.0.0.1:7230/v1/sessions/c34042ba7bc845e3adaeedf641542d21/stream opened before the mirrored approval was accepted from the root (POST /v1/sessions/fbd3846bf0814e1e94f1eae367ed977b/elicitations/elicit_a25375d1b24af81924806d00ac7c1319/resolve) (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent delegator > tests > replay, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 17:57:23 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 20607-a5ff49adfb3049fb8f13d8e2da4d5629
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 648b3ce95aec4275b72e5ea690e6e38a
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+5aa
+event: session.child_session.updated
+data: {"sequence_number": null, "type": "session.child_session.updated", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "child_session_id": "6ebb1c956b4c43098e7b1ae336e7dbdc", "child": {"id": "6ebb1c956b4c43098e7b1ae336e7dbdc", "object": "child_session", "parent_session_id": "c34042ba7bc845e3adaeedf641542d21", "title": "lint:lint", "task_summary": null, "tool": "lint", "session_name": "lint", "kind": "sub_agent", "created_at": 1797357389, "updated_at": 1797357393, "agent_id": "ffb702a0f51642f38f68e722b4ece55d", "agent_name": null, "current_task_id": null, "current_task_status": "completed", "busy": false, "labels": {"omnigent.client_surface": "web", "omnigent.last_context_tokens": "15", "omnigent.last_context_window": "128000", "omnigent.last_task_error_agent_name": "", "omnigent.last_task_error_at": "", "omnigent.last_task_error_cause": "", "omnigent.last_task_error_code": "", "omnigent.last_task_error_item_id": "", "omnigent.last_task_error_message": "", "omnigent.last_task_error_remediation": "", "omnigent.last_task_error_runner_id": "", "omnigent.last_task_error_title": "", "omnigent.latest_activity_error": "", "omnigent.latest_activity_error_response": "", "omnigent.subagent.dispatch_id": "subagent_c85fd0c06c7c"}, "last_task_error": null, "last_message_preview": "No warnings.", "pending_elicitations_count": 0, "routed_model": null, "routing_decision_id": null, "depth": null}}
+
+
+5c4
+event: session.child_session.updated
+data: {"sequence_number": null, "type": "session.child_session.updated", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "child_session_id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "child": {"id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "object": "child_session", "parent_session_id": "c34042ba7bc845e3adaeedf641542d21", "title": "tests:tests", "task_summary": null, "tool": "tests", "session_name": "tests", "kind": "sub_agent", "created_at": 1797357389, "updated_at": 1797357391, "agent_id": "ffb702a0f51642f38f68e722b4ece55d", "agent_name": null, "current_task_id": null, "current_task_status": "in_progress", "busy": true, "labels": {"omnigent.client_surface": "web", "omnigent.last_context_tokens": "15", "omnigent.last_context_window": "128000", "omnigent.last_task_error_agent_name": "", "omnigent.last_task_error_at": "", "omnigent.last_task_error_cause": "", "omnigent.last_task_error_code": "", "omnigent.last_task_error_item_id": "", "omnigent.last_task_error_message": "", "omnigent.last_task_error_remediation": "", "omnigent.last_task_error_runner_id": "", "omnigent.last_task_error_title": "", "omnigent.latest_activity_error": "", "omnigent.latest_activity_error_response": "", "omnigent.subagent.dispatch_id": "subagent_5b0fdb237c32"}, "last_task_error": null, "last_message_preview": "Replay dispatched; waiting on it.", "pending_elicitations_count": 1, "routed_model": null, "routing_decision_id": null, "depth": null}}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "c34042ba7bc845e3adaeedf641542d21", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-upbdz1za/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "c34042ba7bc845e3adaeedf641542d21", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "viewers": []}
+
+
+d0
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_a25375d1b24af81924806d00ac7c1319", "action": "accept", "reason": null}
+
+
+cc
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_a25375d1b24af81924806d00ac7c1319", "action": null, "reason": null}
+
+
+37a
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "context_tokens": null, "context_window": null, "total_cost_usd": null, "cost_hidden": null, "usage_by_model": {"replay": {"input_tokens": 20, "output_tokens": 10, "total_tokens": 30, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "lint": {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "tests": {"input_tokens": 20, "output_tokens": 10, "total_tokens": 30, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "delegator": {"input_tokens": 40, "output_tokens": 20, "total_tokens": 60, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}}}
+
+
+61b
+event: session.child_session.updated
+data: {"sequence_number": null, "type": "session.child_session.updated", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "child_session_id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "child": {"id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "object": "child_session", "parent_session_id": "c34042ba7bc845e3adaeedf641542d21", "title": "tests:tests", "task_summary": null, "tool": "tests", "session_name": "tests", "kind": "sub_agent", "created_at": 1797357389, "updated_at": 1797357447, "agent_id": "ffb702a0f51642f38f68e722b4ece55d", "agent_name": null, "current_task_id": null, "current_task_status": "in_progress", "busy": true, "labels": {"omnigent.client_surface": "web", "omnigent.last_context_tokens": "15", "omnigent.last_context_window": "128000", "omnigent.last_task_error_agent_name": "", "omnigent.last_task_error_at": "", "omnigent.last_task_error_cause": "", "omnigent.last_task_error_code": "", "omnigent.last_task_error_item_id": "", "omnigent.last_task_error_message": "", "omnigent.last_task_error_remediation": "", "omnigent.last_task_error_runner_id": "", "omnigent.last_task_error_title": "", "omnigent.latest_activity_error": "", "omnigent.latest_activity_error_response": "", "omnigent.subagent.dispatch_id": "subagent_5b0fdb237c32"}, "last_task_error": null, "last_message_preview": "[System: sub-agent replay/replay finished (completed) \u2014 1 result waiting in inbox. Call sys_read_inbox to collect.]", "pending_elicitations_count": 0, "routed_model": null, "routing_decision_id": null, "depth": null}}
+
+
+1af
+event: session.child_session.updated
+data: {"sequence_number": null, "type": "session.child_session.updated", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "child_session_id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "child": {"id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "title": "tests:tests", "tool": "tests", "session_name": "tests", "busy": false, "current_task_status": "completed", "last_message_preview": "Tests pass."}}
+
+
+37a
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "context_tokens": null, "context_window": null, "total_cost_usd": null, "cost_hidden": null, "usage_by_model": {"replay": {"input_tokens": 20, "output_tokens": 10, "total_tokens": 30, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "lint": {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "tests": {"input_tokens": 30, "output_tokens": 15, "total_tokens": 45, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}, "delegator": {"input_tokens": 40, "output_tokens": 20, "total_tokens": 60, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}}}
+
+
+1d3
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "3b2ffe012d342bc0cebe51e0a7623f1e", "response_id": "subagent_3b2ffe012d342bc0cebe51e0a7623f1e", "type": "resource_event", "status": "completed", "created_at": 1797357447, "event_type": "session.subagent.returned", "resource_id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "resource_type": "session", "resource": {"title": "tests", "status": "completed"}}}
+
+
+5ad
+event: session.child_session.updated
+data: {"sequence_number": null, "type": "session.child_session.updated", "conversation_id": "c34042ba7bc845e3adaeedf641542d21", "child_session_id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "child": {"id": "3a71e2c27d2b4d1395b3ad9fc226e3f3", "object": "child_session", "parent_session_id": "c34042ba7bc845e3adaeedf641542d21", "title": "tests:tests", "task_summary": null, "tool": "tests", "session_name": "tests", "kind": "sub_agent", "created_at": 1797357389, "updated_at": 1797357447, "agent_id": "ffb702a0f51642f38f68e722b4ece55d", "agent_name": null, "current_task_id": null, "current_task_status": "completed", "busy": false, "labels": {"omnigent.client_surface": "web", "omnigent.last_context_tokens": "15", "omnigent.last_context_window": "128000", "omnigent.last_task_error_agent_name": "", "omnigent.last_task_error_at": "", "omnigent.last_task_error_cause": "", "omnigent.last_task_error_code": "", "omnigent.last_task_error_item_id": "", "omnigent.last_task_error_message": "", "omnigent.last_task_error_remediation": "", "omnigent.last_task_error_runner_id": "", "omnigent.last_task_error_title": "", "omnigent.latest_activity_error": "", "omnigent.latest_activity_error_response": "", "omnigent.subagent.dispatch_id": "subagent_5b0fdb237c32"}, "last_task_error": null, "last_message_preview": "Tests pass.", "pending_elicitations_count": 0, "routed_model": null, "routing_decision_id": null, "depth": null}}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+

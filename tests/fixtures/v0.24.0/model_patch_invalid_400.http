@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X PATCH 'http://127.0.0.1:7190/v1/sessions/adfe11f86fb1441394b6bab28ffc7930' -H content-type: application/json --data-binary {"model_override":"not a model!"} (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 400 Bad Request
+date: Tue, 15 Dec 2026 16:24:17 GMT
+server: uvicorn
+content-length: 177
+content-type: application/json
+x-request-id: cb4812e5315245cb9584668ce0065eb2
+
+{"error":{"code":"invalid_input","message":"invalid model_override: model must start with a letter or digit and contain only letters, digits, and the characters . _ : / [ ] -"}}

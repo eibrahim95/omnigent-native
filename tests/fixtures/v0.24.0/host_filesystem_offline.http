@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7160/v1/hosts/ad3cc3b10fb0407b9e267291f1753715/filesystem?limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 409 Conflict
+date: Mon, 14 Dec 2026 17:40:15 GMT
+server: uvicorn
+content-length: 57
+content-type: application/json
+x-request-id: e09a4e21861b4293bdd15e992cb226f5
+
+{"error":{"code":"conflict","message":"host is offline"}}

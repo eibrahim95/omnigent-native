@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): PATCH /v1/projects/{id} answer unmuting the design's omnigent-native project; wire shape of the v0.24.0 captures project_get_alpha.http, project_patch_alpha_muted.http and project_post_legacy2.http (spec21 notes/research.md, GET / PATCH / POST /v1/projects).
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"id":"6f6d6e6967656e742d6e617469766500","object":"project","name":"omnigent-native","created_at":1797100000,"updated_at":1797100200,"config":{"default_agent":"hello_world","workspace":"/home/dev/omnigent-native"}}

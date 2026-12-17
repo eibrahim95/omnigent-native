@@ -1,0 +1,9 @@
+# [ran] GET http://127.0.0.1:47910/v1/me (Authorization: Bearer <native token>) (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 15:46:11 GMT
+server: uvicorn
+content-length: 48
+content-type: application/json
+x-request-id: 67b564761ee14dd58e8c6e9fb5828739
+
+{"user_id":"probe@example.com","is_admin":false}

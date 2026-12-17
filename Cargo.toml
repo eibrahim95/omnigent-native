@@ -1,0 +1,54 @@
+[package]
+name = "omnigent_native"
+version = "0.1.0"
+edition = "2024"
+description = "Unofficial native desktop client for Omnigent, built with Rust and GPUI"
+repository = "https://github.com/eibrahim95/omnigent-native"
+license = "Apache-2.0"
+
+[dependencies]
+alacritty_terminal = { version = "0.26.0", default-features = false }
+anyhow = "1"
+async-channel = "2.5"
+base64 = "0.22"
+directories = "6"
+getrandom = "0.3"
+gpui-kit = "=1.0.0"
+jiff = "1.1"
+keyring = "4.2"
+open = "5"
+rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite_migration = "2.9"
+rust-i18n = "4.2"
+rustls = { version = "0.23", default-features = false, features = ["std"] }
+rustls-platform-verifier = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+similar = "2.7.0"
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "default-syntaxes", "regex-fancy"] }
+sys-locale = "0.3"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+two-face = { version = "0.4.5", default-features = false, features = ["syntect-fancy"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls", "platform-verifier"] }
+url = "2.5"
+
+[dev-dependencies]
+gpui-kit = { version = "=1.0.0", features = ["test-support"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs"] }
+tempfile = "3"
+
+[profile.dev.package]
+gpui = { opt-level = 3 }
+gpui_platform = { opt-level = 3 }
+gpui-component = { opt-level = 3 }
+gpui-kit = { opt-level = 3 }
+gpui-kit-assets = { opt-level = 3 }
+taffy = { opt-level = 3 }
+ttf-parser = { opt-level = 3 }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_System_Console"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.19", default-features = false, features = ["blocking-api"] }

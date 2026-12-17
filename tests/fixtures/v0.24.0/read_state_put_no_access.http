@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X PUT 'http://127.0.0.1:6981/v1/sessions/6b3bdf580c4e4b60b53394e80812d720/read-state' -H 'content-type: application/json' --data-binary '{"last_seen":1797107000,"unread":false}' '-H' 'X-Forwarded-Email: bob@example.com' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 20:27:08 GMT
+server: uvicorn
+content-length: 65
+content-type: application/json
+x-request-id: a103eb8f69064fb0b4f2579b3b5e7d1c
+
+{"error":{"code":"not_found","message":"Conversation not found"}}

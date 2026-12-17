@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:48201/.well-known/nothing (omnigent 0.24.0 server --host 127.0.0.1, header mode, 2026-12-11): the server's own 404 for a .well-known path it does not serve
+HTTP/1.1 404 Not Found
+date: Fri, 11 Dec 2026 19:39:42 GMT
+server: uvicorn
+content-length: 52
+content-type: application/json
+x-request-id: 86283df9d7f44055b6b8ebc3f9a4d85a
+
+{"error":{"code":"not_found","message":"Not found"}}

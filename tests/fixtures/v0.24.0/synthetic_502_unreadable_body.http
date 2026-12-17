@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): a 502 whose chunked body is malformed, so the body cannot be read; only the status is usable.
+HTTP/1.1 502 Bad Gateway
+content-type: text/html
+transfer-encoding: chunked
+
+zz

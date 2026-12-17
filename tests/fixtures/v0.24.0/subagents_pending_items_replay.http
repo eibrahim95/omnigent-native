@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7230/v1/sessions/f425965cdc8a49fa9348cd744d651123/items?limit=100&order=desc' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent delegator > tests > replay with ask_on_os_tools, the grandchild's approval pending, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 18:01:08 GMT
+server: uvicorn
+content-length: 420
+content-type: application/json
+x-request-id: 8478130ca74f44cd9612c5c89894f7ab
+
+{"object":"list","data":[{"id":"377de1fa7df24e01bcacdfaa9ee17826","response_id":"turn_eb9b480d0c3242b092cc265d1ac06941","type":"message","status":"completed","created_at":1797357658,"role":"user","content":[{"type":"input_text","text":"Replay the 64 recorded frames against the client."}],"user_authored":true}],"first_id":"377de1fa7df24e01bcacdfaa9ee17826","last_id":"377de1fa7df24e01bcacdfaa9ee17826","has_more":false}

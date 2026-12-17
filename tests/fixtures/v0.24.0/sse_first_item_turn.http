@@ -1,0 +1,131 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:6960/v1/sessions/9ad6a61dda4e4b05a1486ee1df733596/stream' for 20s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:53:12 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3236512-ec08882b8bb941d6b6e20028a1398083
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 47c6e900f2534b4b92cecbd766a21c98
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "9ad6a61dda4e4b05a1486ee1df733596", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "viewers": []}
+
+
+ad
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "pending": true}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "pending": false}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "9ad6a61dda4e4b05a1486ee1df733596", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-wyvfc7yq/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "pending": false}
+
+
+17e
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "d453113ffeb04d42ab5c95bca0963575", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "Hello [turn-c6067116]"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1cf
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_8bc9978fb1904eb697a26ac0", "object": "response", "status": "in_progress", "model": "hello_world", "created_at": 1797069195, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 3, "type": "response.output_text.delta", "delta": "Hello. ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 4, "type": "response.output_text.delta", "delta": "This ", "message_id": null, "index": null, "final": null}
+
+
+a8
+event: response.output_text.delta
+data: {"sequence_number": 5, "type": "response.output_text.delta", "delta": "is ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 6, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 7, "type": "response.output_text.delta", "delta": "first ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 8, "type": "response.output_text.delta", "delta": "item ", "message_id": null, "index": null, "final": null}
+
+
+a8
+event: response.output_text.delta
+data: {"sequence_number": 9, "type": "response.output_text.delta", "delta": "in ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 10, "type": "response.output_text.delta", "delta": "this ", "message_id": null, "index": null, "final": null}
+
+
+ae
+event: response.output_text.delta
+data: {"sequence_number": 11, "type": "response.output_text.delta", "delta": "session.", "message_id": null, "index": null, "final": null}
+
+
+19c
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "2c28f1134fa042dfadb9e3e5e560801c", "response_id": "resp_8bc9978fb1904eb697a26ac0", "type": "message", "status": "completed", "created_at": 1797069199, "role": "assistant", "content": [{"type": "output_text", "text": "Hello. This is the first item in this session."}], "model": "hello_world"}}
+
+
+9e
+event: session.model
+data: {"sequence_number": null, "type": "session.model", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "model": "gpt-4o-mini"}
+
+
+1a2
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "context_tokens": 19, "context_window": 128000, "total_cost_usd": 6.9e-06, "cost_hidden": null, "usage_by_model": {"gpt-4o-mini": {"input_tokens": 10, "output_tokens": 9, "total_tokens": 19, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": 6.9e-06}}}
+
+
+2b4
+event: response.completed
+data: {"sequence_number": 12, "type": "response.completed", "response": {"id": "resp_8bc9978fb1904eb697a26ac0", "object": "response", "status": "completed", "model": "hello_world", "created_at": 1797069199, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 10, "output_tokens": 9, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 19, "context_tokens": 19, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "gpt-4o-mini", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "9ad6a61dda4e4b05a1486ee1df733596", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+

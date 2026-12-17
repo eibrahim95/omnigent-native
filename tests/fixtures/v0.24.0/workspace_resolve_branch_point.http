@@ -1,0 +1,19 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/ResolveWorkingCopyBase -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{"comparison":{"kind":"COMPARISON_KIND_BRANCH_POINT"}}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, git workspace on feat/reconnect, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:26:50 GMT
+server: uvicorn
+content-type: application/json
+content-encoding: identity
+vary: Accept-Encoding
+x-request-id: 989c40589d8e468eb556b6177e8b9c93
+content-length: 273
+
+{
+  "base": {
+    "kind": "COMPARISON_KIND_BRANCH_POINT",
+    "head": "b1da9e0b40690e7bfd2be816d13f12c92b4d6d71",
+    "base": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "reference": "origin/main",
+    "referenceCommit": "cc6d1f60f17f69537f4f5406d530192775e12283"
+  }
+}

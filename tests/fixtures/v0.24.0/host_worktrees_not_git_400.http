@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7190/v1/hosts/4672cf8357e3429e9bc1cd3aeadc7684/worktrees?path=%2Fhome%2Fuser%2Flive%2Fs29%2Frun%2Fworkspace' (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 400 Bad Request
+date: Tue, 15 Dec 2026 15:38:30 GMT
+server: uvicorn
+content-length: 93
+content-type: application/json
+x-request-id: 2239d6e0fdf04b2e9c339766a7880407
+
+{"detail":"worktree listing failed: not a git repository: /home/user/live/s29/run/workspace"}

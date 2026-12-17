@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Omnigent
+Name[ar]=Omnigent
+Comment=Native desktop client for Omnigent
+Comment[ar]=عميل سطح مكتب أصلي لـ Omnigent
+Exec=omnigent_native
+Icon=io.github.eibrahim95.omnigent_native
+Terminal=false
+Categories=Utility;
+StartupWMClass=io.github.eibrahim95.omnigent_native

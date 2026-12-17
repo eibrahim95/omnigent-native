@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X PATCH 'http://127.0.0.1:6981/v1/projects/63233ebf2e0a4fb09543bc9c04d9b4ce' -H 'content-type: application/json' --data-binary '{"config":{"icon":"🚀","default_agent":"hello_world"}}' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 20:26:54 GMT
+server: uvicorn
+content-length: 178
+content-type: application/json
+x-request-id: d80fcb509a3b4f7c9d17bea7ab74ef18
+
+{"id":"63233ebf2e0a4fb09543bc9c04d9b4ce","object":"project","name":"Alpha","created_at":1797107208,"updated_at":1797107215,"config":{"icon":"🚀","default_agent":"hello_world"}}

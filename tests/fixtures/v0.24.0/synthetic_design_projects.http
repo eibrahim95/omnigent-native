@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by notes/scripts/gen_design_fixtures.py for the hub-sessions-01-default screenshot; wire shape of the v0.24.0 single-user captures.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+[{"id":"646f63732d7369746500000000000000","name":"docs-site","icon":null,"muted":false},{"id":"696e6672610000000000000000000000","name":"infra","icon":null,"muted":true},{"id":"6c65646765722d617069000000000000","name":"ledger-api","icon":null,"muted":false},{"id":"6f6d6e6967656e742d6e617469766500","name":"omnigent-native","icon":null,"muted":false}]

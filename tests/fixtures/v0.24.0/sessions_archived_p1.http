@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=archived&expand_families=true' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:44 GMT
+server: uvicorn
+content-length: 1346
+content-type: application/json
+x-request-id: 02690393e86e4cc393b04c1c1272ff33
+
+{"object":"list","data":[{"id":"cfed7dd34c274bfb9d8fdf921fde14ed","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797015642,"updated_at":1797015672,"title":"Old spike: websocket fan-out","labels":{"omnigent.archived_at":"1797015786","omnigent.client_surface":"web"},"permission_level":4,"owner":"alice","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":true,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false},{"id":"ab775f94ab9f45d99396d8aa12ebcdf8","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797015592,"updated_at":1797015622,"title":"Old docs draft","labels":{"omnigent.archived_at":"1797015786","omnigent.client_surface":"web"},"permission_level":4,"owner":"alice","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":true,"comments_count":0,"viewer_unread":false,"project_id":"beced0a094d04938a8b83d96885d63af","pull_requests_synced":false}],"first_id":"cfed7dd34c274bfb9d8fdf921fde14ed","last_id":"ab775f94ab9f45d99396d8aa12ebcdf8","has_more":false,"page_boundary":{"id":"ab775f94ab9f45d99396d8aa12ebcdf8","created_at":1797015592,"updated_at":1797015622}}

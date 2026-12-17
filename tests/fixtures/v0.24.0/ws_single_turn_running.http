@@ -1,0 +1,9 @@
+# [ran] 2026-12-12T11:49:14+0200 curl -sS -i 'http://127.0.0.1:6952/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&expand_families=true'  (single-user, viewer local; 6 s into turn 1, the mock still holding its reply)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:49:14 GMT
+server: uvicorn
+content-length: 1251
+content-type: application/json
+x-request-id: 7b7b5466edbf4484bdb60841c119f2fc
+
+{"object":"list","data":[{"id":"bb8170ebfc2c4ae9b96c608dbf64acd0","agent_id":"07d96e503e254164864cda37cae7d9b0","agent_name":"hello_world","harness":"openai-agents","status":"running","created_at":1797068946,"updated_at":1797068948,"title":"Turn probe","labels":{"omnigent.client_surface":"web","omnigent.last_task_error_agent_name":"","omnigent.last_task_error_at":"","omnigent.last_task_error_cause":"","omnigent.last_task_error_code":"","omnigent.last_task_error_item_id":"","omnigent.last_task_error_message":"","omnigent.last_task_error_remediation":"","omnigent.last_task_error_runner_id":"","omnigent.last_task_error_title":"","omnigent.ui":"terminal"},"runner_id":"runner_token_8ec068e000961253338f39900df756da","host_id":"95c4cb9baa0043858b006f6daa8d14d3","permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"workspace":"/home/user/fixtures/spec9/single/workspace","archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":true}],"first_id":"bb8170ebfc2c4ae9b96c608dbf64acd0","last_id":"bb8170ebfc2c4ae9b96c608dbf64acd0","has_more":false,"page_boundary":{"id":"bb8170ebfc2c4ae9b96c608dbf64acd0","created_at":1797068946,"updated_at":1797068948}}

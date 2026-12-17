@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7120/v1/sessions/9845d057a3524a7a8c0d3ff119583f69/items?limit=100&order=desc&after=0123456789abcdef0123456789abcdef' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 400 Bad Request
+date: Sun, 13 Dec 2026 20:15:59 GMT
+server: uvicorn
+content-length: 151
+content-type: application/json
+x-request-id: 6ad947d764a74ff1aa9e7dd4167f687d
+
+{"error":{"code":"stale_cursor","message":"pagination cursor '0123456789abcdef0123456789abcdef' no longer exists; restart the enumeration without it"}}

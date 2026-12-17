@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of notes/fixtures/host_filesystem_home.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"name":"code","path":"/home/me/code","type":"directory","bytes":null,"modified_at":1797269922},{"name":"Documents","path":"/home/me/Documents","type":"directory","bytes":null,"modified_at":1797269921},{"name":"Downloads","path":"/home/me/Downloads","type":"directory","bytes":null,"modified_at":1797269920}],"first_id":null,"last_id":null,"has_more":false}

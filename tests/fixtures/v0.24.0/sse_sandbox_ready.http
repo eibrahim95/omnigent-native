@@ -1,0 +1,118 @@
+# [ran] 'curl' '-sS' '-N' '-i' '--max-time' '25' 'http://127.0.0.1:7250/v1/sessions/8e01d618235f484fa185e5595720f7e3/stream' (omnigent 0.24.0, local-process sandbox launcher, 2026-12-16); body re-framed one HTTP chunk per event, as --raw prints it
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:47:09 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 23777-6a021350f19145438bd03a0e196985cc
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: bcfe89c87af44e82947539ee81f37cf8
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "8e01d618235f484fa185e5595720f7e3", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "viewers": []}
+
+
+e1
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "stage": "cloning", "error": null, "provider": "local", "details": null}
+
+
+e2
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "stage": "starting", "error": null, "provider": "local", "details": null}
+
+
+e4
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "stage": "connecting", "error": null, "provider": "local", "details": null}
+
+
+df
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "stage": "ready", "error": null, "provider": "local", "details": null}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1e6
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "c92dcb4763ee519cab135e22c00a05a2", "type": "message", "data": {"role": "user", "content": [{"type": "input_file", "file_id": "fc604e91044f4bbbbb1211c9bd5994ce", "filename": "notes.txt"}, {"type": "input_text", "text": "Summarise the attached notes."}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+ad
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "pending": true}
+
+
+1cd
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_f2c3724089724ba297398a2e", "object": "response", "status": "in_progress", "model": "delegator", "created_at": 1797385638, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "pending": false}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "8e01d618235f484fa185e5595720f7e3", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-7adydwmm/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "pending": false}
+
+
+e4
+event: response.output_text.delta
+data: {"sequence_number": 3, "type": "response.output_text.delta", "delta": "Read notes.txt: it lists two checks, lint and tests. Both pass.", "message_id": null, "index": null, "final": null}
+
+
+1ab
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "6c14e0c869cd460aab8048df8a3b9895", "response_id": "resp_f2c3724089724ba297398a2e", "type": "message", "status": "completed", "created_at": 1797385640, "role": "assistant", "content": [{"type": "output_text", "text": "Read notes.txt: it lists two checks, lint and tests. Both pass."}], "model": "delegator"}}
+
+
+9c
+event: session.model
+data: {"sequence_number": null, "type": "session.model", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "model": "delegator"}
+
+
+19b
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "context_tokens": 21, "context_window": 128000, "total_cost_usd": null, "cost_hidden": null, "usage_by_model": {"delegator": {"input_tokens": 10, "output_tokens": 11, "total_tokens": 21, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": null}}}
+
+
+2b0
+event: response.completed
+data: {"sequence_number": 4, "type": "response.completed", "response": {"id": "resp_f2c3724089724ba297398a2e", "object": "response", "status": "completed", "model": "delegator", "created_at": 1797385640, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 10, "output_tokens": 11, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 21, "context_tokens": 21, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "delegator", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "8e01d618235f484fa185e5595720f7e3", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+53
+curl: (28) Operation timed out after 25001 milliseconds with 5795 bytes received
+
+
+
+0
+

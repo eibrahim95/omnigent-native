@@ -1,0 +1,9 @@
+# [ran] 'curl' '-sS' '-i' '-X' 'POST' 'http://127.0.0.1:7250/v1/sessions' '--form-string' 'metadata={"initial_input": {"type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "hi"}]}}, "agent_id": "45f93fe750a3447dae162875bdf681a7", "host_type": "managed", "workspaces": [], "host_id": "af9d9ebc41b742e9a58e51f141f7dbc3", "labels": {"omnigent.client_create_token": "tmp-42af05c3-bd18-4567-99ee-6e3c8a3e484a"}, "sandbox_provider": "modal"}' '-F' 'initial_files=@/home/user/live/s17/fixtures/notes.txt;type=text/plain' (omnigent 0.24.0, local-process sandbox launcher, 2026-12-16)
+HTTP/1.1 400 Bad Request
+date: Wed, 16 Dec 2026 01:47:49 GMT
+server: uvicorn
+content-length: 125
+content-type: application/json
+x-request-id: f8a543458c404ef9808dd4f48d6a76f3
+
+{"error":{"code":"invalid_input","message":"sandbox provider 'modal' is not configured on this server — available: local"}}

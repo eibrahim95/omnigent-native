@@ -1,0 +1,9 @@
+# [ran] 'curl' '-sS' '-i' 'http://127.0.0.1:7250/v1/hosts' (omnigent 0.24.0, local-process sandbox launcher, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:47:34 GMT
+server: uvicorn
+content-length: 1575
+content-type: application/json
+x-request-id: 8f23a77e36a04e4a99edf1a0eee32e77
+
+{"hosts":[{"host_id":"116adb4ef5af4a359c4375d84335bbec","name":"managed-116adb4e","owner":"local","status":"online","sandbox_provider":"local","configured_harnesses":{"agy":"needs-auth","grok-build":false,"native-kimi":false,"pi-native":"binary-missing","native-opencode":"binary-missing","antigravity-native":false,"native-hermes":false,"hermes":false,"codex-native":"binary-missing","openai-agents-sdk":true,"kimi":false,"native-claude":"binary-missing","native-antigravity":false,"native-kiro":false,"devin-native":false,"goose":false,"openai-agents":true,"native-agy":false,"opencode-native":"binary-missing","opencode":"binary-missing","claude_sdk":"needs-auth","devin-acp":false,"kimi-native":false,"antigravity":"needs-auth","agents_sdk":true,"google-antigravity":"needs-auth","qwen-native":false,"native-qwen":false,"devin":false,"open-responses":true,"codex":"binary-missing","jcode":false,"goose-native":false,"hermes-native":false,"github-copilot":false,"copilot":false,"cursor-native":"binary-missing","native-devin":false,"native-goose":false,"native-pi":"binary-missing","grok":false,"claude":"needs-auth","qwen":false,"native-codex":"binary-missing","pi":"binary-missing","qwen-code":false,"acp":false,"claude-native":"binary-missing","cursor":false,"kiro-native":false,"agy-native":false,"kimi-code":false,"native-cursor":"binary-missing","claude-sdk":"needs-auth"},"gateway_inference":{"claude-native":false,"native-claude":false,"codex":false,"codex-native":false,"native-codex":false},"interactive_shells":["bash"],"long_session_messages_supported":true}]}

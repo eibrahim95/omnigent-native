@@ -1,0 +1,11 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:47901/oauth/token -d grant_type=refresh_token -d refresh_token=<login refresh_token whose grant approved_at was set 31 days back in the scratch DB> (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, 2026-12-11)
+HTTP/1.1 400 Bad Request
+date: Fri, 11 Dec 2026 10:53:22 GMT
+server: uvicorn
+cache-control: no-store
+pragma: no-cache
+content-length: 25
+content-type: application/json
+x-request-id: 895190210e244cc191e69edf79d18cd0
+
+{"error":"expired_token"}

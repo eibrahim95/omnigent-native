@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7190/v1/sessions/2c9a762a2fa6493181c6306447828ef1/items?limit=100&order=desc' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15; no turns yet)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 14:58:49 GMT
+server: uvicorn
+content-length: 733
+content-type: application/json
+x-request-id: 6e78cf17007046bd8ea1cc9c4513e169
+
+{"object":"list","data":[{"id":"2ac10679f0674cf18e716c5ea437797b","response_id":"2c9a762a2fa6493181c6306447828ef1","type":"resource_event","status":"completed","created_at":1797346697,"event_type":"session.resource.created","resource_id":"terminal_tui_main","resource_type":"terminal","resource":{"id":"terminal_tui_main","object":"session.resource","type":"terminal","session_id":"2c9a762a2fa6493181c6306447828ef1","name":"tui:main","metadata":{"terminal_name":"tui","session_key":"main","running":true,"tmux_socket":"/tmp/omnigent-terminal-910fx1n0/tmux.sock","tmux_target":"main"},"environment":"env_terminal_tui_main"}}],"first_id":"2ac10679f0674cf18e716c5ea437797b","last_id":"2ac10679f0674cf18e716c5ea437797b","has_more":false}

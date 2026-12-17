@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7190/v1/sessions' -d '{"agent_id":"<hello_world>","host_id":"<host>","workspace":"/home/user/live/s29/run/workspace/repo","git":{"branch_name":"bad..name"}}' (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 400 Bad Request
+date: Tue, 15 Dec 2026 15:28:10 GMT
+server: uvicorn
+content-length: 93
+content-type: application/json
+x-request-id: 86ae77937f5b46108300f0fcf48d8496
+
+{"error":{"code":"invalid_input","message":"branch name must not contain '..': 'bad..name'"}}

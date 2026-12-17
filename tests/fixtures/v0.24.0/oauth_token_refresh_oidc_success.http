@@ -1,0 +1,11 @@
+# [ran] POST http://127.0.0.1:47910/oauth/token (grant_type=refresh_token, refresh_token=<native refresh_token>) (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 15:46:11 GMT
+server: uvicorn
+cache-control: no-store
+pragma: no-cache
+content-length: 457
+content-type: application/json
+x-request-id: 715bf331258b4df0bd0b218204e310d4
+
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9iZUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NzAwMzk3MiwiZXhwIjoxNzk3MDA3NTcyLCJwcm92aWRlciI6Im9pZGMiLCJqdGkiOiJhR0JOVGtoY1pPaGREeE1nc3BaOXJRIiwiYWN0Ijp7ImNsaWVudF9pZCI6Im9tbmlnZW50LWNsaSJ9LCJncmFudF9pZCI6Ii13OUdXZEc2N3VwQTZaLXl2dUFFYnlPM3p0RmpPOWpiIn0.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refresh_token":"redactedGrant100000000000000000000000000000","token_type":"Bearer","expires_in":3600}

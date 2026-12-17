@@ -1,0 +1,10 @@
+# [synthetic] the body of `curl -si 'http://127.0.0.1:6952/v1/sessions/4f4306fb686644f499be74bf9f3d431a?include_items=false&include_liveness=false&include_live_status=false&include_usage=false'` (spec #9 single-user v0.24.0 server, 2026-12-12) with its id and title made Live C's and taken out of the archive (archived false, no omnigent.archived_at).
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 11:36:53 GMT
+server: uvicorn
+content-length: 1460
+content-type: application/json
+cache-control: no-store
+x-request-id: 61644af0296841a5a7a1d1342ed2bac0
+
+{"family":null,"id":"4d6a4628c9244eda857774cdf4b6b010","agent_id":"07d96e503e254164864cda37cae7d9b0","agent_name":"hello_world","status":"idle","background_agents":null,"background_task_count":null,"background_tasks":null,"created_at":1797069210,"updated_at":1797069291,"title":"Live C","labels":{"omnigent.client_surface":"web"},"runner_id":null,"host_id":null,"side_chat_settings_supported":false,"runner_online":null,"host_online":null,"host_resumable":false,"reasoning_effort":null,"items":[],"permission_level":4,"sub_agent_name":null,"kind":"default","parent_session_id":null,"root_conversation_id":"4f4306fb686644f499be74bf9f3d431a","llm_model":"gpt-4o-mini","harness":"openai-agents","permission_mode":null,"model_override":null,"cost_control_mode_override":null,"subagent_routing_override":null,"share_workspace_files":false,"context_window":128000,"last_total_tokens":null,"total_cost_usd":null,"cost_hidden":null,"usage_by_model":null,"usage_included":false,"native_usage_baseline":null,"last_task_error":null,"external_session_id":null,"terminal_launch_args":null,"pending_elicitations":[],"pending_inputs":[],"failed_inputs":[],"workspace":null,"git_branch":null,"archived":false,"todos":[],"model_options":[],"inference_configured":false,"inference_error":null,"terminal_pending":false,"sandbox_profile":null,"sandbox_status":null,"mcp_startup":null,"active_response_id":null,"project_id":null,"side_chat_parent_id":null,"side_chat_allowed":true}

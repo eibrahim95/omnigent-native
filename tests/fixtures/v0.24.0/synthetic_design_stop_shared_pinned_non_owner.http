@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written for spec20 #92 Stop session screenshots from synthetic_design_live_mine.http (alice's pin); "Fix SSE reconnect after sleep" is host-spawned (host_id and runner_id as in sessions_stoppable_owner.http) and waits on the viewer.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"id":"00000000000000000000000000000009","agent_id":"32fb1137111841728db61e114a876303","agent_name":"hello_world","harness":"openai-agents","status":"running","created_at":1797014460,"updated_at":1797014460,"title":"Fix SSE reconnect after sleep","labels":{"omnigent.client_surface":"web","omnigent.pinned":"1797015000001"},"permission_level":2,"owner":"alice","shared_with_others":false,"pending_elicitations_count":2,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":"6f6d6e6967656e742d6e617469766500","pull_requests_synced":false,"host_id":"3c37cebd84144df5ab7451a7331c74ee","runner_id":"runner_token_fd978c8cc2fd0c09bf8ae16b28e560cd"}],"first_id":"00000000000000000000000000000009","last_id":"00000000000000000000000000000009","has_more":false}

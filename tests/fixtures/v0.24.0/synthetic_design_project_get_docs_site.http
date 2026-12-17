@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): GET /v1/projects/{id} of the docs-site project with a stored default agent; wire shape of the v0.24.0 capture project_get_alpha.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"id":"d0c5d0c5d0c5d0c5d0c5d0c5d0c5d0c5","object":"project","name":"docs-site","created_at":1797100300,"updated_at":null,"config":{"default_agent":"hello_world"}}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6990/v1/sessions/9763ea82697a4b828a57c3bcc69a151e/events' -H content-type: application/json --data-binary {"type":"interrupt","data":{}} (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 202 Accepted
+date: Sun, 13 Dec 2026 14:49:35 GMT
+server: uvicorn
+content-length: 16
+content-type: application/json
+x-request-id: 4e60b4ddbaa349ff90f8d73e9e4d1992
+
+{"queued":false}

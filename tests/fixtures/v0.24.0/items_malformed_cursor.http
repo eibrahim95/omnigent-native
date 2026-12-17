@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7120/v1/sessions/9845d057a3524a7a8c0d3ff119583f69/items?limit=100&order=desc&after=msg_does_not_exist' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 404 Not Found
+date: Sun, 13 Dec 2026 20:15:59 GMT
+server: uvicorn
+content-length: 53
+content-type: application/json
+x-request-id: de5096ed57af494eb8313900aeafd7c8
+
+{"error":{"code":"not_found","message":"Not found."}}

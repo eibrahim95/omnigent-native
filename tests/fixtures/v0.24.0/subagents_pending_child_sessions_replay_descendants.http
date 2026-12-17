@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7230/v1/sessions/f425965cdc8a49fa9348cd744d651123/child_sessions?descendants=true&max_depth=3&limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent delegator > tests > replay with ask_on_os_tools, the grandchild's approval pending, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 18:01:08 GMT
+server: uvicorn
+content-length: 75
+content-type: application/json
+x-request-id: 85e64cb70b9d49f69f0e8c879e64a8bf
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false}

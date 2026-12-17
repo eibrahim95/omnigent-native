@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7250/v1/sessions/{id}/resources/environments/default/diff/api/src/main.rs (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, workspace holding two Git repositories api/ and web/ plus PLAN.md written by the agent)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 06:28:10 GMT
+server: uvicorn
+content-length: 254
+content-type: application/json
+x-request-id: 9920a2b856134d74994d3cbfecbb4773
+
+{"object":"session.environment.filesystem.file_diff","path":"api/src/main.rs","before":"fn main() {\n    serve(8080);\n}\n","after":"fn main() {\n    let port = std::env::var(\"PORT\").unwrap_or(\"8080\".into());\n    serve(port.parse().unwrap());\n}\n"}

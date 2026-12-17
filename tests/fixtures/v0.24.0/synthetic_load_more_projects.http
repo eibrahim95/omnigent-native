@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by notes/scripts/gen_load_more_fixtures.py for the sessions-load-more screenshot; wire shape of the v0.24.0 single-user captures.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+[{"id":"6f6d6e6967656e742d6e617469766500","name":"omnigent-native","icon":null,"muted":false}]

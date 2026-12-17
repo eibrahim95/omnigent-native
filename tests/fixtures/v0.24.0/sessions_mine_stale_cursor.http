@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&expand_families=true&after=00000000000000000000000000000000' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 400 Bad Request
+date: Fri, 11 Dec 2026 19:03:44 GMT
+server: uvicorn
+content-length: 151
+content-type: application/json
+x-request-id: 3a1836d553c54c0b86a6a22906fb4e74
+
+{"error":{"code":"stale_cursor","message":"pagination cursor '00000000000000000000000000000000' no longer exists; restart the enumeration without it"}}

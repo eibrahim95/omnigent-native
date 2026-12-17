@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7160/v1/hosts/ad3cc3b10fb0407b9e267291f1753715/filesystem?limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 200 OK
+date: Mon, 14 Dec 2026 17:38:52 GMT
+server: uvicorn
+content-length: 295
+content-type: application/json
+x-request-id: c75e92b1c1b04376a19d24e7e656014f
+
+{"object":"list","data":[{"name":".codex","path":"/home/user/fixtures/spec16/home/.codex","type":"directory","bytes":null,"modified_at":1797269922},{"name":".omnigent","path":"/home/user/fixtures/spec16/home/.omnigent","type":"directory","bytes":null,"modified_at":1797269922}],"has_more":false}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/GetCapabilities -H 'content-type: application/json' -d '{}' (omnigent 0.24.0, stock flags: workspace_api_server_access off, 2026-12-16)
+HTTP/1.1 404 Not Found
+date: Wed, 16 Dec 2026 01:36:38 GMT
+server: uvicorn
+content-type: application/json
+x-request-id: 179c7417eb2545589ee8e74870c91c38
+content-length: 42
+
+{"detail":"The workspace API is disabled"}

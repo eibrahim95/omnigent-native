@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of the spec #21 capture tests/fixtures/v0.24.0/project_get_alpha.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"id":"6f6d6e6967656e742d6e617469766500","object":"project","name":"omnigent-native","created_at":1797100000,"updated_at":null,"config":{"host_id":"ad3cc3b10fb0407b9e267291f1753715","workspace":"/home/user/fixtures/spec16/workspace","agent_id":"eac9e787e68ae6774d77e618031c287a"}}

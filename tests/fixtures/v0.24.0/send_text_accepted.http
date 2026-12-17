@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/5f45d90e20374e95a0d9401bbf12d72f/events' -H content-type: application/json -H x-omnigent-hold-when-host-offline: on --data-binary @text_send.json (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 202 Accepted
+date: Sat, 12 Dec 2026 20:25:19 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+x-request-id: 76b20a9c94e14330a9ab51b0e8432ceb
+
+{"queued":true,"item_id":"5d1c0a3c8f8e4b6a9a2e7f00c0ffee01"}

@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): derived from synthetic_session_snapshot_sent_attachments.http as spec12 notes/scripts/gen_items_fixtures.py derives a page: its items as the newest page, flat, newest first.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"id":"78033b3db0d242e2b073baa93ce79832","type":"message","status":"completed","response_id":"turn_bb8bf3ee7a26441786c991b621ab36a9","created_at":1797398244,"created_by":null,"role":"user","content":[{"type":"input_image","file_id":"583db89112a74da8b7d5e1f5651bb551","filename":"sunset.png"},{"type":"input_file","file_id":"d73c666f4df3437db94793e2e084e843","filename":"notes.txt"},{"type":"input_text","text":"Look at these"}],"model":null,"user_authored":true,"stream_message_id":null}],"first_id":"78033b3db0d242e2b073baa93ce79832","last_id":"78033b3db0d242e2b073baa93ce79832","has_more":false}

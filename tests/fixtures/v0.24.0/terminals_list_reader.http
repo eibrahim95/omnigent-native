@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X GET 'http://127.0.0.1:7180/v1/sessions/29f2db9aa97e4ebb80a4efc10d7c9219/resources/terminals?order=asc&limit=1000' -H 'X-Forwarded-Email: reader@example.test' (omnigent 0.24.0, header mode, OMNIGENT_AUTH_PROVIDER=header OMNIGENT_LOCAL_SINGLE_USER=0, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 14:31:07 GMT
+server: uvicorn
+content-length: 449
+content-type: application/json
+x-request-id: 98fc3dbaf61d436a8fd9ee7947cfea08
+
+{"object":"list","data":[{"id":"terminal_claude_main","object":"session.resource","type":"terminal","session_id":"29f2db9aa97e4ebb80a4efc10d7c9219","name":"claude:main","metadata":{"terminal_name":"claude","session_key":"main","running":true,"tmux_socket":"/tmp/omnigent-terminal-axjy4ixb/tmux.sock","tmux_target":"main"},"environment":"env_terminal_claude_main"}],"first_id":"terminal_claude_main","last_id":"terminal_claude_main","has_more":false}

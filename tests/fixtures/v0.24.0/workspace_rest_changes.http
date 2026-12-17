@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/resources/environments/default/changes (omnigent 0.24.0, git workspace on feat/reconnect: two commits since origin/main, README.md edited, NOTES.md untracked, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:19:03 GMT
+server: uvicorn
+content-length: 444
+content-type: application/json
+x-request-id: cd53c6fcaefa44479a9521899dc1cf8a
+
+{"object":"list","data":[{"object":"session.environment.filesystem.entry","path":"README.md","name":"README.md","status":"modified","bytes":32,"modified_at":1797383298,"lines_added":2,"lines_removed":0,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"NOTES.md","name":"NOTES.md","status":"created","bytes":6,"modified_at":1797383298,"lines_added":null,"lines_removed":null,"untracked_lines":1}],"has_more":false}

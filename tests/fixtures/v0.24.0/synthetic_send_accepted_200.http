@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): a send answered 200 instead of the captured 202; the official client takes any 2xx (res.ok, sessionsApi.ts:1866).
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 60
+
+{"queued":true,"item_id":"5d1c0a3c8f8e4b6a9a2e7f00c0ffee02"}

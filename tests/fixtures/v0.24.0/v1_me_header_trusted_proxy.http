@@ -1,0 +1,10 @@
+# [ran] curl -sS -i http://127.0.0.1:48112/v1/me (omnigent 0.24.0, the same multi-user header server through trusted_proxy.py, which injects X-Forwarded-Email: proxy-user@example.com, 2026-12-11; notes/scripts)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:43:34 GMT
+server: uvicorn
+content-type: application/json
+x-request-id: b56afe94001c4ed5b893af14fe7a53b2
+content-length: 53
+connection: close
+
+{"user_id":"proxy-user@example.com","is_admin":false}

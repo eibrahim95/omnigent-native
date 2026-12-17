@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/00000000000000000000000000000000/resources/files' -F file=@notes.txt;type=text/plain (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 20:26:33 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+x-request-id: 86200243acfe40059d6241e229672e31
+
+{"error":{"code":"not_found","message":"Session not found"}}

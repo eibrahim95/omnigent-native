@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7170/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/events' -H 'content-type: application/json' -d '{"type":"retry_session","data":{}}' (the web UI's Resume session = retrySession) while runner_online=false (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 202 Accepted
+date: Tue, 15 Dec 2026 12:17:30 GMT
+server: uvicorn
+content-length: 64
+content-type: application/json
+x-request-id: a9dbad90058644cf9cea68a2253cc6db
+
+{"queued":false,"recovered":true,"recovery":"runner_relaunched"}

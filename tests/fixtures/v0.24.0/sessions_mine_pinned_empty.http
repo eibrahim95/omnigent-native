@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&pinned=true&expand_families=true' -H 'Authorization: Bearer <carol login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:44 GMT
+server: uvicorn
+content-length: 96
+content-type: application/json
+x-request-id: a55baa381924430aacea86882c9816c8
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false,"page_boundary":null}

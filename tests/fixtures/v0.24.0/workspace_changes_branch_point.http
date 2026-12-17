@@ -1,0 +1,81 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/ListWorkingCopyChanges -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{"comparison":{"kind":"COMPARISON_KIND_BRANCH_POINT"}}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, git workspace on feat/reconnect: two commits since origin/main, README.md edited, NOTES.md untracked, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:18:42 GMT
+server: uvicorn
+content-type: application/json
+content-encoding: identity
+vary: Accept-Encoding
+x-request-id: 793a78cd76914fb693e95a8058dd74cf
+content-length: 2030
+
+{
+  "base": {
+    "kind": "COMPARISON_KIND_BRANCH_POINT",
+    "head": "b1da9e0b40690e7bfd2be816d13f12c92b4d6d71",
+    "base": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "reference": "origin/main",
+    "referenceCommit": "cc6d1f60f17f69537f4f5406d530192775e12283"
+  },
+  "files": [
+    {
+      "path": "NOTES.md",
+      "status": "CHANGE_STATUS_ADDED",
+      "workingKind": "GIT_ENTRY_KIND_FILE",
+      "working": {
+        "size": "6",
+        "modifiedUnixNanos": "1797383298533216804",
+        "changedUnixNanos": "1797383298533216804",
+        "inode": "1114935",
+        "device": "65024"
+      }
+    },
+    {
+      "path": "README.md",
+      "status": "CHANGE_STATUS_MODIFIED",
+      "baseKind": "GIT_ENTRY_KIND_FILE",
+      "workingKind": "GIT_ENTRY_KIND_FILE",
+      "baseObject": "0805455a24b6c68fbc38d0fa5d121f735984285d",
+      "baseSize": "7",
+      "linesAdded": "2",
+      "linesRemoved": "0",
+      "working": {
+        "size": "32",
+        "modifiedUnixNanos": "1797383298533216804",
+        "changedUnixNanos": "1797383298533216804",
+        "inode": "1114871",
+        "device": "65024"
+      }
+    },
+    {
+      "path": "src/app.py",
+      "status": "CHANGE_STATUS_MODIFIED",
+      "baseKind": "GIT_ENTRY_KIND_FILE",
+      "workingKind": "GIT_ENTRY_KIND_FILE",
+      "baseObject": "2bb6a021b836c95ebaa7c1da96cfdbbbf0c9eb5e",
+      "baseSize": "31",
+      "linesAdded": "3",
+      "linesRemoved": "0",
+      "working": {
+        "size": "65",
+        "modifiedUnixNanos": "1797383297463942769",
+        "changedUnixNanos": "1797383297463942769",
+        "inode": "1114870",
+        "device": "65024"
+      }
+    },
+    {
+      "path": "src/test_app.py",
+      "status": "CHANGE_STATUS_ADDED",
+      "workingKind": "GIT_ENTRY_KIND_FILE",
+      "linesAdded": "4",
+      "linesRemoved": "0",
+      "working": {
+        "size": "61",
+        "modifiedUnixNanos": "1797383297908000503",
+        "changedUnixNanos": "1797383297908000503",
+        "inode": "1114918",
+        "device": "65024"
+      }
+    }
+  ]
+}

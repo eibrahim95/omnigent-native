@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by notes/scripts/gen_palette_design_fixtures.py for the hub-sessions-01 search screenshots; wire shape of the v0.24.0 single-user captures.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"object":"list","data":[{"id":"00000000000000000000000000000009","agent_id":"32fb1137111841728db61e114a876303","agent_name":"delegator","harness":"openai-agents","status":"idle","created_at":1797014460,"updated_at":1797014460,"title":"Fix SSE reconnect after sleep","labels":{"omnigent.client_surface":"web"},"permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":"6f6d6e6967656e742d6e617469766500","pull_requests_synced":false}],"first_id":"00000000000000000000000000000009","last_id":"00000000000000000000000000000009","has_more":false}

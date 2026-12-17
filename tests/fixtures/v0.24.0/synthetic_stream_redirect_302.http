@@ -1,0 +1,7 @@
+# SYNTHETIC (not captured from omnigent): an SSO proxy whose session cookie expired, answering GET /v1/sessions/{id}/stream with a redirect to its sign-in page.
+# The official fetch follows it to a text/html page, a failed open given up after 60 s of them (NON_SSE_STREAM_GIVE_UP_MS, store/chatStore.ts:7553-7577).
+HTTP/1.1 302 Found
+location: /oauth2/sign_in?rd=%2Fv1%2Fsessions
+content-type: text/html; charset=utf-8
+content-length: 0
+

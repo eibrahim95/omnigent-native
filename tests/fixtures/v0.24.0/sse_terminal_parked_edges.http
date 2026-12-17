@@ -1,0 +1,46 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:7094/v1/sessions/06ffcd7e727b4caa931d9c6d29d001aa/stream' for 12s while three external_session_status events were POSTed to /v1/sessions/06ffcd7e727b4caa931d9c6d29d001aa/events: {status:running, blocked_on:"dialog open"}, {status:running} (no blocked_on), {status:running, blocked_on:"rate limit retry"} (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 21:41:30 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3097776-77e47f12570c42f2a39f1ec5a136de74
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: abb17054a8c942ce8d1f22fe9fb0a550
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "06ffcd7e727b4caa931d9c6d29d001aa", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-lkzyia53/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "06ffcd7e727b4caa931d9c6d29d001aa", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "06ffcd7e727b4caa931d9c6d29d001aa", "viewers": []}
+
+
+132
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "06ffcd7e727b4caa931d9c6d29d001aa", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": "dialog open"}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "06ffcd7e727b4caa931d9c6d29d001aa", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+137
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "06ffcd7e727b4caa931d9c6d29d001aa", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": "rate limit retry"}
+
+

@@ -1,0 +1,5 @@
+# [ran] kill -9 <the session's runner process (host-spawned omnigent.runner._zygote child)>; GET /v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3 then reported runner_online=false host_online=true; tmux + Claude Code kept running; then ws_attach_capture.py ws_terminal_attach_runner_offline.jsonl ws://127.0.0.1:7170/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/resources/terminals/terminal_claude_main/attach resize:80x24 wait:3 close (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+{"t": 11, "dir": "in", "kind": "handshake", "status": 101}
+{"t": 11, "dir": "out", "kind": "text", "text": "{\"type\":\"resize\",\"cols\":80,\"rows\":24}"}
+{"t": 18, "dir": "in", "kind": "close", "code": 1013, "reason": "session runner is not connected", "sent_code": 1013, "close_rcvd_then_sent": true}
+# t=18 socket already closed; skipped remaining steps from 'close'

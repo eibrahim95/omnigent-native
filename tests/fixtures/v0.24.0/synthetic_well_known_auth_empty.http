@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): a v1 manifest with an "auth" object with no "mode", which the official parseManifestAuth reads as auth null (url.js:400-403).
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 58
+
+{"manifest_version":1,"server_version":"0.24.0","auth":{}}

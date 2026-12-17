@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7250/v1/sessions/{id}/resources/environments/default/changes (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, workspace holding two Git repositories api/ and web/ plus PLAN.md written by the agent)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 06:28:06 GMT
+server: uvicorn
+content-length: 1161
+content-type: application/json
+x-request-id: 0e79ba3213c84fcea507482299e5f208
+
+{"object":"list","data":[{"object":"session.environment.filesystem.entry","path":"PLAN.md","name":"PLAN.md","status":"created","bytes":50,"modified_at":1797402459,"lines_added":null,"lines_removed":null,"untracked_lines":null},{"object":"session.environment.filesystem.entry","path":"web/src/app.ts","name":"app.ts","status":"modified","bytes":59,"modified_at":1797402455,"lines_added":2,"lines_removed":1,"untracked_lines":null,"repository_root":"web"},{"object":"session.environment.filesystem.entry","path":"api/src/main.rs","name":"main.rs","status":"modified","bytes":111,"modified_at":1797402455,"lines_added":2,"lines_removed":1,"untracked_lines":null,"repository_root":"api"},{"object":"session.environment.filesystem.entry","path":"api/src/health.rs","name":"health.rs","status":"created","bytes":41,"modified_at":1797402455,"lines_added":null,"lines_removed":null,"untracked_lines":1,"repository_root":"api"},{"object":"session.environment.filesystem.entry","path":"web/src/app.css","name":"app.css","status":"deleted","bytes":null,"modified_at":null,"lines_added":0,"lines_removed":1,"untracked_lines":null,"repository_root":"web"}],"has_more":false}

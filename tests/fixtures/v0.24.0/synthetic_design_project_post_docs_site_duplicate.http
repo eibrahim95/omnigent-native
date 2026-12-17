@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): POST /v1/projects answer for the docs-site a project of that name already exists for; wire shape of the v0.24.0 capture project_post_legacy2_duplicate.http.
+HTTP/1.1 409 Conflict
+server: uvicorn
+content-type: application/json
+
+{"error":{"code":"already_exists","message":"A project named 'docs-site' already exists"}}

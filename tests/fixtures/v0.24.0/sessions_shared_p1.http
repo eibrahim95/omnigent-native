@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=shared&expand_families=true' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:44 GMT
+server: uvicorn
+content-length: 1257
+content-type: application/json
+x-request-id: a44ff96b9fcb4d99bed80a1ad079b72d
+
+{"object":"list","data":[{"id":"4c87c94d134f4ba4a9aec1a735fdf32a","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797015442,"updated_at":1797015472,"title":"Bob: profile cold start","labels":{"omnigent.client_surface":"web"},"permission_level":1,"owner":"bob","pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false},{"id":"72bd4f7ec335471bbfb9f9ba5e5f5891","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1796965742,"updated_at":1796965772,"title":"Bob: reconnect test plan","labels":{"omnigent.client_surface":"web","omnigent.pinned":"1797015772000"},"permission_level":1,"owner":"bob","pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":"0c66a7f391374d89b0ed6918166c095e","pull_requests_synced":false}],"first_id":"4c87c94d134f4ba4a9aec1a735fdf32a","last_id":"72bd4f7ec335471bbfb9f9ba5e5f5891","has_more":false,"page_boundary":{"id":"72bd4f7ec335471bbfb9f9ba5e5f5891","created_at":1796965742,"updated_at":1796965772}}

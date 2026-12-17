@@ -1,0 +1,76 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:6990/v1/sessions/0b64e37fc3e34d44afcd87e6dfa58c9e/stream' for 15s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 10:52:18 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 1585942-4f81f3f81dcf4148b01d24256973e2f6
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: f17a4a30e1bb45eeaad8e6572698fbb1
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "0b64e37fc3e34d44afcd87e6dfa58c9e", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-zprwps4s/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "0b64e37fc3e34d44afcd87e6dfa58c9e", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "0b64e37fc3e34d44afcd87e6dfa58c9e", "viewers": []}
+
+
+96
+event: session.interrupted
+data: {"sequence_number": null, "type": "session.interrupted", "data": {"requested_at": 1797159141, "response_id": null}}
+
+
+1cc
+event: response.cancelled
+data: {"sequence_number": 8, "type": "response.cancelled", "response": {"id": "resp_c6045f1a68f64565a46b3152", "object": "response", "status": "cancelled", "model": "approval_short", "created_at": 1797159141, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+d4
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_2f5914fdb42650b9fbca6ee8099edc94", "action": null, "reason": "unanswered"}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "0b64e37fc3e34d44afcd87e6dfa58c9e", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1a9
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "a7759de8a16745fa93be9599fe7ac4dc", "response_id": "cancel_34eb0424bac44a5d82310f85e18a6b32", "type": "function_call", "status": "completed", "created_at": 1797159142, "model": "approval_short", "name": "sys_os_shell", "arguments": "{\"command\": \"printf expiry-probe\"}", "call_id": "call_6cf6445d827d"}}
+
+
+186
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "fe9562eb5f0a41b281ea8f853ac5dd8a", "response_id": "cancel_34eb0424bac44a5d82310f85e18a6b32", "type": "function_call_output", "status": "completed", "created_at": 1797159142, "call_id": "call_6cf6445d827d", "output": "[Cancelled \u2014 tool execution was interrupted.]"}}
+
+
+1a9
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "0732865e34c848f39f298a1c42afe9c0", "response_id": "cancel_34eb0424bac44a5d82310f85e18a6b32", "type": "function_call", "status": "completed", "created_at": 1797159142, "model": "approval_short", "name": "sys_os_shell", "arguments": "{\"command\": \"printf expiry-probe\"}", "call_id": "call_6cf6445d827d"}}
+
+
+186
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "698f9aad9f9445dca257654e4d5869fb", "response_id": "cancel_34eb0424bac44a5d82310f85e18a6b32", "type": "function_call_output", "status": "completed", "created_at": 1797159142, "call_id": "call_6cf6445d827d", "output": "[Cancelled \u2014 tool execution was interrupted.]"}}
+
+
+291
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "69e4b1399de54eccb0e21fc16e6e1af7", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "[System: interrupted]\nThe user interrupted and abandoned their previous request (the user message immediately before this one). Do not resume or act on that interrupted request unless the user asks for it again; treat the next user message as the current instruction. The preceding assistant message may be incomplete."}], "agent": null, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+

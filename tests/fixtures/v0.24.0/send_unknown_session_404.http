@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/00000000000000000000000000000000/events' -H content-type: application/json -H x-omnigent-hold-when-host-offline: on --data-binary @text_send.json (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 20:26:40 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+x-request-id: 6e30c344d2fd441e90203a8d99623626
+
+{"error":{"code":"not_found","message":"Session not found"}}

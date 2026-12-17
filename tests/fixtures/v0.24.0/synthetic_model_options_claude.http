@@ -1,0 +1,6 @@
+# SYNTHETIC model-options for claude-native in the HostModelOptionsResponse shape (routes/hosts.py:809-820), rows as NewChatDialog.test.tsx:453-510 mocks them
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 223
+
+{"models":[{"id":"opus","model":"system.ai.claude-opus-4-8[1m]","displayName":"Opus 4.8","isDefault":true},{"id":"sonnet","model":"system.ai.claude-sonnet-4-6","displayName":"Sonnet 4.6"}],"routable_models":[],"error":null}

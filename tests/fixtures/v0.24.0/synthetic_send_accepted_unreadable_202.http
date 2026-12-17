@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): a 202 to a send whose body is not JSON; the official res.json() rejects, so the send fails (sessionsApi.ts:1867-1878).
+HTTP/1.1 202 Accepted
+content-type: text/plain
+content-length: 6
+
+queued

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:47901/auth/login -H 'content-type: application/json' -d '{"username":"nobody","password":"<dummy>","issue_refresh":true}' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, 2026-12-11)
+HTTP/1.1 401 Unauthorized
+date: Fri, 11 Dec 2026 10:52:37 GMT
+server: uvicorn
+content-length: 40
+content-type: application/json
+x-request-id: 4324feb2fb0c43998a6b3d662352f138
+
+{"error":"invalid username or password"}

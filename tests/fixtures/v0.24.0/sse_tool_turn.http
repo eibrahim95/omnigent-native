@@ -1,0 +1,136 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:6960/v1/sessions/e47ccd861bde40f4b722586bf3790866/stream' for 30s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:47:40 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3236512-ec08882b8bb941d6b6e20028a1398083
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 419ebbf12919442e87d2816ddb360919
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "e47ccd861bde40f4b722586bf3790866", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-dobbwpo6/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "e47ccd861bde40f4b722586bf3790866", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "viewers": []}
+
+
+198
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "e3571c5f188f47489f9fd1d1e2b43128", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "List the files in the workspace [turn-1ee080d6]"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1cf
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_f6ef9084154a4da58381d04a", "object": "response", "status": "in_progress", "model": "hello_world", "created_at": 1797068863, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+145
+event: response.output_item.done
+data: {"sequence_number": 3, "type": "response.output_item.done", "item": {"id": "fc_f290b9f4d1ae", "type": "function_call", "status": "in_progress", "name": "sys_os_shell", "arguments": "{\"command\": \"ls -la\"}", "call_id": "call_d22a66cf4299", "agent": "resp_f6ef9084154a4da58381d04a"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "e47ccd861bde40f4b722586bf3790866", "environment_id": "default"}
+
+
+131
+event: response.output_item.done
+data: {"sequence_number": 5, "type": "response.output_item.done", "item": {"id": "fc_c5a9fe14023f", "type": "function_call", "status": "completed", "name": "sys_os_shell", "arguments": "{\"command\": \"ls -la\"}", "call_id": "call_d22a66cf4299", "agent": "hello_world"}}
+
+
+253
+event: response.output_item.done
+data: {"sequence_number": 6, "type": "response.output_item.done", "item": {"id": "fco_819c13c75afe", "type": "function_call_output", "call_id": "call_d22a66cf4299", "output": "{\"stdout\": \"total 0\\ndrwxr-xr-x 1 devuser devuser   0 Dec 12 11:45 .\\ndrwxr-xr-x 1 devuser devuser 136 Dec 12 11:45 ..\\n\", \"stderr\": \"\", \"exit_code\": 0, \"timed_out\": false, \"shell\": \"/usr/bin/bash\", \"cwd\": \"/home/user/fixtures/spec10/workspace\"}", "arguments": "{\"command\": \"ls -la\"}", "status": "completed", "response_id": "resp_f6ef9084154a4da58381d04a"}}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 7, "type": "response.output_text.delta", "delta": "The ", "message_id": null, "index": null, "final": null}
+
+
+af
+event: response.output_text.delta
+data: {"sequence_number": 8, "type": "response.output_text.delta", "delta": "workspace ", "message_id": null, "index": null, "final": null}
+
+
+a8
+event: response.output_text.delta
+data: {"sequence_number": 9, "type": "response.output_text.delta", "delta": "is ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 10, "type": "response.output_text.delta", "delta": "empty ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 11, "type": "response.output_text.delta", "delta": "apart ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 12, "type": "response.output_text.delta", "delta": "from ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 13, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 14, "type": "response.output_text.delta", "delta": "dot ", "message_id": null, "index": null, "final": null}
+
+
+ae
+event: response.output_text.delta
+data: {"sequence_number": 15, "type": "response.output_text.delta", "delta": "entries.", "message_id": null, "index": null, "final": null}
+
+
+1a0
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "699d0e4bf9894d6abb0fdf91de207df7", "response_id": "resp_f6ef9084154a4da58381d04a", "type": "message", "status": "completed", "created_at": 1797068868, "role": "assistant", "content": [{"type": "output_text", "text": "The workspace is empty apart from the dot entries."}], "model": "hello_world"}}
+
+
+1c1
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "context_tokens": 19, "context_window": 128000, "total_cost_usd": 3.3299999999999996e-05, "cost_hidden": null, "usage_by_model": {"gpt-4o-mini": {"input_tokens": 30, "output_tokens": 48, "total_tokens": 78, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": 3.3299999999999996e-05}}}
+
+
+2b5
+event: response.completed
+data: {"sequence_number": 16, "type": "response.completed", "response": {"id": "resp_f6ef9084154a4da58381d04a", "object": "response", "status": "completed", "model": "hello_world", "created_at": 1797068868, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 20, "output_tokens": 14, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 34, "context_tokens": 19, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "gpt-4o-mini", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+

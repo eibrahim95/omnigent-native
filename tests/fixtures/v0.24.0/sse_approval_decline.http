@@ -1,0 +1,101 @@
+# [ran] curl -sS -N --raw -i 'http://127.0.0.1:6994/v1/sessions/d0e0f9308e0145d780c35dc134f84103/stream' opened before the turn; the elicitation was resolved with decline twice (second POST 1 s later) (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent approval_probe = policy ask_on_os_tools, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 11:20:43 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 1660809-d36fd4ac77204819866f3380252663ca
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 90476340b060472e85edd5506b1ae1aa
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "d0e0f9308e0145d780c35dc134f84103", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "viewers": []}
+
+
+197
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "5b84a2f7acbc4afcbad33a02d298375a", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "Run the approval-gated command [turn-1477a8fe]"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+ad
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "pending": true}
+
+
+1d2
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_a725ef916c5b448db23d634e", "object": "response", "status": "in_progress", "model": "approval_probe", "created_at": 1797160846, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "pending": false}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "d0e0f9308e0145d780c35dc134f84103", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-583mgy8e/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+ae
+event: session.terminal_pending
+data: {"sequence_number": null, "type": "session.terminal_pending", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "pending": false}
+
+
+156
+event: response.output_item.done
+data: {"sequence_number": 3, "type": "response.output_item.done", "item": {"id": "fc_12a5e7b4a01a", "type": "function_call", "status": "in_progress", "name": "sys_os_shell", "arguments": "{\"command\": \"printf approval-resumed\"}", "call_id": "call_1c34451706f1", "agent": "resp_a725ef916c5b448db23d634e"}}
+
+
+259
+event: response.elicitation_request
+data: {"sequence_number": null, "type": "response.elicitation_request", "elicitation_id": "elicit_42d54d9964a996fdabfbaff1cf4a3b44", "method": "elicitation/create", "params": {"mode": "url", "message": "require_os_approval: Agent wants to call sys_os_shell('printf approval-resumed'). Approve?", "requestedSchema": {}, "url": "/approve/d0e0f9308e0145d780c35dc134f84103/elicit_42d54d9964a996fdabfbaff1cf4a3b44", "phase": "tool_call", "policy_name": "require_os_approval", "content_preview": "{\"command\": \"printf approval-resumed\"}", "target_session_id": null}}
+
+
+d1
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_42d54d9964a996fdabfbaff1cf4a3b44", "action": "decline", "reason": null}
+
+
+cc
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_42d54d9964a996fdabfbaff1cf4a3b44", "action": null, "reason": null}
+
+
+1cc
+event: response.cancelled
+data: {"sequence_number": 5, "type": "response.cancelled", "response": {"id": "resp_a725ef916c5b448db23d634e", "object": "response", "status": "cancelled", "model": "approval_probe", "created_at": 1797160850, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "d0e0f9308e0145d780c35dc134f84103", "environment_id": "default"}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "d0e0f9308e0145d780c35dc134f84103", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+d1
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_42d54d9964a996fdabfbaff1cf4a3b44", "action": "decline", "reason": null}
+
+

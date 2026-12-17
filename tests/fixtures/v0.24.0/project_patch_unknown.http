@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X PATCH 'http://127.0.0.1:6981/v1/projects/0000000000000000000000000000dead' -H 'content-type: application/json' --data-binary '{"config":{"muted":true}}' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 20:26:54 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+x-request-id: f82ba8f86a384cc4a5eacdfcf76448cd
+
+{"error":{"code":"not_found","message":"Project not found"}}

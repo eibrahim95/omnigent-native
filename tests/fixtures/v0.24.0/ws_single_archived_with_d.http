@@ -1,0 +1,9 @@
+# [ran] 2026-12-12T11:50:57+0200 curl -sS -i 'http://127.0.0.1:6952/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=archived&expand_families=true'  (single, viewer local; D archived, still watched)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:50:56 GMT
+server: uvicorn
+content-length: 754
+content-type: application/json
+x-request-id: 10096080b87f45dba7e66655cf0ebd44
+
+{"object":"list","data":[{"id":"94dc7d94cd3843219b8675e514e4f3ed","agent_id":"07d96e503e254164864cda37cae7d9b0","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797069020,"updated_at":1797069053,"title":"Live D","labels":{"omnigent.archived_at":"1797069053","omnigent.client_surface":"web"},"permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":true,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false}],"first_id":"94dc7d94cd3843219b8675e514e4f3ed","last_id":"94dc7d94cd3843219b8675e514e4f3ed","has_more":false,"page_boundary":{"id":"94dc7d94cd3843219b8675e514e4f3ed","created_at":1797069020,"updated_at":1797069053}}

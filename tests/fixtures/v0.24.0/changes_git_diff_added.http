@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7230/v1/sessions/96e35b6f40c6444b8bc0e4106c3f8b72/resources/environments/default/diff/crates/live_sync/src/stall_guard.rs (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, git workspace: stream.rs edited, stall_guard.rs and tests/fixtures/transcript_5k.json added, old-reconnect-notes.md deleted, reconnect.bin changed, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 19:09:00 GMT
+server: uvicorn
+content-length: 284
+content-type: application/json
+x-request-id: 3d8b07843e534b24b792e81b7e5acc09
+
+{"object":"session.environment.filesystem.file_diff","path":"crates/live_sync/src/stall_guard.rs","before":null,"after":"use std::time::{Duration, Instant};\n\npub const SSE_STALL_TIMEOUT: Duration = Duration::from_secs(45);\n\npub struct StallGuard {\n    last_bytes: Instant,\n}\n"}

@@ -1,0 +1,276 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:6960/v1/sessions/e47ccd861bde40f4b722586bf3790866/stream' for 25s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:48:47 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3236512-ec08882b8bb941d6b6e20028a1398083
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 32652c8696e14eb1b61d60e90c717e58
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1ca
+event: response.created
+data: {"sequence_number": null, "type": "response.created", "response": {"id": "resp_59d1c6f062274685b0d64780", "object": "response", "status": "in_progress", "model": "hello_world", "created_at": 1797068921, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+e8
+event: response.output_text.delta
+data: {"sequence_number": null, "type": "response.output_text.delta", "delta": "First I read the snapshot, then I open the stream, then I merge ", "message_id": null, "index": null, "final": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "e47ccd861bde40f4b722586bf3790866", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-dobbwpo6/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "e47ccd861bde40f4b722586bf3790866", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "viewers": []}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 16, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 17, "type": "response.output_text.delta", "delta": "two ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 18, "type": "response.output_text.delta", "delta": "by ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 19, "type": "response.output_text.delta", "delta": "item ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 20, "type": "response.output_text.delta", "delta": "id ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 21, "type": "response.output_text.delta", "delta": "so ", "message_id": null, "index": null, "final": null}
+
+
+ae
+event: response.output_text.delta
+data: {"sequence_number": 22, "type": "response.output_text.delta", "delta": "nothing ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 23, "type": "response.output_text.delta", "delta": "shows ", "message_id": null, "index": null, "final": null}
+
+
+ad
+event: response.output_text.delta
+data: {"sequence_number": 24, "type": "response.output_text.delta", "delta": "twice. ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 25, "type": "response.output_text.delta", "delta": "Each ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 26, "type": "response.output_text.delta", "delta": "delta ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 27, "type": "response.output_text.delta", "delta": "grows ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 28, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 29, "type": "response.output_text.delta", "delta": "same ", "message_id": null, "index": null, "final": null}
+
+
+af
+event: response.output_text.delta
+data: {"sequence_number": 30, "type": "response.output_text.delta", "delta": "message. ", "message_id": null, "index": null, "final": null}
+
+
+a8
+event: response.output_text.delta
+data: {"sequence_number": 31, "type": "response.output_text.delta", "delta": "A ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 32, "type": "response.output_text.delta", "delta": "tool ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 33, "type": "response.output_text.delta", "delta": "call ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 34, "type": "response.output_text.delta", "delta": "shows ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 35, "type": "response.output_text.delta", "delta": "as ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 36, "type": "response.output_text.delta", "delta": "its ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 37, "type": "response.output_text.delta", "delta": "own ", "message_id": null, "index": null, "final": null}
+
+
+94
+event: response.heartbeat
+data: {"sequence_number": 38, "type": "response.heartbeat", "server_time": "2026-12-12T09:48:56Z", "last_event_seq": 37}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 39, "type": "response.output_text.delta", "delta": "row ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 40, "type": "response.output_text.delta", "delta": "as ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 41, "type": "response.output_text.delta", "delta": "soon ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 42, "type": "response.output_text.delta", "delta": "as ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 43, "type": "response.output_text.delta", "delta": "it ", "message_id": null, "index": null, "final": null}
+
+
+af
+event: response.output_text.delta
+data: {"sequence_number": 44, "type": "response.output_text.delta", "delta": "arrives. ", "message_id": null, "index": null, "final": null}
+
+
+ae
+event: response.output_text.delta
+data: {"sequence_number": 45, "type": "response.output_text.delta", "delta": "Unknown ", "message_id": null, "index": null, "final": null}
+
+
+ad
+event: response.output_text.delta
+data: {"sequence_number": 46, "type": "response.output_text.delta", "delta": "events ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 47, "type": "response.output_text.delta", "delta": "are ", "message_id": null, "index": null, "final": null}
+
+
+ae
+event: response.output_text.delta
+data: {"sequence_number": 48, "type": "response.output_text.delta", "delta": "skipped ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 49, "type": "response.output_text.delta", "delta": "and ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 50, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 51, "type": "response.output_text.delta", "delta": "view ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 52, "type": "response.output_text.delta", "delta": "keeps ", "message_id": null, "index": null, "final": null}
+
+
+ad
+event: response.output_text.delta
+data: {"sequence_number": 53, "type": "response.output_text.delta", "delta": "going. ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 54, "type": "response.output_text.delta", "delta": "That ", "message_id": null, "index": null, "final": null}
+
+
+a9
+event: response.output_text.delta
+data: {"sequence_number": 55, "type": "response.output_text.delta", "delta": "is ", "message_id": null, "index": null, "final": null}
+
+
+aa
+event: response.output_text.delta
+data: {"sequence_number": 56, "type": "response.output_text.delta", "delta": "the ", "message_id": null, "index": null, "final": null}
+
+
+ac
+event: response.output_text.delta
+data: {"sequence_number": 57, "type": "response.output_text.delta", "delta": "whole ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 58, "type": "response.output_text.delta", "delta": "plan.", "message_id": null, "index": null, "final": null}
+
+
+280
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "bdc137b8f64c4da9ba3c8c86ba0409ff", "response_id": "resp_59d1c6f062274685b0d64780", "type": "message", "status": "completed", "created_at": 1797068945, "role": "assistant", "content": [{"type": "output_text", "text": "First I read the snapshot, then I open the stream, then I merge the two by item id so nothing shows twice. Each delta grows the same message. A tool call shows as its own row as soon as it arrives. Unknown events are skipped and the view keeps going. That is the whole plan."}], "model": "hello_world"}}
+
+
+1a7
+event: session.usage
+data: {"sequence_number": null, "type": "session.usage", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "context_tokens": 65, "context_window": 128000, "total_cost_usd": 6.78e-05, "cost_hidden": null, "usage_by_model": {"gpt-4o-mini": {"input_tokens": 40, "output_tokens": 103, "total_tokens": 143, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "total_cost_usd": 6.78e-05}}}
+
+
+2b5
+event: response.completed
+data: {"sequence_number": 59, "type": "response.completed", "response": {"id": "resp_59d1c6f062274685b0d64780", "object": "response", "status": "completed", "model": "hello_world", "created_at": 1797068945, "completed_at": null, "output": [], "background": false, "store": true, "usage": {"input_tokens": 10, "output_tokens": 55, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 65, "context_tokens": 65, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "model": "gpt-4o-mini", "cost_usd": null}, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "e47ccd861bde40f4b722586bf3790866", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+

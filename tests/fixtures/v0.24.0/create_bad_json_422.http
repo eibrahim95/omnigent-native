@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7160/v1/sessions' -H content-type: application/json --data-binary {not json (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 422 Unprocessable Entity
+date: Mon, 14 Dec 2026 17:39:48 GMT
+server: uvicorn
+content-length: 85
+content-type: application/json
+x-request-id: b132805197a74867a41e1ee62ffdbefa
+
+{"detail":[{"type":"json_invalid","loc":["body"],"msg":"Invalid JSON","input":null}]}

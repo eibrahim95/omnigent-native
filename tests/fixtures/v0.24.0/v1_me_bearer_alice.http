@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/me' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:43 GMT
+server: uvicorn
+content-length: 36
+content-type: application/json
+x-request-id: 71e9d2c7a6074f33ac36c2b6204b8d86
+
+{"user_id":"alice","is_admin":false}

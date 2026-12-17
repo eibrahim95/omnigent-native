@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7230/v1/sessions/313438c7eeba4797a6bf74a4cc254337/child_sessions?descendants=true&max_depth=3&limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent delegator > tests > replay with ask_on_os_tools, the grandchild's approval pending, 2026-12-15)
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 18:01:08 GMT
+server: uvicorn
+content-length: 1166
+content-type: application/json
+x-request-id: 63f8e4e79e294d308fed181cc9ac8833
+
+{"object":"list","data":[{"id":"f425965cdc8a49fa9348cd744d651123","object":"child_session","parent_session_id":"313438c7eeba4797a6bf74a4cc254337","title":"replay:replay","task_summary":null,"tool":"replay","session_name":"replay","kind":"sub_agent","created_at":1797357658,"updated_at":1797357658,"agent_id":"ffb702a0f51642f38f68e722b4ece55d","agent_name":null,"current_task_id":null,"current_task_status":"in_progress","busy":true,"labels":{"omnigent.client_surface":"web","omnigent.last_task_error_agent_name":"","omnigent.last_task_error_at":"","omnigent.last_task_error_cause":"","omnigent.last_task_error_code":"","omnigent.last_task_error_item_id":"","omnigent.last_task_error_message":"","omnigent.last_task_error_remediation":"","omnigent.last_task_error_runner_id":"","omnigent.last_task_error_title":"","omnigent.subagent.dispatch_id":"subagent_cf8b7b850c70"},"last_task_error":null,"last_message_preview":"Replay the 64 recorded frames against the client.","pending_elicitations_count":1,"routed_model":null,"routing_decision_id":null,"depth":1}],"first_id":"f425965cdc8a49fa9348cd744d651123","last_id":"f425965cdc8a49fa9348cd744d651123","has_more":false}

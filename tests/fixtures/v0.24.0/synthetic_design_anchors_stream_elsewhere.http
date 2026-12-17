@@ -1,0 +1,15 @@
+# SYNTHETIC (not captured from omnigent): written by spec18 notes/scripts/gen_t87_fixtures.py for the ticket #87 screenshots; wire shape of sse_approval_interrupt_unanswered.http (v0.24.0).
+HTTP/1.1 200 OK
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: response.elicitation_resolved
+data: {"sequence_number": null, "type": "response.elicitation_resolved", "elicitation_id": "elicit_0000000000000000000000000000a003", "action": null, "reason": null}
+
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "status": "idle"}
+

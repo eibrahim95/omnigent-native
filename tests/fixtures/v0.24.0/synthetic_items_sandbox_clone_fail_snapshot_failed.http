@@ -1,0 +1,7 @@
+# SYNTHETIC (not captured from omnigent): derived from sandbox_clone_fail_snapshot_failed.http: no items on the newest page yet; its only items are resource events.
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 75
+content-type: application/json
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false}

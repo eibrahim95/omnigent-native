@@ -1,0 +1,9 @@
+# [ran] GET http://127.0.0.1:47910/.well-known/omnigent.json (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 15:46:11 GMT
+server: uvicorn
+content-length: 277
+content-type: application/json
+x-request-id: 4fdad0d52ddd4a4d99afa74aeee29504
+
+{"manifest_version":1,"server_version":"0.24.0","min_desktop_version":null,"ui":{"server_picker":"sidebar"},"auth":{"mode":"oidc","session_cookie":"ap_session","native_redirect_uris":["ai.omnigent.android:/oauth/callback","ai.omnigent.ios:/oauth/callback"]},"server_name":null}

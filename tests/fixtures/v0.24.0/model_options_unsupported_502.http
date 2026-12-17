@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7230/v1/hosts/ac9b598d3a054a8a9797ad2e33e5480c/harnesses/openai-agents/model-options' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 502 Bad Gateway
+date: Tue, 15 Dec 2026 21:59:19 GMT
+server: uvicorn
+content-length: 70
+content-type: application/json
+x-request-id: e364544774a7475a842c08ee375bee69
+
+{"detail":"model options are unsupported for harness 'openai-agents'"}

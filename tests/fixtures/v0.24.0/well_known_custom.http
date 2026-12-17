@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:48117/.well-known/omnigent.json (omnigent 0.24.0, embedded: a non-Unified AuthProvider via embedded_server.py custom, no X-Embed-User, 2026-12-11; notes/scripts)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:43:34 GMT
+server: uvicorn
+content-length: 202
+content-type: application/json
+x-request-id: a20b1b86f0e14d609dc554ac57443ee2
+
+{"manifest_version":1,"server_version":"0.24.0","min_desktop_version":null,"ui":{"server_picker":"sidebar"},"auth":{"mode":"custom","session_cookie":null,"native_redirect_uris":null},"server_name":null}

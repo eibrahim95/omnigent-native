@@ -1,0 +1,11 @@
+# [ran] POST http://127.0.0.1:47910/auth/native-token (unknown code) (omnigent 0.24.0, oidc mode: OMNIGENT_AUTH_PROVIDER=oidc against ghcr.io/navikt/mock-oauth2-server:2.1.10, 2026-12-11; notes/scripts/native_flow.py; secrets replaced at equal length)
+HTTP/1.1 400 Bad Request
+date: Fri, 11 Dec 2026 15:46:13 GMT
+server: uvicorn
+cache-control: no-store
+pragma: no-cache
+content-length: 25
+content-type: application/json
+x-request-id: 5ce6b7fd542648f2b2950bf37906a480
+
+{"error":"invalid_grant"}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6941/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&pinned=true&expand_families=true' -H 'Authorization: Bearer <alice login token>' (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, seeded by notes/scripts/seed_sessions.py, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:03:44 GMT
+server: uvicorn
+content-length: 1338
+content-type: application/json
+x-request-id: b6546797f77c46eea4762a3c5651efcf
+
+{"object":"list","data":[{"id":"ef3734b2ddef44faa99911cb68635137","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797010742,"updated_at":1797010772,"title":"Release checklist v0.3","labels":{"omnigent.client_surface":"web","omnigent.pinned":"1797015770000"},"permission_level":4,"owner":"alice","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false},{"id":"f568b66f4c6949318627eeafe867906b","agent_id":"a2e6337bf9c44df1a08343aa095c603d","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1796998742,"updated_at":1796998772,"title":"Native task 03","labels":{"omnigent.client_surface":"web","omnigent.pinned":"1797015771000"},"permission_level":4,"owner":"alice","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":"c68872fa592241a6834cb3f2840a5c47","pull_requests_synced":false}],"first_id":"ef3734b2ddef44faa99911cb68635137","last_id":"f568b66f4c6949318627eeafe867906b","has_more":false,"page_boundary":{"id":"f568b66f4c6949318627eeafe867906b","created_at":1796998742,"updated_at":1796998772}}

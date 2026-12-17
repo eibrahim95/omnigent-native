@@ -1,0 +1,8 @@
+# SYNTHETIC (not captured from omnigent): derived from session_snapshot_unknown.http by spec12 notes/scripts/gen_items_fixtures.py: the item page of a session the server does not know, the same refusal.
+HTTP/1.1 404 Not Found
+date: Sat, 12 Dec 2026 09:48:20 GMT
+server: uvicorn
+content-type: application/json
+x-request-id: ddf5ab5fd312448aa8f19a6ffa282d3a
+
+{"error":{"code":"not_found","message":"Session not found"}}

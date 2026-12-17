@@ -1,0 +1,14 @@
+# SYNTHETIC (not captured from omnigent): written by spec13 notes/scripts/gen_t73_design_fixtures.py; the replay a second subscriber gets for session 08's turn before it wrote anything; wire shape of sse_connect_midturn.http (v0.24.0).
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 20:00:00 GMT
+server: uvicorn
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: response.created
+data: {"sequence_number": null, "type": "response.created", "response": {"id": "resp_000000000000000000000008", "object": "response", "status": "in_progress"}}
+

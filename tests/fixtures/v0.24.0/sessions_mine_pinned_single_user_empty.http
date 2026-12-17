@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6942/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&pinned=true&expand_families=true' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:04:03 GMT
+server: uvicorn
+content-length: 96
+content-type: application/json
+x-request-id: ec60912d0a3e4039aee00ac58220ed44
+
+{"object":"list","data":[],"first_id":null,"last_id":null,"has_more":false,"page_boundary":null}

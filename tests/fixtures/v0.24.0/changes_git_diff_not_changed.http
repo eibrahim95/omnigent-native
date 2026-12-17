@@ -1,0 +1,9 @@
+# [ran] curl -sS -i http://127.0.0.1:7230/v1/sessions/96e35b6f40c6444b8bc0e4106c3f8b72/resources/environments/default/diff/README.md (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, git workspace: stream.rs edited, stall_guard.rs and tests/fixtures/transcript_5k.json added, old-reconnect-notes.md deleted, reconnect.bin changed, 2026-12-15)
+HTTP/1.1 404 Not Found
+date: Tue, 15 Dec 2026 19:09:00 GMT
+server: uvicorn
+content-length: 113
+content-type: application/json
+x-request-id: 2124a4d70bf44076ba73dc967863c86d
+
+{"error":{"code":"not_found","message":"Path 'README.md' is not in the changed-files registry for this session"}}

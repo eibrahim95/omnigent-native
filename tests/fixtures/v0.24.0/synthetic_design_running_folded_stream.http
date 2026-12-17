@@ -1,0 +1,29 @@
+# SYNTHETIC (not captured from omnigent): written by spec10 notes/scripts/gen_design_stream_fixtures.py for the folded tool run screenshot; wire shape of sse_tool_turn.http (v0.24.0).
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 09:48:47 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 3236512-ec08882b8bb941d6b6e20028a1398083
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 32652c8696e14eb1b61d60e90c717e58
+content-length: 1537
+
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+event: response.created
+data: {"sequence_number": null, "type": "response.created", "response": {"id": "resp_00000000000000000000000a", "object": "response", "status": "in_progress"}}
+
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"type": "function_call", "status": "in_progress", "name": "sys_os_shell", "arguments": "{\"command\": \"ls -la crates/terminal\"}", "call_id": "call_00000000000a", "agent": "resp_00000000000000000000000a", "id": "fc_00000000000a"}}
+
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"type": "function_call", "status": "completed", "name": "sys_os_shell", "arguments": "{\"command\": \"ls -la crates/terminal\"}", "call_id": "call_00000000000a", "agent": "resp_00000000000000000000000a", "id": "fc_00000000000b"}}
+
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "fco_00000000000a", "type": "function_call_output", "call_id": "call_00000000000a", "output": "{\"stdout\": \"\", \"stderr\": \"\", \"exit_code\": 0}", "status": "completed", "response_id": "resp_00000000000000000000000a"}}
+
+event: response.output_text.delta
+data: {"sequence_number": null, "type": "response.output_text.delta", "delta": "The crate holds the pane, its grid renderer and ", "message_id": null, "index": null, "final": null}
+

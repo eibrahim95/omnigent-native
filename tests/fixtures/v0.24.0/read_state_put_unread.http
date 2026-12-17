@@ -1,0 +1,7 @@
+# [ran] curl -sS -i -X PUT 'http://127.0.0.1:6981/v1/sessions/d3e577f812ce453fa791d93c21267757/read-state' -H 'content-type: application/json' --data-binary '{"last_seen":1797107243,"unread":true}' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 204 No Content
+date: Sat, 12 Dec 2026 20:27:29 GMT
+server: uvicorn
+x-request-id: bc65f2d761f1407ebbd00bd0d586c4c5
+
+

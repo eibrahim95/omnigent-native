@@ -1,0 +1,9 @@
+# SYNTHETIC (not captured from omnigent): host_worktrees_repo.http with its repository moved onto the spec #16 stack's home folder, and two worktrees' updated_at moved back (3 h, 40 min) so their ages differ.
+HTTP/1.1 200 OK
+date: Tue, 15 Dec 2026 15:38:30 GMT
+server: uvicorn
+content-length: 762
+content-type: application/json
+x-request-id: 781f3977b7f948c1936bbe72ee262b9e
+
+{"object":"list","data":[{"path":"/home/user/fixtures/spec16/home","branch":"main","is_main":true,"detached":false,"updated_at":1797346691},{"path":"/home/user/fixtures/spec16/home-worktrees/existing-one","branch":"existing-one","is_main":false,"detached":false,"updated_at":1797335891},{"path":"/home/user/fixtures/spec16/home-worktrees/feature-login-redirect","branch":"renamed-by-hand","is_main":false,"detached":false,"updated_at":1797344291},{"path":"/home/user/fixtures/spec16/home-worktrees/worktree-1a2b3c4d","branch":"worktree-1a2b3c4d","is_main":false,"detached":false,"updated_at":1797346691},{"path":"/home/user/fixtures/spec16/home-worktrees/worktree-5e6f7a8b","branch":"worktree-5e6f7a8b","is_main":false,"detached":false,"updated_at":1797346691}]}

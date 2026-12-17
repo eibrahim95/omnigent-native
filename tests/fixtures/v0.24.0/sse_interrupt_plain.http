@@ -1,0 +1,116 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:6990/v1/sessions/9763ea82697a4b828a57c3bcc69a151e/stream' for 22s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 14:50:32 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 2081338-c7e99e08e15747e78369f678dfab44e7
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: 60d9f1a4d7e547d6bc1337c946da01b2
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "9763ea82697a4b828a57c3bcc69a151e", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-nuupjnw0/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "9763ea82697a4b828a57c3bcc69a151e", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "9763ea82697a4b828a57c3bcc69a151e", "viewers": []}
+
+
+191
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "a812816929e14e2fa29487f72e06ac74", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "Write another long essay [turn-34b43748]"}], "agent": null, "user_authored": true, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+129
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "9763ea82697a4b828a57c3bcc69a151e", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+1cf
+event: response.in_progress
+data: {"sequence_number": 1, "type": "response.in_progress", "response": {"id": "resp_85de185a750d4b7c9dc65853", "object": "response", "status": "in_progress", "model": "hello_world", "created_at": 1797173434, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 3, "type": "response.output_text.delta", "delta": "word0 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 4, "type": "response.output_text.delta", "delta": "word1 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 5, "type": "response.output_text.delta", "delta": "word2 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 6, "type": "response.output_text.delta", "delta": "word3 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 7, "type": "response.output_text.delta", "delta": "word4 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 8, "type": "response.output_text.delta", "delta": "word5 ", "message_id": null, "index": null, "final": null}
+
+
+ab
+event: response.output_text.delta
+data: {"sequence_number": 9, "type": "response.output_text.delta", "delta": "word6 ", "message_id": null, "index": null, "final": null}
+
+
+96
+event: session.interrupted
+data: {"sequence_number": null, "type": "session.interrupted", "data": {"requested_at": 1797173439, "response_id": null}}
+
+
+291
+event: session.input.consumed
+data: {"sequence_number": null, "type": "session.input.consumed", "data": {"item_id": "4a752aff5a2e484d9b424b61325f2e31", "type": "message", "data": {"role": "user", "content": [{"type": "input_text", "text": "[System: interrupted]\nThe user interrupted and abandoned their previous request (the user message immediately before this one). Do not resume or act on that interrupted request unless the user asks for it again; treat the next user message as the current instruction. The preceding assistant message may be incomplete."}], "agent": null, "stream_message_id": null}, "created_by": null, "cleared_pending_id": null}}
+
+
+198
+event: response.output_item.done
+data: {"sequence_number": null, "type": "response.output_item.done", "item": {"id": "4082017c5acc483398667dac3633278e", "response_id": "resp_85de185a750d4b7c9dc65853", "type": "message", "status": "completed", "created_at": 1797173439, "role": "assistant", "content": [{"type": "output_text", "text": "word0 word1 word2 word3 word4 word5 word6 "}], "model": "hello_world"}}
+
+
+1ca
+event: response.cancelled
+data: {"sequence_number": 10, "type": "response.cancelled", "response": {"id": "resp_85de185a750d4b7c9dc65853", "object": "response", "status": "cancelled", "model": "hello_world", "created_at": 1797173439, "completed_at": null, "output": [], "background": false, "store": true, "usage": null, "previous_response_id": null, "conversation": null, "instructions": null, "reasoning": null, "error": null, "incomplete_details": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "9763ea82697a4b828a57c3bcc69a151e", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+96
+event: session.interrupted
+data: {"sequence_number": null, "type": "session.interrupted", "data": {"requested_at": 1797173442, "response_id": null}}
+
+
+126
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "9763ea82697a4b828a57c3bcc69a151e", "status": "idle", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+

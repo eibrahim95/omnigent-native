@@ -1,0 +1,41 @@
+# [ran] curl -sS -i -N --raw 'http://127.0.0.1:7090/v1/sessions/0d3d728a91d7469495f193acbcd82409/stream' for 15s, then stopped (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 20:23:30 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 2869718-124a1d1979c94adf9843b0cc2cb4b4ee
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: c88113eda80f4c8e86fdb11e031c16df
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+1cf
+event: session.resource.created
+data: {"sequence_number": null, "type": "session.resource.created", "resource": {"id": "terminal_tui_main", "object": "session.resource", "type": "terminal", "session_id": "0d3d728a91d7469495f193acbcd82409", "name": "tui:main", "metadata": {"terminal_name": "tui", "session_key": "main", "running": true, "tmux_socket": "/tmp/omnigent-terminal-ymva9lyr/tmux.sock", "tmux_target": "main"}, "environment": "env_terminal_tui_main"}}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "0d3d728a91d7469495f193acbcd82409", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "0d3d728a91d7469495f193acbcd82409", "viewers": []}
+
+
+bd
+event: session.terminal.activity
+data: {"sequence_number": null, "type": "session.terminal.activity", "session_id": "0d3d728a91d7469495f193acbcd82409", "terminal_id": "terminal_tui_main"}
+
+
+138
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "0d3d728a91d7469495f193acbcd82409", "status": "running", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": "permission prompt"}
+
+

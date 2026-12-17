@@ -1,0 +1,500 @@
+name: Windows
+
+# Best-effort Windows source build: build and test the client on a Windows VM,
+# then launch it and connect through the Connect form to an Omnigent v0.24.0
+# server running in WSL on the same VM. Every result lands in evidence/.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  OMNIGENT_VERSION: 0.24.0
+  SERVER_PORT: "6767"
+  WSL_DISTRO: Ubuntu-24.04
+  EVIDENCE: evidence
+
+jobs:
+  build-and-connect:
+    strategy:
+      fail-fast: false
+      matrix:
+        # windows-2022 carries Visual Studio 2022, the documented prerequisite;
+        # windows-latest is the current image (Windows Server 2025, VS 2026).
+        # Only windows-latest starts the WSL server and drives the app: on
+        # windows-2022 the runner stops responding some steps after the WSL 1
+        # server starts, so its job never finishes (step timeouts included).
+        include:
+          - os: windows-2022
+            connect: false
+          - os: windows-latest
+            connect: true
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+
+      - name: Record the environment
+        run: |
+          New-Item -ItemType Directory -Force $env:EVIDENCE | Out-Null
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $os = Get-CimInstance Win32_OperatingSystem
+          @(
+            "== source"
+            "repository: $env:GITHUB_REPOSITORY"
+            "revision: $env:GITHUB_SHA (ref $env:GITHUB_REF)"
+            "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+            ""
+            "== windows"
+            "OSVersion: $([Environment]::OSVersion.VersionString)"
+            "Caption: $($os.Caption) $($os.OSArchitecture) build $($os.BuildNumber)"
+            "PROCESSOR_ARCHITECTURE: $env:PROCESSOR_ARCHITECTURE"
+            "CPU: $($cpu.Name)"
+            "runner label: ${{ matrix.os }}; image: $env:ImageOS $env:ImageVersion"
+            ""
+            "== shell"
+            "PowerShell $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))"
+            ""
+            "== toolchain"
+            "rustup: $(rustup --version 2>$null)"
+            "rustc -vV:"
+            (rustc -vV)
+            "cargo: $(cargo --version)"
+            "rustup active toolchain: $(rustup show active-toolchain)"
+            "visual studio (vswhere): $(& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName) $(& $vswhere -latest -products * -property catalog_productDisplayVersion)"
+            "vc tools: $(& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath)"
+            "desktop c++ workload: $(& $vswhere -latest -products * -requires Microsoft.VisualStudio.Workload.VCTools Microsoft.VisualStudio.Workload.NativeDesktop -requiresAny -property displayName)"
+            "cmake: $((cmake --version) | Select-Object -First 1)"
+            ""
+            "== systeminfo"
+          ) | Add-Content $ev
+          systeminfo | Select-String -Pattern '^(OS Name|OS Version|System Type|Total Physical Memory)' | ForEach-Object { $_.Line } | Add-Content $ev
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}} | Out-String | Add-Content $ev
+          Get-Content $ev
+          $hostTarget = (rustc -vV | Select-String '^host: ').Line
+          if ($hostTarget -ne 'host: x86_64-pc-windows-msvc') { throw "rustc host is '$hostTarget', not x86_64-pc-windows-msvc" }
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+
+      - name: Build (cargo build --locked)
+        id: build
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          cargo build --locked
+          $code = $LASTEXITCODE
+          "`n== build`ncargo build --locked -> exit $code" | Add-Content $ev
+          if ($code -ne 0) { exit $code }
+          Get-Item target\debug\omnigent_native.exe | Format-List FullName, Length, LastWriteTime | Out-String | Add-Content $ev
+
+      - name: Format (cargo fmt --check)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: cargo fmt --check
+
+      - name: Lint (cargo clippy)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test (cargo test --locked)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          $log = Join-Path $env:EVIDENCE cargo-test.log
+          cargo test --locked *>&1 | Tee-Object -FilePath $log
+          $code = $LASTEXITCODE
+          "`n== tests`ncargo test --locked -> exit $code" | Add-Content $ev
+          Select-String -Path $log -Pattern '^test result:' | ForEach-Object { $_.Line } | Add-Content $ev
+          if ($code -ne 0) { exit $code }
+
+      - uses: taiki-e/install-action@v2
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        with:
+          tool: just
+
+      - name: Check whether the just recipes run (just migrate)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          $sh = (Get-Command sh -ErrorAction SilentlyContinue).Source
+          "`n== just`njust: $(just --version); sh on PATH: $sh" | Add-Content $ev
+          just migrate *>&1 | Tee-Object -Variable out
+          $code = $LASTEXITCODE
+          "just migrate (uses APP_DATA_DIR=.data cargo run, run by just through sh) -> exit $code" | Add-Content $ev
+          $out | Select-Object -Last 3 | ForEach-Object { "  $_" } | Add-Content $ev
+          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -and -not (Test-Path (Join-Path $_ 'sh.exe')) }) -join ';'
+          just migrate *>&1 | Tee-Object -Variable out
+          "just migrate with no sh.exe on PATH -> exit $LASTEXITCODE" | Add-Content $ev
+          $out | Select-Object -Last 3 | ForEach-Object { "  $_" } | Add-Content $ev
+          exit 0
+
+      - name: Disk usage
+        if: always()
+        run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+
+      - name: Set up WSL (WSL 1, Ubuntu 24.04)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
+        uses: Vampire/setup-wsl@v7
+        with:
+          distribution: Ubuntu-24.04
+          wsl-version: 1
+          additional-packages: curl ca-certificates
+
+      - name: Install Omnigent ${{ env.OMNIGENT_VERSION }} in WSL
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
+        shell: wsl-bash {0}
+        run: |
+          set -euo pipefail
+          echo "pwd: $(pwd); evidence: $EVIDENCE_DIR"
+          mkdir -p /root/omni/home /root/omni/data /root/omni/config
+          cd /root/omni
+          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/root/omni/bin INSTALLER_NO_MODIFY_PATH=1 sh
+          export PATH=/root/omni/bin:$PATH
+          uv venv --python 3.12 venv
+          VIRTUAL_ENV=/root/omni/venv uv pip install "omnigent==$OMNIGENT_VERSION"
+          version=$(/root/omni/venv/bin/omnigent --version)
+          echo "$version"
+          {
+            echo
+            echo "== server"
+            echo "wsl: $(uname -srm); $(. /etc/os-release && echo "$PRETTY_NAME")"
+            echo "uv: $(uv --version)"
+            echo "python: $(/root/omni/venv/bin/python --version)"
+            echo "omnigent --version: $version"
+          } >> "$EVIDENCE_DIR/evidence.txt"
+          case "$version" in *"$OMNIGENT_VERSION"*) ;; *) echo "expected omnigent $OMNIGENT_VERSION, got: $version"; exit 1 ;; esac
+          cat > /root/omni/start.sh <<EOF
+          #!/bin/bash
+          export HOME=/root/omni/home OMNIGENT_DATA_DIR=/root/omni/data OMNIGENT_CONFIG_HOME=/root/omni/config
+          unset OMNIGENT_LOCAL_SINGLE_USER
+          exec /root/omni/venv/bin/omnigent server --host 127.0.0.1 --port $SERVER_PORT --no-open >"$EVIDENCE_DIR/server-stdout.log" 2>&1
+          EOF
+          # The server writes its log straight into the evidence folder, so no
+          # WSL step is needed to collect it.
+          mkdir -p "$EVIDENCE_DIR/server-logs" /root/omni/data/logs
+          ln -sfn "$EVIDENCE_DIR/server-logs" /root/omni/data/logs/server
+          chmod +x /root/omni/start.sh
+        env:
+          EVIDENCE_DIR: ${{ github.workspace }}\evidence
+          WSLENV: OMNIGENT_VERSION:SERVER_PORT:EVIDENCE_DIR/p
+
+      - name: Start the server in WSL and check /v1/info from Windows
+        id: server
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          # A WSL 1 background task: it keeps running after this wsl.exe exits,
+          # so no Windows process holds the server.
+          wsl.exe -d $env:WSL_DISTRO -u root -- bash -c 'setsid nohup /root/omni/start.sh >/dev/null 2>&1 < /dev/null &'
+          $url = "http://127.0.0.1:$env:SERVER_PORT/v1/info"
+          $info = $null
+          for ($i = 0; $i -lt 90 -and -not $info; $i++) {
+            try { $info = Invoke-RestMethod -Uri $url -TimeoutSec 5 } catch { Start-Sleep -Seconds 2 }
+          }
+          if (-not $info) {
+            Get-Content (Join-Path $env:EVIDENCE server-stdout.log) -ErrorAction SilentlyContinue
+            throw "the server in WSL did not answer $url"
+          }
+          $json = $info | ConvertTo-Json -Depth 5 -Compress
+          "GET $url from Windows PowerShell -> $json" | Add-Content $ev
+          $json
+          "server_version: $($info.server_version); single_user: $($info.single_user); accounts_enabled: $($info.accounts_enabled)" | Add-Content $ev
+          if ($info.server_version -ne $env:OMNIGENT_VERSION) { throw "server reports server_version '$($info.server_version)', not $env:OMNIGENT_VERSION" }
+
+      - name: Live test against the WSL server
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.server.outcome == 'success' }}
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          $env:OMNIGENT_LIVE_URL = "http://127.0.0.1:$env:SERVER_PORT"
+          $log = Join-Path $env:EVIDENCE live-test.log
+          cargo test --locked --test connect live -- --ignored *>&1 | Tee-Object -FilePath $log
+          $code = $LASTEXITCODE
+          "`n== live test`nOMNIGENT_LIVE_URL=$env:OMNIGENT_LIVE_URL cargo test --locked --test connect live -- --ignored -> exit $code" | Add-Content $ev
+          Select-String -Path $log -Pattern '^test |^test result:' | ForEach-Object { $_.Line } | Add-Content $ev
+          if ($code -ne 0) { exit $code }
+
+      - name: Launch the app and connect through the Connect form
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.server.outcome == 'success' }}
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          $shots = Join-Path $env:EVIDENCE screenshots
+          New-Item -ItemType Directory -Force $shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, Microsoft.VisualBasic
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class Win {
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+            [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+            public delegate bool EnumProc(IntPtr h, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc f, IntPtr l);
+            public static string ClassOf(IntPtr h) { var s = new System.Text.StringBuilder(256); GetClassName(h, s, 256); return s.ToString(); }
+            // The app's own visible top-level window, not the console window
+            // Windows opens for a console-subsystem program.
+            public static IntPtr AppWindow(uint pid) {
+              IntPtr found = IntPtr.Zero;
+              EnumWindows((h, l) => {
+                uint p; GetWindowThreadProcessId(h, out p);
+                if (p == pid && IsWindowVisible(h) && ClassOf(h) != "ConsoleWindowClass") { found = h; return false; }
+                return true;
+              }, IntPtr.Zero);
+              return found;
+            }
+          }
+          '@
+          [Win]::SetProcessDPIAware() | Out-Null
+          function Shot([string] $name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $path = Join-Path $shots "$name.png"
+            $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+            "screenshot: $path ($($b.Width)x$($b.Height))" | Add-Content $ev
+          }
+          function Focus-App([IntPtr] $h) {
+            [Win]::ShowWindow($h, 9) | Out-Null
+            [Win]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
+            [Win]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+            [Win]::SetForegroundWindow($h) | Out-Null
+            Start-Sleep -Milliseconds 500
+            "foreground is the app window: $([Win]::GetForegroundWindow() -eq $h)" | Add-Content $ev
+          }
+
+          $data = Join-Path $env:RUNNER_TEMP omnigent-app-data
+          New-Item -ItemType Directory -Force $data | Out-Null
+          $env:APP_DATA_DIR = $data
+          $env:RUST_BACKTRACE = '1'
+          $exe = Resolve-Path target\debug\omnigent_native.exe
+          "`n== desktop app`nlaunch: `$env:APP_DATA_DIR = '$data'; & '$exe'" | Add-Content $ev
+          $app = Start-Process -FilePath $exe -PassThru `
+            -RedirectStandardOutput (Join-Path $env:EVIDENCE app-stdout.log) `
+            -RedirectStandardError (Join-Path $env:EVIDENCE app-stderr.log)
+          $win = [IntPtr]::Zero
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw "the app exited with code $($app.ExitCode) before showing a window" }
+            $win = [Win]::AppWindow([uint32]$app.Id)
+            if ($win -ne [IntPtr]::Zero) { break }
+          }
+          if ($win -eq [IntPtr]::Zero) { Shot '0-no-window'; throw 'the app showed no window within 60 s' }
+          "app window: class '$([Win]::ClassOf($win))' handle $win; process main window: '$($app.MainWindowTitle)' class '$([Win]::ClassOf($app.MainWindowHandle))'" | Add-Content $ev
+          Start-Sleep -Seconds 5
+          Focus-App $win
+          Shot '1-connect-page'
+
+          $url = "http://127.0.0.1:$env:SERVER_PORT"
+          [System.Windows.Forms.SendKeys]::SendWait('^a')
+          [System.Windows.Forms.SendKeys]::SendWait($url)
+          Start-Sleep -Seconds 1
+          Shot '2-url-typed'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+          "selected the field (Ctrl+A), typed '$url' and pressed Enter at $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss.fff')) UTC" | Add-Content $ev
+          # Poll for the saved server row (up to 60 s) instead of a fixed wait.
+          $db = Join-Path $data omnigent_native.sqlite3
+          $expected = "http://127.0.0.1:$env:SERVER_PORT/"
+          $query = "import sqlite3,sys`ntry:`n c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro', uri=True); print(c.execute('select url, connected_at, username, grant_in_keychain from server').fetchall())`nexcept Exception as e:`n print('not ready:', e)"
+          $rows = ''
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw "the app exited with code $($app.ExitCode) after Connect" }
+            $rows = python -c $query $db
+            if ($rows -like "*'$expected'*") { break }
+          }
+          "sqlite server rows ($db) after $($i + 1) s: $rows" | Add-Content $ev
+          # Let the Sessions shell finish drawing before the screenshot.
+          Start-Sleep -Seconds 2
+          Focus-App $win
+          Shot '3-after-connect'
+          if ($rows -notlike "*'$expected'*") { throw "the saved server is not $expected : $rows" }
+
+      - name: Print the evidence
+        if: always()
+        run: |
+          if (Test-Path evidence\evidence.txt) { Get-Content evidence\evidence.txt }
+          Get-ChildItem evidence\server-logs -ErrorAction SilentlyContinue | Get-Content | Select-String 'uvicorn.access' | ForEach-Object { $_.Line }
+
+      # Stop the app before the upload so its log files are complete and unlocked.
+      - name: Stop the app
+        if: always()
+        continue-on-error: true
+        run: |
+          Get-Process omnigent_native -ErrorAction SilentlyContinue | Stop-Process -Force
+          exit 0
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 10
+        with:
+          name: windows-evidence-${{ matrix.os }}
+          path: evidence/
+          if-no-files-found: warn
+
+      - name: Stop the server
+        if: ${{ always() && matrix.connect }}
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          wsl.exe -d $env:WSL_DISTRO -u root -- pkill -f 'omnigent server'
+          exit 0
+
+  # The release build takes about 20 minutes on a cold cache, so it runs as its
+  # own job, in parallel with build-and-connect, and only on pushes to main and
+  # manual runs (Actions > Windows > Run workflow), not on pull requests.
+  release-console:
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+
+      - name: Start the evidence file
+        run: |
+          New-Item -ItemType Directory -Force $env:EVIDENCE | Out-Null
+          "revision: $env:GITHUB_SHA (ref $env:GITHUB_REF)`nrunner image: $env:ImageOS $env:ImageVersion`nrustc: $(rustc --version)" | Add-Content (Join-Path $env:EVIDENCE evidence.txt)
+
+      # The release build is a GUI-subsystem program, so Windows opens no
+      # console window for it; its --version and migrate still print in the
+      # terminal that started them.
+      - name: Release build opens no console window
+        run: |
+          $ev = Join-Path $env:EVIDENCE evidence.txt
+          cargo build --release --locked
+          $code = $LASTEXITCODE
+          "`n== release build`ncargo build --release --locked -> exit $code" | Add-Content $ev
+          if ($code -ne 0) { exit $code }
+          $release = (Resolve-Path target\release\omnigent_native.exe).Path
+
+          # IMAGE_OPTIONAL_HEADER.Subsystem: 68 bytes into the optional header,
+          # after the PE signature (4 bytes) and the file header (20 bytes).
+          function Subsystem([string] $path) {
+            $bytes = [System.IO.File]::ReadAllBytes($path)
+            $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+            [int][BitConverter]::ToUInt16($bytes, $pe + 24 + 68)
+          }
+          $names = @{ 2 = 'WINDOWS_GUI'; 3 = 'WINDOWS_CUI' }
+          $rs = Subsystem $release
+          "PE subsystem: release $rs ($($names[$rs]))" | Add-Content $ev
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
+          $line = (& $dumpbin.FullName /headers $release | Select-String 'subsystem \(').Line.Trim()
+          "dumpbin /headers target\release\omnigent_native.exe: $line" | Add-Content $ev
+          if ($rs -ne 2) { throw "the release build's subsystem is $rs, not 2 (WINDOWS_GUI)" }
+          if ($line -notmatch 'Windows GUI') { throw "dumpbin reports '$line', not Windows GUI" }
+
+          $expected = "omnigent_native $((cargo pkgid) -replace '.*[#@]', '')"
+          $out = (& $release --version | Out-String).Trim()
+          "PowerShell: & target\release\omnigent_native.exe --version -> exit $LASTEXITCODE, '$out'" | Add-Content $ev
+          if ($out -ne $expected) { throw "--version printed '$out', not '$expected'" }
+
+          # Run the release build in a console with no redirected handles, as a
+          # terminal does, and read back what it wrote on that console.
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          using System.Text;
+          public static class ConsoleProbe {
+            [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+            struct STARTUPINFO {
+              public int cb; public string lpReserved, lpDesktop, lpTitle;
+              public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+              public short wShowWindow, cbReserved2; public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+            }
+            [StructLayout(LayoutKind.Sequential)] struct PROCESS_INFORMATION { public IntPtr hProcess, hThread; public int dwProcessId, dwThreadId; }
+            [StructLayout(LayoutKind.Sequential)] struct COORD { public short X, Y; }
+            [StructLayout(LayoutKind.Sequential)] struct CSBI { public COORD dwSize, dwCursorPosition; public short wAttributes, left, top, right, bottom; public COORD dwMaximumWindowSize; }
+            [DllImport("kernel32.dll")] static extern bool FreeConsole();
+            [DllImport("kernel32.dll", SetLastError = true)] static extern bool AllocConsole();
+            [DllImport("kernel32.dll")] static extern IntPtr GetStdHandle(int which);
+            [DllImport("kernel32.dll")] static extern bool SetStdHandle(int which, IntPtr h);
+            [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+            static extern bool CreateProcessW(string app, StringBuilder cmd, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string cwd, ref STARTUPINFO si, out PROCESS_INFORMATION pi);
+            [DllImport("kernel32.dll")] static extern uint WaitForSingleObject(IntPtr h, uint ms);
+            [DllImport("kernel32.dll")] static extern bool GetExitCodeProcess(IntPtr h, out uint code);
+            [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateFileW(string name, uint access, uint share, IntPtr sa, uint disposition, uint flags, IntPtr template);
+            [DllImport("kernel32.dll")] static extern bool GetConsoleScreenBufferInfo(IntPtr h, out CSBI info);
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool ReadConsoleOutputCharacterW(IntPtr h, StringBuilder buf, uint len, COORD at, out uint read);
+            public static string Run(string cmd, out uint exitCode) {
+              IntPtr[] saved = { GetStdHandle(-10), GetStdHandle(-11), GetStdHandle(-12) };
+              try {
+                FreeConsole();
+                if (!AllocConsole()) throw new Exception("AllocConsole failed: " + Marshal.GetLastWin32Error());
+                var si = new STARTUPINFO(); si.cb = Marshal.SizeOf(si);
+                PROCESS_INFORMATION pi;
+                if (!CreateProcessW(null, new StringBuilder(cmd), IntPtr.Zero, IntPtr.Zero, false, 0, IntPtr.Zero, null, ref si, out pi))
+                  throw new Exception("CreateProcess failed: " + Marshal.GetLastWin32Error());
+                if (WaitForSingleObject(pi.hProcess, 60000) != 0) throw new Exception("the process did not exit within 60 s");
+                GetExitCodeProcess(pi.hProcess, out exitCode);
+                CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
+                IntPtr con = CreateFileW("CONOUT$", 0xC0000000, 3, IntPtr.Zero, 3, 0, IntPtr.Zero);
+                CSBI info; GetConsoleScreenBufferInfo(con, out info);
+                var text = new StringBuilder();
+                for (short y = 0; y <= info.dwCursorPosition.Y; y++) {
+                  var row = new StringBuilder(info.dwSize.X); uint read;
+                  ReadConsoleOutputCharacterW(con, row, (uint)info.dwSize.X, new COORD { X = 0, Y = y }, out read);
+                  text.AppendLine(row.ToString(0, (int)read).TrimEnd());
+                }
+                CloseHandle(con);
+                return text.ToString().Trim();
+              } finally {
+                SetStdHandle(-10, saved[0]); SetStdHandle(-11, saved[1]); SetStdHandle(-12, saved[2]);
+              }
+            }
+          }
+          '@
+          [uint32]$exit = 0
+          $shown = [ConsoleProbe]::Run("`"$release`" --version", [ref]$exit)
+          "console (no redirection): target\release\omnigent_native.exe --version -> exit $exit, '$shown'" | Add-Content $ev
+          if ($shown -ne $expected) { throw "--version showed '$shown' on the console, not '$expected'" }
+          $env:APP_DATA_DIR = Join-Path $env:RUNNER_TEMP omnigent-release-data
+          New-Item -ItemType Directory -Force $env:APP_DATA_DIR | Out-Null
+          $shown = [ConsoleProbe]::Run("`"$release`" migrate", [ref]$exit)
+          "console (no redirection): target\release\omnigent_native.exe migrate -> exit $exit, '$shown'" | Add-Content $ev
+          if ($shown -notmatch '^schema version \d+') { throw "migrate showed '$shown' on the console" }
+          Get-Content $ev | Select-Object -Last 6
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 10
+        with:
+          name: windows-evidence-release
+          path: evidence/
+          if-no-files-found: warn

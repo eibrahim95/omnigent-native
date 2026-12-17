@@ -1,0 +1,9 @@
+# [ran] the same POST again 1 s after it was resolved (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, agent approval_probe = policy ask_on_os_tools, 2026-12-13)
+HTTP/1.1 202 Accepted
+date: Sun, 13 Dec 2026 11:20:30 GMT
+server: uvicorn
+content-length: 16
+content-type: application/json
+x-request-id: 14ea873fd9124cf3ace7bf1524459d95
+
+{"queued":false}

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6990/v1/sessions/7865f904f07f4e2981f965a6e0e7c944/events' -H content-type: application/json -H X-Forwarded-Email: bob@example.com --data-binary {"type":"stop_session","data":{}} (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 403 Forbidden
+date: Sun, 13 Dec 2026 14:51:11 GMT
+server: uvicorn
+content-length: 129
+content-type: application/json
+x-request-id: 80da0cab2d3941aa8f1c2372bdc884a4
+
+{"error":{"code":"forbidden","message":"'bob@example.com' needs owner permission on session '7865f904f07f4e2981f965a6e0e7c944'"}}

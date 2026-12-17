@@ -1,0 +1,53 @@
+# [ran] 'curl' '-sS' '-N' '-i' '--max-time' '15' 'http://127.0.0.1:7250/v1/sessions/a9a2b55b864148f9a5571e50fdb70dfb/stream' (omnigent 0.24.0, local-process sandbox launcher, 2026-12-16); body re-framed one HTTP chunk per event, as --raw prints it
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:47:34 GMT
+server: uvicorn
+x-omnigent-stream-epoch: 23777-6a021350f19145438bd03a0e196985cc
+cache-control: no-cache
+x-accel-buffering: no
+content-type: text/event-stream; charset=utf-8
+x-request-id: eefd6a019f72450499676133cc70a674
+transfer-encoding: chunked
+
+6c
+event: session.heartbeat
+data: {"sequence_number": null, "type": "session.heartbeat", "server_time": null}
+
+
+c6
+event: session.changed_files.invalidated
+data: {"sequence_number": null, "type": "session.changed_files.invalidated", "session_id": "a9a2b55b864148f9a5571e50fdb70dfb", "environment_id": "default"}
+
+
+9b
+event: session.presence
+data: {"sequence_number": null, "type": "session.presence", "conversation_id": "a9a2b55b864148f9a5571e50fdb70dfb", "viewers": []}
+
+
+e1
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "a9a2b55b864148f9a5571e50fdb70dfb", "stage": "cloning", "error": null, "provider": "local", "details": null}
+
+
+297
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "a9a2b55b864148f9a5571e50fdb70dfb", "stage": "failed", "error": "managed sandbox host startup failed: failed to clone repository 'https://git.example.test/missing.git': command exited 128: Cloning into '/home/user/live/s17/run/sandboxes/lps-edac001cf279/home/workspace/missing'...\nfatal: '/home/user/live/s17/fixtures/repos/missing.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.", "provider": "local", "details": null}
+
+
+2bb
+event: session.sandbox_status
+data: {"sequence_number": null, "type": "session.sandbox_status", "conversation_id": "a9a2b55b864148f9a5571e50fdb70dfb", "stage": "failed", "error": "The message could not be delivered: managed sandbox host startup failed: failed to clone repository 'https://git.example.test/missing.git': command exited 128: Cloning into '/home/user/live/s17/run/sandboxes/lps-edac001cf279/home/workspace/missing'...\nfatal: '/home/user/live/s17/fixtures/repos/missing.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.", "provider": "local", "details": null}
+
+
+128
+event: session.status
+data: {"sequence_number": null, "type": "session.status", "conversation_id": "a9a2b55b864148f9a5571e50fdb70dfb", "status": "failed", "response_id": null, "error": null, "background_task_count": null, "background_tasks": null, "background_agents": null, "blocked_on": null}
+
+
+53
+curl: (28) Operation timed out after 15003 milliseconds with 2344 bytes received
+
+
+
+0
+

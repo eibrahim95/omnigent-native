@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:7190/v1/sessions' -d '{"agent_id":"<hello_world>","host_id":"<host>","workspace":"/home/user/live/s29/run/workspace/repo","git":{"branch_name":"feature/login-redirect"}}' (omnigent 0.24.0, OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+HTTP/1.1 400 Bad Request
+date: Tue, 15 Dec 2026 15:28:10 GMT
+server: uvicorn
+content-length: 159
+content-type: application/json
+x-request-id: 3d15bcd7143344889f94e4a5916c7155
+
+{"error":{"code":"invalid_input","message":"worktree creation failed: a branch named 'feature/login-redirect' already exists; choose a different branch name"}}

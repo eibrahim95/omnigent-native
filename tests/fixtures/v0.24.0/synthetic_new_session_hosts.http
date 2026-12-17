@@ -1,0 +1,6 @@
+# SYNTHETIC (not captured from omnigent): written by spec16/notes/scripts/gen_t79_fixtures.py for #79's New session screenshots; wire shape of notes/fixtures/hosts_list.http.
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: application/json
+
+{"hosts":[{"host_id":"0000000000000000000000000000a001","name":"laptop","owner":"local","status":"online","sandbox_provider":null,"configured_harnesses":{"claude-native":true},"gateway_inference":{},"interactive_shells":["bash"],"long_session_messages_supported":true}]}

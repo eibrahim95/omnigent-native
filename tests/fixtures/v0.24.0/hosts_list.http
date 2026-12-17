@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7160/v1/hosts' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 200 OK
+date: Mon, 14 Dec 2026 17:38:52 GMT
+server: uvicorn
+content-length: 1474
+content-type: application/json
+x-request-id: 3b44ffd174ec4e24aee3e7f27bcdf174
+
+{"hosts":[{"host_id":"ad3cc3b10fb0407b9e267291f1753715","name":"linux","owner":"local","status":"online","sandbox_provider":null,"configured_harnesses":{"claude-native":true,"native-cursor":"needs-auth","kimi-code":false,"codex-native":true,"pi":"needs-auth","cursor-native":"needs-auth","native-qwen":true,"github-copilot":true,"devin-acp":false,"kimi":false,"qwen":true,"native-opencode":"version-too-low","native-devin":false,"claude-sdk":"needs-auth","devin-native":false,"grok":true,"acp":false,"codex":true,"copilot":true,"native-antigravity":false,"hermes":false,"openai-agents-sdk":true,"opencode-native":"version-too-low","claude_sdk":"needs-auth","agents_sdk":true,"devin":false,"native-kiro":true,"native-pi":"needs-auth","agy-native":false,"antigravity":"needs-auth","claude":"needs-auth","jcode":false,"qwen-native":true,"goose-native":false,"google-antigravity":"needs-auth","grok-build":true,"qwen-code":true,"openai-agents":true,"open-responses":true,"kimi-native":false,"native-kimi":false,"agy":"needs-auth","hermes-native":false,"cursor":false,"native-goose":false,"native-hermes":false,"antigravity-native":false,"pi-native":"needs-auth","native-claude":true,"opencode":"version-too-low","native-agy":false,"goose":false,"kiro-native":true,"native-codex":true},"gateway_inference":{"claude-native":false,"native-claude":false,"codex":false,"codex-native":false,"native-codex":false},"interactive_shells":["bash"],"long_session_messages_supported":true}]}

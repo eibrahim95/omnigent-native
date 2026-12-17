@@ -1,0 +1,11 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:47901/oauth/token -d grant_type=refresh_token -d refresh_token=<login refresh_token> (omnigent 0.24.0, accounts mode via OMNIGENT_AUTH_ENABLED=1, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 10:52:46 GMT
+server: uvicorn
+cache-control: no-store
+pragma: no-cache
+content-length: 521
+content-type: application/json
+x-request-id: 74e62ba98d624af2906dc055373d39e0
+
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9iZSIsImlhdCI6MTc5Njk4NjM2NywiZXhwIjoxNzk2OTg5OTY3LCJwcm92aWRlciI6ImFjY291bnRzIiwianRpIjoiZGk5NnZqQzVncWZKRUdvOGkzNHhoQSIsImFjdCI6eyJjbGllbnRfaWQiOiJvbW5pZ2VudC1jbGkifSwiYWNjb3VudF9nZW5lcmF0aW9uIjoiYTk3N2Y5OTliOTJkNDY5NTkzNmJiYTJiN2I2NmRmZWUiLCJncmFudF9pZCI6IjNrNzh0VVlNQ1pQaTlfaGh5bVdHSXNMeDRRVDdqdUxEIn0.BeyrWOrnO7QlWs7gP-uirHUQEAPGu6cz8sEhcxHvvyk","refresh_token":"czYbCEMh-imLMn86IGmhgalDWz9yYQE08aUrCUq_aE4","token_type":"Bearer","expires_in":3600}

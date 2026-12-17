@@ -1,0 +1,9 @@
+/target/
+/.data/
+/dist/
+__pycache__/
+
+/.aws/
+.env
+.env.*
+!.env.example

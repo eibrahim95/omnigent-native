@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7094/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&expand_families=true' after {status:running} without blocked_on was POSTed (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-13)
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 21:42:12 GMT
+server: uvicorn
+content-length: 1261
+content-type: application/json
+x-request-id: ed4d7611f5214eb58c00867dd29a65ff
+
+{"object":"list","data":[{"id":"06ffcd7e727b4caa931d9c6d29d001aa","agent_id":"ea124eca70af4bdb861f8b5027c20503","agent_name":"approval_probe","harness":"openai-agents","status":"running","created_at":1797198081,"updated_at":1797198081,"title":"Terminal-only smoke","labels":{"omnigent.client_surface":"web","omnigent.last_task_error_agent_name":"","omnigent.last_task_error_at":"","omnigent.last_task_error_cause":"","omnigent.last_task_error_code":"","omnigent.last_task_error_item_id":"","omnigent.last_task_error_message":"","omnigent.last_task_error_remediation":"","omnigent.last_task_error_runner_id":"","omnigent.last_task_error_title":"","omnigent.ui":"terminal"},"runner_id":"runner_token_5fc972c66836612ab783abcf5db3843e","host_id":"a9e2c294aa7244ee8c416233586a316f","permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"workspace":"/home/user/fixtures/spec19/t90/workspace","archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":true}],"first_id":"06ffcd7e727b4caa931d9c6d29d001aa","last_id":"06ffcd7e727b4caa931d9c6d29d001aa","has_more":false,"page_boundary":{"id":"06ffcd7e727b4caa931d9c6d29d001aa","created_at":1797198081,"updated_at":1797198081}}

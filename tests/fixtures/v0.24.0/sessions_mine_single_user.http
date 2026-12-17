@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:6942/v1/sessions?order=desc&sort_by=updated_at&limit=30&visibility=mine&expand_families=true' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-11)
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 19:04:03 GMT
+server: uvicorn
+content-length: 1286
+content-type: application/json
+x-request-id: 94cc296b090a42d2b9ffc2648eb59778
+
+{"object":"list","data":[{"id":"98f7428ec17048068320fa7e525beeac","agent_id":"32fb1137111841728db61e114a876303","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797015844,"updated_at":1797015844,"title":"Single-user unfiled session","labels":{"omnigent.client_surface":"web"},"permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"pull_requests_synced":false},{"id":"73e7b8c291bb41b3b7d31114e8a90470","agent_id":"32fb1137111841728db61e114a876303","agent_name":"hello_world","harness":"openai-agents","status":"idle","created_at":1797015844,"updated_at":1797015844,"title":"Single-user filed session","labels":{"omnigent.client_surface":"web"},"permission_level":4,"owner":"local","shared_with_others":false,"pending_elicitations_count":0,"background_work_running":false,"archived":false,"comments_count":0,"viewer_unread":false,"project_id":"3f8548b0f47d4d71bc0f039be5e246b7","pull_requests_synced":false}],"first_id":"98f7428ec17048068320fa7e525beeac","last_id":"73e7b8c291bb41b3b7d31114e8a90470","has_more":false,"page_boundary":{"id":"73e7b8c291bb41b3b7d31114e8a90470","created_at":1797015844,"updated_at":1797015844}}

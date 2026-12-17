@@ -1,0 +1,9 @@
+# [ran] curl -sS -i 'http://127.0.0.1:7160/v1/hosts/ad3cc3b10fb0407b9e267291f1753715/filesystem/home/user/fixtures/spec16/workspace?limit=1000' (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-14)
+HTTP/1.1 200 OK
+date: Mon, 14 Dec 2026 17:38:52 GMT
+server: uvicorn
+content-length: 303
+content-type: application/json
+x-request-id: 2c7fad5e55314837b5c2a170d169e5a9
+
+{"object":"list","data":[{"name":"notes","path":"/home/user/fixtures/spec16/workspace/notes","type":"directory","bytes":null,"modified_at":1797269914},{"name":"project-a","path":"/home/user/fixtures/spec16/workspace/project-a","type":"directory","bytes":null,"modified_at":1797269914}],"has_more":false}

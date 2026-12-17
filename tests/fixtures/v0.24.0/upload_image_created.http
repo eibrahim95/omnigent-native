@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/e2548a7218734c1aa19378e3d789e0c8/resources/files' -F file=@screenshot.png;type=image/png (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 201 Created
+date: Sat, 12 Dec 2026 20:25:44 GMT
+server: uvicorn
+content-length: 255
+content-type: application/json
+x-request-id: 112ea19f33474f16aee162f8a1b8dc31
+
+{"id":"30ec26b99cc24bd7b92f482a54b022ba","object":"session.resource","type":"file","session_id":"e2548a7218734c1aa19378e3d789e0c8","name":"screenshot.png","metadata":{"filename":"screenshot.png","bytes":157,"created_at":1797107144,"source_metadata":null}}

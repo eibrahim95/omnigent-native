@@ -1,0 +1,36 @@
+# [ran] curl -sS -i -X POST http://127.0.0.1:7240/v1/sessions/87ec25780ed14498ad08b5bdfee09083/workspace/omnigent.api.workspace.v1alpha1.WorkspaceService/ListBranchCommits -H 'content-type: application/json' -H 'connect-protocol-version: 1' -d '{}' (omnigent 0.24.0 + connectrpc 0.13.0, OMNIGENT_FEATURES=workspace_api_server_access, git workspace on feat/reconnect: two commits since origin/main, README.md edited, NOTES.md untracked, 2026-12-16)
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 01:18:42 GMT
+server: uvicorn
+content-type: application/json
+content-encoding: identity
+vary: Accept-Encoding
+x-request-id: 7fe90586ac504685b38bbd35dfe875c9
+content-length: 788
+
+{
+  "base": {
+    "kind": "COMPARISON_KIND_REVISIONS",
+    "head": "b1da9e0b40690e7bfd2be816d13f12c92b4d6d71",
+    "base": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "reference": "origin/main",
+    "referenceCommit": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "mergeBase": "cc6d1f60f17f69537f4f5406d530192775e12283",
+    "baseDisplay": "origin/main",
+    "headDisplay": "HEAD"
+  },
+  "commits": [
+    {
+      "object": "b1da9e0b40690e7bfd2be816d13f12c92b4d6d71",
+      "subject": "Test the reconnect helper",
+      "authorName": "Dev Example",
+      "authorTimeUnix": "1797383298"
+    },
+    {
+      "object": "c650e1741850ccd3b057e89f9e58853a721d6d4e",
+      "subject": "Add reconnect helper",
+      "authorName": "Dev Example",
+      "authorTimeUnix": "1797383297"
+    }
+  ]
+}

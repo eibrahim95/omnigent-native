@@ -1,0 +1,944 @@
+_version: 1
+app:
+  title: Omnigent
+language:
+  label: Language
+theme:
+  label: Theme
+  system: System
+  light: Light
+  dark: Dark
+settings:
+  title: Settings
+  back: Back
+  general_group: General
+  general: General
+  general_description: Configure general Omnigent behavior.
+  terminal_group: Terminal
+  terminal_clipboard: Copying from terminals
+  terminal_clipboard_description: Control copying from all sessions and terminals on this server, in this app. Allowing it lets terminal programs silently replace your clipboard with unwanted text or commands.
+  copy_ask: Ask before copying
+  copy_allow: Allow copying
+  copy_block: Block copying
+  appearance: Appearance
+  appearance_description: Choose how Omnigent looks on this device.
+  theme_group: Theme
+  mode: Mode
+  mode_description: Follow your system, or force light or dark.
+  terminal_theme: Terminal theme
+  terminal_theme_description: Use a light or dark terminal, or match the app.
+  terminal_theme_auto: Match app
+  chat_defaults_group: Chat defaults
+  transcript_view: Default transcript view
+  transcript_view_description: Open terminal-backed chats in Chat or Terminal view.
+  transcript_view_chat: Chat
+  transcript_view_terminal: Terminal
+  language_group: Language
+  language: App language
+  language_description: The language of Omnigent's menus and pages.
+  servers: Servers
+  servers_description: The Omnigent servers saved on this machine, and your sign-in on each.
+  saved_servers: Saved servers
+  connected: Connected
+  switch: Switch
+  switch_to: "Switch to %{label}"
+  add_server: Add a server
+  new_server: New server
+  new_server_description: "Enter a server URL. A host and port alone works; localhost uses http, other hosts use https."
+  connect_to_new_server: Connect to new server…
+  not_saved: "The setting was not saved: %{error}"
+menu_bar:
+  file: File
+  new_session: New Session
+  new_window: New Window
+  new_window_on_different_server: New Window on Different Server…
+  new_terminal: New Terminal
+  settings: Settings…
+  close: Close
+  close_window: Close Window
+  quit: Quit Omnigent
+  edit: Edit
+  undo: Undo
+  redo: Redo
+  cut: Cut
+  copy: Copy
+  paste: Paste
+  delete: Delete
+  select_all: Select All
+  view: View
+  reload: Reload
+  toggle_full_screen: Toggle Full Screen
+  go: Go
+  back: Back
+  forward: Forward
+  previous_tab: Previous Tab
+  next_tab: Next Tab
+  session: Session
+  pin_session: Pin Session
+  archive_session: Archive Session
+  server: Server
+  change_server: Change Server…
+  sign_out_of_server: Sign Out of Server
+  window: Window
+  minimize: Minimize
+  zoom: Zoom
+  help: Help
+  check_for_updates: Check for Updates…
+  about: About Omnigent
+profile_menu:
+  recents: Recents
+  sign_out: "Sign out of %{server}"
+  open: "%{name}. Server: %{description}. Open profile menu"
+compatibility:
+  warning_version: "Warning: this server reports Omnigent %{reported}, but this app is built for %{supported}. Some features may not work."
+  warning_features: "Warning: this server reports features that differ from Omnigent %{supported}, which this app is built for. Some features may not work."
+  warning_version_and_features: "Warning: this server reports Omnigent %{reported} with different features, but this app is built for %{supported}. Some features may not work."
+  summary_version: "Omnigent %{reported} (this app is built for %{supported})"
+  summary_features: "Different features (this app is built for %{supported})"
+  summary_version_and_features: "Omnigent %{reported}, different features (this app is built for %{supported})"
+connect:
+  subtitle: Connect to an Omnigent server.
+  subtitle_window_only: Connect this window to a different server. The URL applies to this window only and is not saved.
+  url_label: Server URL
+  connect: Connect
+  connecting: Connecting…
+  authenticating: Authenticating…
+  cancel_sign_in: Cancel sign-in
+  cancel_connection: Cancel connection
+  invalid_url: Enter a server URL, such as http://localhost:6767.
+  unsupported_scheme: "Unsupported scheme '%{scheme}:' (use http/https)"
+  plain_http_remote: "Warning: unencrypted http:// to a remote host — anyone on the network path can act as this server. Click Connect again to proceed."
+  refused: Connection refused. Check that the server is running.
+  host_not_found: Server not found. Check the address.
+  timed_out: The server did not answer in time.
+  tls: Secure connection failed.
+  unreachable: Couldn't connect to the server.
+  http_status: "%{status}"
+  not_omnigent: This address did not answer as an Omnigent server.
+  header_without_identity: "%{server} runs in header mode, but it is not a single-user server and no trusted proxy sits in front of it, so it cannot tell who you are. Ask its administrator to put it behind a trusted proxy, then select Connect to try again."
+  undiscovered: "Couldn't find out how to sign in to %{server}. Check that it runs Omnigent 0.24.0, then select Connect to try again."
+  unsupported_auth_mode: "%{server} uses a sign-in method this app doesn't support."
+  needs_setup: "This server has no admin account yet. Create it in the server's web interface, then connect again."
+  not_saved: "Connected, but the server was not saved: %{error}"
+  sign_in_ended: "%{server} ended your session. Select Connect to sign in again."
+  sign_in_expired: "Your sign-in to %{server} has expired. Select Connect to sign in again."
+  grant_not_removed: "The old sign-in could not be removed from the OS keychain: %{error}"
+  sign_out_unfinished: "Couldn't finish signing out of %{server}; its saved sign-in may still be used. Connect, then sign out again."
+  sign_out_not_revoked: "Signed out of %{server} on this computer, but the server didn't confirm it revoked the sign-in."
+  server_unreachable: Server unreachable — reconnecting…
+  browser_sign_in_needed: "Sign in to %{server} to continue. Select Connect to open your browser."
+  browser_sign_in_failed: "Couldn't sign in to %{server}. Select Connect to try again."
+  browser_sign_in_cancelled: Login cancelled
+  browser_sign_in_timed_out: "Sign-in to %{server} timed out. Select Connect to try again."
+  browser_sign_in_refused: "Couldn't sign in to %{server}: %{reason}"
+  browser_unavailable: "Couldn't open your browser to sign in to %{server}."
+  browser_session_rejected: "%{server} didn't accept the session. Select Connect to sign in again in your browser."
+  browser_unreachable: "Couldn't reach %{server}. Check your connection and try again."
+  named_server: "%{name} (%{host})"
+  recent_servers: Recent servers
+  connect_to_recent: "Connect to recent server %{label}"
+  copy_url: Copy URL
+  copied: Copied
+  copy_recent: "Copy recent server URL %{label}"
+  copied_recent: "Copied recent server URL %{label}"
+sign_in:
+  heading: Sign in
+  welcome: Welcome to Omnigent.
+  username: Username
+  username_hint: "On a fresh install your username is your machine login (the\noutput of `whoami`), unless an admin set a different one."
+  password: Password
+  sign_in: Sign in
+  signing_in: Signing in…
+  first_admin: "On a fresh install you set the first admin's password yourself\n— no credential is auto-generated. A brand-new instance\nshows a Create-admin form instead of this one; the password\ncan also be pre-seeded with\n`OMNIGENT_ACCOUNTS_INIT_ADMIN_PASSWORD`."
+  change_server: Change Server…
+  keychain_unread: "Your saved sign-in could not be read from the OS keychain. Sign in again."
+  keychain_not_kept: "The OS keychain is unavailable or access was denied. Omnigent cannot keep your sign-in across restarts, so you will be asked to sign in again after you quit."
+  not_saved: "Signed in, but the server was not saved: %{error}"
+  not_accepted: The server did not accept the sign-in. Try again.
+  not_renewed: "Your sign-in to %{server} could not be renewed. Sign in again."
+  expired: "Your sign-in to %{server} has expired. Sign in again."
+sidebar:
+  close: Close sidebar
+  open: Open sidebar
+  collapse: Collapse sidebar
+  search: Search
+  new_session: New session
+  inbox: Inbox
+  inbox_waiting_one: 1 inbox item waiting
+  inbox_waiting_other: "%{count} inbox items waiting"
+  settings: Settings
+  local_user: Local user
+  home: Home
+notifications:
+  asks_for_input: Agent is asking for your input.
+  finished: Agent finished and is ready for your input.
+inbox:
+  title: Inbox
+  approvals_one: 1 approval
+  approvals_other: "%{count} approvals"
+  unread: "%{count} unread"
+  tab_all: All
+  tab_unread: Unread
+  tab_awaiting: Awaiting response
+  kind_approval: Approval needed
+  kind_question: Question
+  kind_done: Done
+  kind_error: Error
+  preview: "— %{preview}"
+  group_just_now: Just now
+  group_earlier_today: Earlier today
+  group_yesterday: Yesterday
+  group_this_week: This week
+  group_older: Older
+  empty_all_title: Nothing waiting on you
+  empty_all_body: When an agent replies or needs your input, or someone comments on a file, it will show up here.
+  empty_unread_title: You’re all caught up
+  empty_unread_body: New agent replies and unseen file comments will show up here.
+  empty_awaiting_title: No approvals waiting
+  empty_awaiting_body: When an agent needs your input, it will show up here.
+  loading: Loading inbox…
+  checking: Checking remaining sessions…
+  failed_one: Couldn’t load inbox items from 1 session.
+  failed_other: "Couldn’t load inbox items from %{count} sessions."
+  retry: Retry
+sessions:
+  pinned: Pinned
+  projects: Projects
+  sessions: Sessions
+  filter: Group, sort, and filter sessions
+  no_projects: No projects
+  no_sessions: No sessions
+  folder_empty: No sessions. Start a new session.
+  loading_sessions: Loading sessions…
+  loading: Loading…
+  failed_to_load: "Failed to load: %{message}"
+  retry: Retry
+  load_more: Load more
+  show_more: Show more
+  some_failed: Some sessions could not be loaded.
+  untitled: New session
+  shared_with_others: Shared with others
+  shared_with_you: Shared with you
+  muted: Muted
+  status_running: Session running
+  status_failed: Latest message is an error
+  status_background: Working in the background
+  new_messages: New messages
+  needs_response: Needs response
+  may_need_input: May need input
+  waiting_requests_one: 1 approval prompt waiting
+  waiting_requests_other: "%{count} approval prompts waiting"
+  waiting_terminal_prompt: May need your input in the agent's terminal
+  waiting_terminal: "Waiting for you in the agent's terminal (%{reason})"
+  shared: Shared with me
+  filter_grouping: Grouping
+  filter_display: Display
+  filter_ordering: Ordering
+  filter_show: Show
+  show_harness: Harness
+  show_project: Project
+  show_updated: Updated
+  show_environment: Environment
+  show_repo: Repo
+  show_branch: Branch
+  branch: "Branch: %{branch}"
+  grouping_default: Default
+  ordering_updated: Updated
+  display_all: All sessions
+  display_mine: My sessions
+  display_shared: Shared with me
+  display_archived: Archived sessions
+  no_archived: No archived sessions
+  project_actions: Project actions for %{name}
+  new_session_in: New session in %{name}
+  new_session_in_project: New session in project
+  mute_project: Mute project
+  unmute_project: Unmute project
+  mute_project_failed: Couldn't mute the project.
+  unmute_project_failed: Couldn't unmute the project.
+  actions: Conversation actions
+  pin: Pin
+  pin_conversation: Pin conversation
+  archive: Archive
+  archive_conversation: Archive conversation
+  open_in_new_window: Open in new window
+  window_failed: Couldn't open a new window
+  mute: Mute
+  unmute: Unmute
+  muted_with_project: Muted with project
+  stop_session: Stop session
+  stop_not_owner: Only the session owner can stop this session
+  stop_title: Stop session?
+  stop_body: This terminates the running session for %{session}. Conversation histories are kept.
+  stop_body_host: This terminates the running session for %{session} and stops its runner, including side chats running on it. Conversation histories are kept.
+  stop_cancel: Cancel
+  stop_failed: "Couldn't stop the session: %{reason}"
+  stop_no_answer: Failed to fetch
+  still_saving: Still saving. Try again in a moment.
+  mute_failed: Couldn't mute the session.
+  unmute_failed: Couldn't unmute the session.
+  mark_as_unread: Mark as unread
+  mark_as_read: Mark as read
+  marked_as_unread: Marked as unread
+  marked_as_read: Marked as read
+  unmute_to_mark_unread: Unmute the session to mark it as unread.
+search:
+  label: Command palette
+  placeholder: Search sessions or run a command
+  recent: Sessions
+  sessions: Sessions
+  in_messages: In messages
+  searching: Searching…
+  no_results: No results found
+  failed: Couldn't load sessions.
+  more_failed: Couldn't load more sessions.
+  retry: Retry
+  archived: Archived
+  other: Other
+  show_more: Show more
+  loading: Loading…
+landing:
+  heading: What should we build?
+new_session:
+  sandbox:
+    unnamed: New Sandbox
+    named: "%{name} Sandbox"
+    cloud: Cloud
+    host_label: "Host: %{host}"
+    repository: Repository
+    repositories: "%{count} repositories"
+    chip_label: "Sandbox repositories: %{repos}"
+    none_selected: None selected
+    heading: Repositories (optional)
+    url_placeholder: https://github.com/org/repo
+    url_label: Repository URL
+    add: Add
+    branch_placeholder: Default branch
+    branch_label: "Branch for %{name}"
+    remove: "Remove %{name}"
+    help_one: Cloned into the sandbox at startup as the working directory. Leave empty for a blank workspace.
+    help_many: Cloned into the sandbox at startup. Several repos are cloned side by side and the agent starts in the parent that holds them; pick one and it starts directly inside it. Leave empty for a blank workspace.
+    duplicate: This repository is already selected. Clear this URL to continue.
+    too_long: Repository URL and branch must be at most 256 characters together.
+    invalid_url: Enter an HTTPS or SSH URL ending in a repository name.
+    invalid_branch: Enter a valid branch name, or leave blank for the default branch.
+    blocked_too_many_one: This sandbox provider clones at most 1 repository — remove the extras
+    blocked_too_many: "This sandbox provider clones at most %{count} repositories — remove the extras"
+    blocked_pending: Finish or clear the repository URL before starting
+    blocked_branch: Please enter a valid repository branch
+    blocked_url: Please enter a valid repository URL
+  placeholder: Describe a task to start a new session…
+  placeholder_project: Start a new session in %{project}
+  start: Start session
+  blocked_host_unavailable: Selected host is unavailable. Reconnect it or choose another host.
+  blocked_choose_host: Please choose a host and working directory
+  blocked_enter_message: Enter a message to get started
+  host_label: "Host: %{host}, %{status}"
+  host_online: Online
+  host_offline: Offline
+  no_host_selected: No host selected
+  this_machine: This machine
+  host_offline_title: "%{name} — %{status}"
+  my_machines: My machines
+  no_hosts_connected: No hosts connected yet.
+  no_hosts_online: No hosts online.
+  offline_hosts: "Offline hosts (%{count})"
+  show_more_hosts: "Show more (%{count} remaining)"
+  connect_new_host: Connect new host
+  connect_host_title: Connect a host
+  connect_host_hint: "Run this on the machine you want to use, then pick it from the host menu:"
+  connect_host_copy: Copy command
+  connect_host_copied: Copied
+  hosts_failed: Hosts could not be loaded.
+  agents_heading: Agents
+  no_agents: No agents
+  no_agents_title: No agents are available here.
+  no_agents_detail: This deployment limits which agents New Chat offers.
+  agents_failed_title: Agents could not be loaded.
+  agents_failed_detail: Check your connection and try again.
+  other_agents: Other...
+  loading_agents: Loading agents
+  effort:
+    none: None
+    minimal: Minimal
+    low: Low
+    medium: Medium
+    high: High
+    xhigh: xHigh
+    max: Max
+  sdk:
+    heading: Agent SDK
+    auto_hint: Harness and model picked per task by smart routing
+  harness:
+    effort_heading: Effort
+    thinking_level: Thinking level
+    heading: Harnesses
+    default: Default
+    edit: Edit
+    other_named: "Other... (%{name})"
+    models: Models
+    loading_models: Loading models…
+    models_unavailable: Models unavailable
+    smart_routing: Smart Routing
+    smart_routing_hint: Harness + model
+    badge_needs_setup: needs setup
+    badge_binary_missing: binary missing
+    badge_needs_auth: needs auth
+    badge_outdated: outdated
+    badge_not_responding: not responding
+    badge_needs_tmux: needs tmux
+  agent:
+    polly_blurb: Multi-agent coding
+    debby_blurb: Multi-agent debate
+  workspace_label: "Working directory: %{path}"
+  workspace_not_selected: Not selected
+  workspace_tooltip_none: Working directory not selected
+  recents: Recents
+  open_folder: Open folder
+  worktree:
+    none: None
+    no_worktree: No worktree
+    choose: Choose a worktree
+    heading: Worktrees
+    new: New
+    name_placeholder: feature/my-branch
+    generate: Generate a unique branch name
+    base_placeholder: Base branch (defaults to current)
+    base: Base branch
+    existing: Use an existing branch
+    use: "Use worktree %{name}"
+    unavailable_non_git: Choose a Git working directory to use worktrees
+    unavailable: Worktrees are unavailable for this folder.
+    host_offline: Worktrees are unavailable while the host is offline.
+    loading: Worktree status loading
+    new_branch: "New worktree branch: %{branch}"
+    new_generated: "New auto-generated worktree branch: %{branch}"
+    existing_branch: "Existing branch in a new worktree: %{branch}"
+    existing_worktree: "Existing worktree branch: %{branch}"
+    existing_detached: "Existing detached worktree: %{path}"
+    create_or_select: Create or select a worktree
+    create_from_main: "Create or select a worktree from main repository branch: %{branch}"
+    create_from_main_plain: Create or select a worktree from main repository
+    create_from_detached: Create or select a worktree from detached main repository
+    detached_head: Detached HEAD
+    checked_out: Checked out
+    detached: Detached
+    age_now: now
+    age_minutes: "%{count}m"
+    age_hours: "%{count}h"
+    age_days: "%{count}d"
+    age_weeks: "%{count}w"
+    age_months: "%{count}mo"
+    age_years: "%{count}y"
+    age_unknown: Unknown
+  folder:
+    title: Select working directory
+    description: Choose a folder for the new session.
+    up: Up one level
+    new_folder: New folder
+    show_hidden: Show hidden files
+    hide_hidden: Hide hidden files
+    sort_by_date: Sort by date modified
+    sort_by_name: Sort by name
+    refresh: Refresh
+    close: Close
+    search: Search or type a path
+    loading: Loading folder…
+    empty: (empty directory)
+    no_match: No matching entries
+    missing: "%{path} doesn't exist on this host (or isn't a directory)."
+    missing_home: That directory doesn't exist on this host (or isn't a directory).
+    failed: "Couldn't list the directory (HTTP %{status})."
+    truncated: Too many entries to list fully — type a path above to jump directly.
+    cancel: Cancel
+    confirm: Confirm
+    confirm_title: "Confirm folder: %{name}"
+  starting: Starting session
+  unconfirmed: The server hasn't confirmed this session yet. It may still start.
+  discard: Discard
+  create_failed: "Couldn't create the session (HTTP %{status})."
+about:
+  back: Back
+  app: "Omnigent %{platform} app"
+  version: Version
+composer:
+  placeholder: Send a message…
+  placeholder_working: Send a follow-up (queued) — Esc to stop
+  placeholder_waiting: Respond to the pending request above to continue
+  placeholder_read_only: You have read-only access to this session
+  placeholder_closed: This sub-agent session is closed
+  placeholder_sub_agent: Claude Code sub-agents are read-only
+  input_label: Message the agent
+  add: Add
+  send: Send
+  interrupt: Interrupt
+  configure: Configure session
+  models: Models
+  model_pending: Model change pending
+  model_current: "%{model} (current)"
+  host_online: "Host %{host}, online"
+  host_offline: "Host %{host}, offline"
+  host_unknown: "Host %{host}, status unknown"
+  no_host: No host bound
+  workspace: "Working directory: %{path}"
+  no_workspace: No workspace
+  no_workspace_label: "Working directory: Not selected"
+  worktree: "Worktree: %{branch}"
+  send_failed: Something went wrong
+  runner_unavailable: The session's runner isn't connected to the server.
+  runner_unavailable_detail: The runner didn't come online in time. Please try again.
+  retry: Retry
+  denied: A policy blocked the message.
+  files_and_images: Files and images
+  remove_attachment: "Remove %{name}"
+  attachment_meta: "%{ext} · %{size}"
+  drop_files: Drop files here
+  unsupported_attachment: "\"%{name}\" can't be attached: only images, PDF, text/code, archives, office documents, databases, and MP4, MOV, and WebM videos are supported."
+  attachment_too_large: "\"%{name}\" is too large — the limit for %{kind} is %{limit} MB."
+  image_files: image files
+  pdf_files: pdf files
+  text_files: text files
+  files: files
+  no_answer: Failed to fetch
+  remove: Remove
+  retry_upload: "Retry upload of %{name}"
+  queue_label: Queued messages
+  queue_edit: Edit queued message
+  queue_send_now: Send now
+  queue_send_now_label: Send queued message now
+  queue_retry: Retry
+  queue_retry_label: Retry queued message
+  queue_remove: Remove queued message
+  queue_failed: Send failed
+  remove_failed_upload: "Remove failed upload of %{name}"
+  unnamed_file: file
+  size_b: "%{size} B"
+  size_kb: "%{size} KB"
+  size_mb: "%{size} MB"
+  read_failed: "Couldn't read %{name}"
+transcript:
+  sandbox:
+    provisioning: Provisioning sandbox…
+    cloning: Cloning repository…
+    starting: Connecting host…
+    connecting: Starting agent…
+    hint: Setting up your sandbox — this can take a minute.
+    failed: Sandbox launch failed
+    not_delivered: Not delivered
+    copy_to_new: Copy message to new session
+    files_missing: "Couldn't copy %{files}. Attach again before you send."
+  loading: Loading conversation…
+  attachment: Attachment
+  attached_image: Attached image
+  unavailable_image: Unavailable image
+  loading_earlier: Loading earlier messages…
+  load_failed: Couldn't load this conversation
+  not_found: Conversation not found
+  load_failed_detail: "Couldn't load %{id}: %{message}"
+  try_again: Try again
+  stream_unavailable: The live connection to the assistant is unavailable
+  stream_unavailable_detail: Reload the page to reconnect.
+  stream_refused: stream unavailable (%{status})
+  notice_message: Message
+  dismiss_error: Dismiss error message
+  turn_error: "%{agent} ran into an error during this turn."
+  error_unknown: "Something went wrong"
+  error_notice: "Notice"
+  error_try_this: "Try this: %{step}"
+  failure:
+    required_terminal_exited: "The agent's terminal exited unexpectedly, so the session can't continue."
+    terminal_launch_failed: "The agent's terminal couldn't be started on the host."
+    runner_error: "Something went wrong setting up the turn on the host."
+    runner_disconnected: "The connection to the host dropped unexpectedly."
+    session_recovery_failed: "Automatic resume failed. Please send a new message to continue."
+    runner_unavailable: "The session's runner isn't connected to the server."
+    connection_error: "The connection to the agent dropped mid-turn; retrying usually continues the turn."
+    context_length_exceeded: "The conversation grew past the model's context window."
+    output_limit_exceeded: "The model's response hit its maximum output length and was cut off."
+    executor_error: "The agent runtime hit an error while running the turn."
+    workspace_missing: "The session workspace no longer exists on the host."
+    session_agent_missing: "This agent no longer exists. Fork this session into another agent to continue."
+    codex_thread_reset: "Codex hit an error reloading the earlier transcript, so it started a fresh thread."
+    codex_turn_error: "Codex ran into an error during this turn."
+    databricks_sign_in_pending: "The agent is waiting for a Databricks sign-in."
+    agent_startup_pending: "The agent is still starting in the session terminal."
+    databricks_sign_in_completed: "The Databricks sign-in completed and the agent is ready."
+    codex_thread_not_started: "Codex stopped before it could start, so this turn never ran."
+    native_turn_error: "The agent ran into an error during this turn."
+    native_prompt_not_recorded: "Message not delivered. Try sending it again."
+    rate_limit_exceeded: "The model's rate limit was reached. You can retry this turn."
+    transient_upstream_error: "The model service hit a temporary error mid-response; retrying usually continues the turn."
+    budget_exhausted: "The AI gateway refused this turn because a spending budget or usage limit is exhausted. Contact an admin to raise it, or use a different budget."
+    codex_compaction_model_failed: "Codex couldn't compact the conversation on the previous model, so this turn didn't run."
+    codex_provider_auth_failed: "Codex couldn't get a token from the model provider's sign-in command on the host."
+    host_disk_full: "The host's disk is full, so the agent can't save the conversation."
+  copy_error: Copy error message
+  error_copied: Error message copied
+  start_new_chat: Start a new chat
+  empty_heading: What should we work on?
+  empty_hint: Send a message to get started.
+  code: Code
+  copy_message: Copy
+  copied: Copied
+  fork_here: Fork from here
+  copy_link: Copy link
+  edit_resend: Edit and resend
+  time: "%{hour}:%{minute} %{period}"
+  am: AM
+  pm: PM
+  day: "%{month} %{day}"
+  day_year: "%{month} %{day}, %{year}"
+  day_time: "%{day}, %{time}"
+  months:
+    "1": Jan
+    "2": Feb
+    "3": Mar
+    "4": Apr
+    "5": May
+    "6": Jun
+    "7": Jul
+    "8": Aug
+    "9": Sep
+    "10": Oct
+    "11": Nov
+    "12": Dec
+  copy_code: Copy Code
+  wrap_toggle: Toggle word wrap
+  wrap_disable: Disable word wrap
+  wrap_enable: Enable word wrap
+  download_file: Download file
+  download_failed: "Couldn't save the file: %{error}"
+  image_download_failed: Download failed
+  zoom_image: "Zoom image: %{name}"
+  download_image: "Download image: %{name}"
+  download: Download
+  zoom_out: Zoom out
+  zoom_in: Zoom in
+  reset_zoom: Reset zoom
+  zoom_percent: "%{percent}%"
+  close: Close
+  open_in_shell: Open in a new shell
+  task: Task
+  image_blocked: "[Image blocked: %{alt}]"
+  system: "System:"
+  system_note:
+    interrupted: Interrupted
+    tool: Tool
+    sub_agent: Sub-agent
+    client_tool: Client tool
+    task_completed: "%{kind} %{id} completed"
+    task_failed: "%{kind} %{id} failed"
+    task_cancelled: "%{kind} %{id} cancelled"
+    background_completed: Background task completed
+    background_failed: Background task failed
+    background_cancelled: Background task cancelled
+    background_finished: Background task finished
+    timer_fired: "Timer %{id} fired"
+    terminal_idle: "Terminal %{id} idle"
+  worked_for: "Worked for %{duration}"
+  interrupted: Interrupted
+  worked: Worked
+  milliseconds: "%{count}ms"
+  seconds: "%{count}s"
+  minutes: "%{minutes}m"
+  minutes_seconds: "%{minutes}m %{seconds}s"
+  hours: "%{hours}h"
+  hours_minutes: "%{hours}h %{minutes}m"
+  run_separator: ", "
+  run_shell_one: "ran %{count} shell command"
+  run_shell_other: "ran %{count} shell commands"
+  run_list_one: "listed %{count} directory"
+  run_list_other: "listed %{count} directories"
+  run_read_one: "read %{count} file"
+  run_read_other: "read %{count} files"
+  run_edit_one: "edited %{count} file"
+  run_edit_other: "edited %{count} files"
+  run_search_one: "ran %{count} search"
+  run_search_other: "ran %{count} searches"
+  called_other_one: "called %{count} other tool"
+  called_other_other: "called %{count} other tools"
+  called_tools_one: "Called %{count} tool"
+  called_tools_other: "Called %{count} tools"
+  more_lines_one: "+%{count} line"
+  more_lines_other: "+%{count} lines"
+  tool:
+    view: Tool call view
+    fields: Fields
+    raw: Raw
+    input: Input
+    result: Result
+    copy_input: Copy input
+    copy_result: Copy result
+    command: command
+    output: output
+    copy_command: Copy command
+    copy_output: Copy output
+    copied: Copied
+    wrap_disable: Disable word wrap
+    wrap_enable: Enable word wrap
+    no_output_shell: (no output)
+    no_output: No output
+    exit_code: "exit %{code}"
+    status_timed_out: timed out
+    status_failed: failed
+    status_cancelled: cancelled
+    status_running: running
+    status_no_output: no output recorded
+    cancelled: Tool was cancelled before output arrived.
+    no_output_recorded: No output was recorded for this tool call.
+    failed_before_output: Tool did not return output before the response failed.
+    waiting: Waiting for output
+    waiting_for: "Waiting for output for %{duration}"
+    none: None
+    "yes": "Yes"
+    "no": "No"
+    list_more: "and %{count} more"
+    diff: Diff
+    no_diff: No diff recorded for this edit.
+    not_applied: "Requested change, not applied:"
+    not_confirmed: "Requested change; the output does not confirm it applied:"
+    edit_failed_empty: The edit failed with no output.
+    new_file: " (new file)"
+    whole_file: " (whole file written)"
+    each_match: " (each match)"
+    empty_file: empty file
+    no_line_changes: no line changes
+    copy_diff: Copy diff
+    copy_file: Copy file
+  large:
+    expand: Expand
+    collapse: Collapse
+    more_not_shown: "… [%{count} more characters not shown]"
+    show_full_prompt: "Show full prompt (%{count} chars)"
+    collapse_prompt: Collapse prompt
+    output_preview: "Previewing output (%{lines} / %{chars} shown; %{hidden})"
+    output_full: "Showing full output (%{lines} / %{chars})"
+    hidden: "%{what} hidden"
+    hidden_separator: ", "
+    lines_one: "%{count} line"
+    lines_other: "%{count} lines"
+    chars_one: "%{count} char"
+    chars_other: "%{count} chars"
+  move_session: Move session
+  add_to_project: Add to project
+  actions: Conversation actions
+  available_when_started: Available when the session starts
+  agent_info: Agent tools and policies
+  view_toggle: Switch between chat and terminal
+  chat_view: Chat view
+  terminal_view: Terminal view
+  expand_panel: Expand right panel
+  collapse_panel: Collapse right panel
+  approval:
+    required: Approval required
+    approve: Approve
+    reject: Reject
+    approved: Approved
+    rejected: Rejected
+    cancelled: Cancelled
+    expired: Prompt expired
+    expired_hint: Nobody answered before the agent stopped waiting. Send a message to continue.
+    elsewhere: Resolved elsewhere
+    elsewhere_detail: "This request was answered outside this view, for example in the agent's own terminal, another tab, or the approve page."
+  question:
+    title: Claude has questions
+    title_antigravity: Antigravity needs your input
+    title_codex: Codex needs input
+    title_cursor: Cursor has questions
+    title_pi: Pi needs your input
+    title_devin: Devin needs your input
+    progress: "Question %{n} of %{total}:"
+    own_placeholder: Type something
+    own_label: Custom answer
+    own_select: Select custom answer
+    prev: Prev
+    next: Next
+    submit: Submit
+    cancel: Cancel
+    blocked: Answer question %{n} to submit
+    blocked_header: Answer question %{n} (%{header}) to submit
+    submitted: Submitted
+    secret: "••••••"
+  terminal_wait:
+    permission_prompt: Waiting for your approval in the agent's terminal.
+    dialog_open: Waiting on a dialog in the terminal.
+    terminal_prompt: Something in the agent's terminal may need your input.
+    other: Waiting for you in the agent's terminal (%{reason}).
+    open_view_to_respond: Open the Terminal view to respond.
+    open_view_to_check: Open the Terminal view to check.
+    open_tab_to_respond: Open the terminal tab to respond.
+  working_labels:
+    working: Working…
+    cooking: Cooking…
+    crunching: Crunching…
+    tinkering: Tinkering…
+    pondering: Pondering…
+    brewing: Brewing…
+    noodling: Noodling…
+    wrangling: Wrangling…
+    conjuring: Conjuring…
+    assembling: Assembling…
+    percolating: Percolating…
+    untangling: Untangling…
+    scheming: Scheming…
+    finagling: Finagling…
+    whirring: Whirring…
+    puzzling: Puzzling…
+terminal:
+  starting_up: Starting up…
+  connects_automatically: The terminal will connect automatically.
+  connecting: Connecting…
+  reconnecting: Reconnecting…
+  bridge_closed: "Bridge closed: %{reason}"
+  bridge_error: Bridge error
+  closed_code: code %{code}
+  read_only: Read-only
+  denied: "You don't have permission to open this terminal."
+  no_terminals: No terminals available.
+  unavailable: Agent terminal unavailable.
+  harness_off: The harness is not running.
+  resume_to_reconnect: Resume the session to reconnect the terminal.
+  resume: Resume session
+  resuming: Resuming…
+  resume_failed: "Couldn't resume session: %{message}"
+  starting_up_label: Terminal is starting up…
+  copy_title: Allow copying from terminals?
+  copy_description: Your selection hasn’t been copied yet. Allowing copying also lets terminal programs silently replace your clipboard with text or commands you didn’t intend to paste.
+  copy_remember: Remember my choice
+  copy_change_in_settings: Change this in Settings → General.
+  copy_while_open: Allow or Block will apply only while this terminal stays open.
+  copy_allow: Allow copying
+  copy_allow_session: Allow for this session
+  copy_once: Copy once
+  copy_block: Block
+  copy_dismiss: Dismiss clipboard request
+  copy_blocked: Copying from this terminal is blocked.
+  copied: Copied from terminal.
+switcher:
+  heading: Recent sessions
+  hint: Press Tab to cycle · Release Ctrl to switch · Esc to cancel
+  current: Current session
+sub_agents:
+  panel: Agents
+  list_view: List view
+  graph_view: Graph view
+  loading: Loading…
+  failed: Failed to load agents.
+  empty: This session has no sub-agents.
+  main: main
+  sub_agent: Sub-agent
+  launching: Launching
+  working: Working
+  needs_response: Needs response
+  done: Done
+  failed_status: Failed
+  disconnected: Disconnected
+  idle: Idle
+  status_details: "%{status}: %{details}"
+  expand: Expand subagents
+  collapse: Collapse subagents
+  pill_one: "1 sub-agent: %{parts}"
+  pill_many: "%{count} sub-agents: %{parts}"
+  pill_active: "%{count} active"
+  pill_awaiting: "%{count} awaiting input"
+  pill_disconnected: "%{count} disconnected"
+  pill_failed_one: "%{count} needs attention"
+  pill_failed_many: "%{count} need attention"
+  requested_by: Requested by sub-agent
+  requested_by_unknown: Requested by a
+  requested_link: sub-agent
+  tray: Chatting with sub-agent
+  back_to_parent: Back to parent session
+  zoom_in: Zoom in
+  zoom_out: Zoom out
+  fit_view: Fit view
+  graph_node: "%{name}, %{status}"
+  graph_child: "%{name}, %{status}, delegated by %{parent}"
+changes:
+  other_files: Other files
+  group: "%{name}, %{count} changed files"
+  title: Changes
+  tab_count: "Changes %{count} changed"
+  uncommitted: Uncommitted changes
+  refresh: Refresh files
+  search_label: Search changed files
+  search_placeholder: Find changed files by name
+  sort_files: Sort files
+  sort_label: "Sort: %{sort}"
+  sort_filename: Filename
+  sort_last_edited: Last edited
+  sort_size: Size
+  sort_type: Type
+  hidden_tip_one: 1 file in hidden directories. Click to show.
+  hidden_tip_other: "%{count} files in hidden directories. Click to show."
+  show_hidden: Show hidden files
+  hide_hidden: Hide hidden files
+  loading: Loading…
+  empty: No workspace changes yet
+  not_git: This workspace isn't a Git repository. Only files the agent wrote with its write or edit tools are listed.
+  no_match: "No changed files match \"%{query}\""
+  all_hidden: All changes are in hidden files.
+  some_hidden_one: 1 file hidden.
+  some_hidden_other: "%{count} files hidden."
+  click_to_show: Click to show
+  asleep_badge: Asleep
+  asleep_title: Agent is asleep
+  asleep_body: Send a message in the chat to reconnect.
+  failed_title: Diff Unavailable
+  failed_body: Couldn't load the changed files.
+  try_again: Try Again
+  added: Added
+  modified: Modified
+  deleted: Deleted
+  lines: "%{added} added, %{removed} removed"
+  previous: Previous file
+  next: Next file
+  loading_diff: Loading diff…
+  failed_to_load: "Failed to load: %{message}"
+  binary: Preview not available for binary files.
+  too_large: Too large to compare
+  unavailable: Original content unavailable
+  scope_label: Change compared revisions
+  scope_branch: All branch changes
+  scope_uncommitted_hint: Your working copy against the last commit
+  scope_branch_hint: "Everything since this branch left %{reference}"
+  scope_commit: "Commit %{sha}"
+  tab_commits: Commits
+  tab_changes: Changes
+  sections: Diffs
+  back_to_commits: Commits
+  commits_loading: Listing this branch's commits…
+  commits_failed: Couldn't list this branch's commits.
+  commits_empty: "This branch has no commits of its own since it left %{reference}."
+  commits_truncated: "Showing the newest 200 commits since this branch left %{reference}."
+  default_branch: the default branch
+  comparing_branch: Comparing with the branch point…
+  comparing: Comparing…
+  comparison_unavailable: Comparison Unavailable
+  commit_unavailable_title: Commit Changes Unavailable
+  commit_unavailable: Couldn't read this commit's changes.
+  branch_clean: "There are no changes compared with %{reference}."
+  commit_clean: This commit doesn't change any files.
+  comparison_changed: This comparison changed. Refresh to compare it again.
+  problem_not_git: This workspace isn't a Git repository.
+  problem_no_commits: No commits yet.
+  problem_no_default_branch: "This repository's remote has no default branch set (`git remote set-head origin --auto` sets it)."
+  problem_no_branch_point: "No branch point with %{reference}."
+  problem_no_branch_point_shallow: "No branch point with %{reference} (the clone may be shallow)."
+  problem_multiple_repositories: Branch point works for a single Git repository.
+  problem_partial_clone: This partial clone needs Git 2.44 or later to compare with the branch point.
+  problem_timeout: Comparing took too long.
+  problem_missing_object: The branch point isn't available in this clone.
+  problem_too_many_files: More than 10,000 changed files.
+  problem_listing_too_large: Too many changes to list here (the change list is larger than 8 MB).
+  problem_git_unavailable: Git isn't available on this session's machine.
+  problem_other: Couldn't compare with the branch point.
+  not_served: "Comparing with the branch point: Not available on this host yet."
+  commits_not_served: "This branch's commits: Not available on this host yet."
+  ago_now: now
+  ago_minutes: "%{count}m"
+  ago_hours: "%{count}h"
+  ago_days: "%{count}d"
+  ago_weeks: "%{count}w"
+  ago_months: "%{count}mo"
+  ago_years: "%{count}y"

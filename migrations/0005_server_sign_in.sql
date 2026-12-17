@@ -1,0 +1,2 @@
+ALTER TABLE server ADD COLUMN username TEXT;
+ALTER TABLE server ADD COLUMN grant_in_keychain INTEGER NOT NULL DEFAULT 0;

@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST -H 'content-type: application/json' --data '{"action":"accept","content":{"What should the banner say while the client refetches after a 45 s stall?":"Reconnecting…","Which sections should mention partial output?":["FAQ","Troubleshooting"]}}' 'http://127.0.0.1:7090/v1/sessions/75be84d6437c47c6b21f2c8d6ae955c5/elicitations/elicit_6a93df9f16445ab203ef1fcaa148e016/resolve' (repeat after the web UI's accept; omnigent 0.24.0, 2026-12-13)
+HTTP/1.1 202 Accepted
+date: Sun, 13 Dec 2026 20:22:55 GMT
+server: uvicorn
+content-length: 16
+content-type: application/json
+x-request-id: 28169c350b7a4345b6c86dd733923bb5
+
+{"queued":false}

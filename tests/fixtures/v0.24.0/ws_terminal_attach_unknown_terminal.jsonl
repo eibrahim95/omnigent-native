@@ -1,0 +1,5 @@
+# [ran] ws_attach_capture.py ws_terminal_attach_unknown_terminal.jsonl ws://127.0.0.1:7170/v1/sessions/0cf3037401794f24a7f5b0b9201bc6c3/resources/terminals/terminal_nope_main/attach resize:80x24 wait:3 close (terminal id that does not exist on a live claude-native session) (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-15)
+{"t": 10, "dir": "in", "kind": "handshake", "status": 101}
+{"t": 10, "dir": "out", "kind": "text", "text": "{\"type\":\"resize\",\"cols\":80,\"rows\":24}"}
+{"t": 16, "dir": "in", "kind": "close", "code": 4404, "reason": "terminal resource not found or not running", "sent_code": 4404, "close_rcvd_then_sent": true}
+# t=16 socket already closed; skipped remaining steps from 'close'

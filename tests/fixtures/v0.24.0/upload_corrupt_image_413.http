@@ -1,0 +1,9 @@
+# [ran] curl -sS -i -X POST 'http://127.0.0.1:6970/v1/sessions/681d005716ab4cd7b3c5e601a1e7dda5/resources/files' -H Expect: -F file=@corrupt.png;type=image/png (omnigent 0.24.0, header mode + OMNIGENT_LOCAL_SINGLE_USER=1, 2026-12-12)
+HTTP/1.1 413 Request Entity Too Large
+date: Sat, 12 Dec 2026 20:36:25 GMT
+server: uvicorn
+content-length: 45
+content-type: application/json
+x-request-id: 69a257ac38b94f42b3c26fa2b717d533
+
+{"detail":"the file is not a readable image"}
