@@ -121,7 +121,11 @@ impl FixtureServer {
     }
 
     /// From now on, a request to `path` is recorded at once but answered
-    /// only after the returned gate is released.
+    /// only after the returned gate is released. The GPUI test scheduler
+    /// runs `cx.background_spawn` inline, so only hold a route read off it
+    /// (on a named thread, as the approval resolve POST is): driving the
+    /// page while it reads a held path blocks the test thread until the
+    /// client's request timeout.
     pub fn hold(&self, path: &str) -> Gate {
         let gate = Gate::default();
         self.holds
