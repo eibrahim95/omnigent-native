@@ -11,5 +11,4 @@
 
 ### Bug Fixes
 
-* preserve test fixture bytes on Windows ([ad48053](https://github.com/eibrahim95/omnigent-native/commit/ad480536e82e100625b19b79e0ffadff8ace917b))
 * preserve test fixture bytes on Windows ([d927fd7](https://github.com/eibrahim95/omnigent-native/commit/d927fd76811c02a8c182fe7bfbbd210603fa4d02))
