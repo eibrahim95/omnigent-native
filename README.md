@@ -23,7 +23,17 @@ The screenshots use sample sessions from development builds.
 
 ## Getting started
 
-This client is under active development. Linux is the primary platform. [Windows](docs/windows.md) is best-effort, and macOS is unverified. Only Linux has a packaging script.
+This client is under active development. Linux is the primary platform. [Windows](docs/windows.md) is best-effort, and macOS is experimental.
+
+Look for packaged builds on [GitHub Releases](https://github.com/eibrahim95/omnigent-native/releases). Download the asset for your platform, not GitHub's source archive:
+
+| Platform | Asset | Install |
+|---|---|---|
+| Linux x86_64 | `linux-x86_64.tar.gz` | Extract and run `./install.sh` inside the extracted folder. |
+| Windows x64 | `windows-x86_64.zip` | Extract and run `omnigent_native.exe`. |
+| macOS Apple Silicon | `macos-aarch64.dmg` | Open the disk image and drag Omnigent to Applications. |
+
+Each release includes `SHA256SUMS`. Windows builds are unsigned. macOS builds are ad-hoc signed, not Developer ID signed or notarized. SmartScreen or Gatekeeper may block them.
 
 You’ll need a separate Omnigent server. The client targets **v0.24.0**. If you already have that version installed, start a local server in a separate terminal.
 
@@ -77,7 +87,7 @@ tar -xzf dist/omnigent-native-*-linux-*.tar.gz
 ./omnigent-native-*/install.sh
 ```
 
-`install.sh` copies the binary to `~/.local/bin` and the desktop entry and icon to `~/.local/share`. macOS and Windows packages are not built yet.
+`install.sh` copies the binary to `~/.local/bin` and the desktop entry and icon to `~/.local/share`. See [Releasing](docs/releasing.md) for the other packaging commands and the release process.
 
 ## Contributing
 

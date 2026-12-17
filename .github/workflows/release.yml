@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        if: github.event_name == 'push'
+      - name: Build without publishing
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "Testing packages at $GITHUB_SHA"
+
+  package:
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' || needs.prepare.outputs.created == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # A draft need not have a tag ref yet.
+          ref: ${{ needs.prepare.outputs.sha || github.sha }}
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+      - name: Install GPUI system libraries
+        if: runner.os == 'Linux'
+        run: bash .github/install-linux-deps.sh
+      - uses: taiki-e/install-action@v2
+        if: runner.os == 'Linux'
+        with:
+          tool: just
+      - name: Package Linux
+        if: runner.os == 'Linux'
+        run: just package
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        run: ./packaging/windows/package.ps1
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        run: bash packaging/macos/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  collect:
+    needs: [prepare, package]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: dist
+      - name: Verify package set and generate checksums
+        working-directory: dist
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          linux=(omnigent-native-*-linux-x86_64.tar.gz)
+          name=${linux[0]%-linux-x86_64.tar.gz}
+          version=${name#omnigent-native-}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ -z "$TAG" || "$TAG" == "v$version" ]]
+          sha256sum "$name-linux-x86_64.tar.gz" "$name-windows-x86_64.zip" \
+            "$name-macos-aarch64.dmg" > SHA256SUMS
+          cat SHA256SUMS
+      - name: Publish complete draft
+        if: needs.prepare.outputs.created == 'true'
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          draft=$(gh release view "$TAG" --json isDraft,targetCommitish --jq 'select(.isDraft) | .targetCommitish')
+          [[ -n "$SHA" && "$draft" == "$SHA" ]]
+          name="omnigent-native-${TAG#v}"
+          gh release upload "$TAG" --clobber SHA256SUMS "$name-linux-x86_64.tar.gz" \
+            "$name-windows-x86_64.zip" "$name-macos-aarch64.dmg"
+          gh release edit "$TAG" --draft=false
