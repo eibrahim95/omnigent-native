@@ -38,6 +38,8 @@ package:
     trap 'rm -rf "$stage"' EXIT
     mkdir -p "$stage/$name" dist
     cp target/release/omnigent_native "$stage/$name/"
+    reported=$("$stage/$name/omnigent_native" --version)
+    test "$reported" = "omnigent_native $version"
     cp packaging/linux/* "$stage/$name/"
     cp LICENSE THIRD_PARTY_NOTICES.md "$stage/$name/"
     cp assets/fonts/adwaita-sans/LICENSE "$stage/$name/LICENSE-ADWAITA-SANS"

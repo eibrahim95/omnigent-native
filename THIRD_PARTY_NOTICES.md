@@ -5,7 +5,7 @@
 Copyright 2026 Databricks, Inc. The reference version is
 [Omnigent v0.24.0](https://github.com/omnigent-ai/omnigent/tree/v0.24.0)
 under Apache-2.0. The license text is in `packaging/linux/LICENSE-OMNIGENT`
-in the source tree and `LICENSE-OMNIGENT` in the Linux archive.
+in the source tree and `LICENSE-OMNIGENT` in each package.
 
 The client uses Omnigent interface assets, including the connection logos,
 wordmark, agent bundle icon, Otto, and background glow. Otto was converted
@@ -27,14 +27,14 @@ coding and design guides in `.agents/skills/gpui-kit` and
 The client uses [Lucide](https://lucide.dev/) icons through GPUI Kit
 and additional SVG files. The ISC and MIT notices for Lucide and Feather
 are in `packaging/linux/LICENSE-LUCIDE` in the source tree and
-`LICENSE-LUCIDE` in the Linux archive.
+`LICENSE-LUCIDE` in each package.
 
 ## Adwaita Sans
 
 The Linux binary embeds static SemiBold and Bold instances of Adwaita Sans.
 The copyright notices and SIL Open Font License 1.1 are in
 `assets/fonts/adwaita-sans/LICENSE` in the source tree and
-`LICENSE-ADWAITA-SANS` in the Linux archive.
+`LICENSE-ADWAITA-SANS` in each package.
 
 ## Rust dependencies
 
