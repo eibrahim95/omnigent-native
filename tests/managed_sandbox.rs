@@ -452,8 +452,9 @@ fn start_on_a_sandbox_creates_once_with_the_message_and_follows_the_launch(
             .is_some_and(|kind| kind.starts_with("application/json"))
     );
 
+    let pending = format!("transcript-row-{LAUNCHED_PENDING}");
     assert_eq!(
-        label(&harness, &format!("transcript-row-{LAUNCHED_PENDING}"), cx).as_deref(),
+        label(&harness, &pending, cx).as_deref(),
         Some(PROMPT),
         "the message waits on screen while the sandbox launches"
     );
@@ -475,13 +476,13 @@ fn start_on_a_sandbox_creates_once_with_the_message_and_follows_the_launch(
     settle(&harness, cx, |harness, cx| {
         stage(harness, cx).as_deref() == Some("Starting agent…")
     });
-    send_events(&harness, LAUNCHED, ready, 6..9, cx);
+    send_events(&harness, LAUNCHED, ready, 6..8, cx);
     settle(&harness, cx, |harness, cx| stage(harness, cx).is_none());
-    assert!(!shown(
-        &harness,
-        &format!("transcript-row-{LAUNCHED_PENDING}"),
-        cx
-    ));
+    assert!(shown(&harness, &pending, cx));
+
+    // session.input.consumed can arrive in a later frame than sandbox readiness.
+    send_events(&harness, LAUNCHED, ready, 8..9, cx);
+    settle(&harness, cx, |harness, cx| !shown(harness, &pending, cx));
     assert!(!shown(&harness, "transcript-sandbox-failed", cx));
     no_events_posted(&harness, LAUNCHED);
     assert_eq!(creates(&harness).len(), 1);
