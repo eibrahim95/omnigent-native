@@ -1126,8 +1126,11 @@ fn a_page_for_a_session_no_longer_open_is_dropped(cx: &mut TestAppContext) {
 fn end_stream_until_read_again(harness: &Harness, cx: &mut TestAppContext) {
     let slim = support::slim_path(SESSION);
     let reads = harness.server.requests_to(&slim).len();
+    let start = cx.executor().now();
     send(harness, &["data: [DONE]\n\n".to_owned()]);
+    let mut loops = 0;
     for _ in 0..10_000 {
+        loops += 1;
         if harness.server.requests_to(&slim).len() > reads {
             break;
         }
@@ -1143,6 +1146,13 @@ fn end_stream_until_read_again(harness: &Harness, cx: &mut TestAppContext) {
         std::thread::sleep(Duration::from_millis(1));
         while harness.server.requests_to(&slim).len() == reads && cx.executor().tick() {}
     }
+    eprintln!(
+        "DBG end_stream loops={loops} fake={:?} reads={} old={:?} loading={:?}",
+        cx.executor().now().saturating_duration_since(start),
+        harness.server.requests_to(&slim).len(),
+        older_requests(harness),
+        loading_row(harness, cx)
+    );
     assert_eq!(
         harness.server.requests_to(&slim).len(),
         reads + 1,
@@ -1202,9 +1212,22 @@ fn a_page_whose_cursor_the_new_reading_no_longer_holds_is_dropped(cx: &mut TestA
         .server
         .set_json(&support::newest_page_path(SESSION), &newest);
     end_stream_until_read_again(&harness, cx);
+    eprintln!("DBG before press {:?}", older_requests(&harness));
     press(&harness, "home", cx);
-    for _ in 0..3 {
+    eprintln!(
+        "DBG after press {:?} loading={:?} view={:?}",
+        older_requests(&harness),
+        loading_row(&harness, cx),
+        in_view(&harness, cx).first().map(|(l, _)| l.clone())
+    );
+    for i in 0..3 {
         finish(&harness, cx);
+        eprintln!(
+            "DBG finish {i} {:?} loading={:?} view={:?}",
+            older_requests(&harness),
+            loading_row(&harness, cx),
+            in_view(&harness, cx).first().map(|(l, _)| l.clone())
+        );
     }
     assert_eq!(older_requests(&harness), [CURSORS[0], CURSORS[1]]);
     let top = in_view(&harness, cx);
