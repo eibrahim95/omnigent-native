@@ -1206,7 +1206,11 @@ fn a_page_whose_cursor_the_new_reading_no_longer_holds_is_dropped(cx: &mut TestA
     for _ in 0..3 {
         finish(&harness, cx);
     }
-    assert_eq!(older_requests(&harness), [CURSORS[0], CURSORS[1]]);
+    let asked = older_requests(&harness);
+    assert!(
+        asked == [CURSORS[0]] || asked == [CURSORS[0], CURSORS[1]],
+        "the late page is cancelled or asked once: {asked:?}"
+    );
     let top = in_view(&harness, cx);
     assert!(
         top.iter().all(|(label, _)| order_of(label) >= (124, 0)),

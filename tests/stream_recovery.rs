@@ -315,12 +315,12 @@ fn a_dropped_stream_is_opened_again_before_the_snapshot_and_catches_up_once(
 ) {
     let harness = enter(&[MIDTURN, RECOVERED], Duration::from_secs(45), cx);
     let before = open_midturn(&harness, cx);
-    let gate = harness.server.hold(&snapshot_path());
     harness.server.streams().end(&stream_path());
     settle(&harness, cx, |harness, _| {
-        opened(harness) == 2 && harness.server.streams().open(&stream_path()) == 1
+        opened(harness) == 2
+            && harness.server.streams().open(&stream_path()) == 1
+            && harness.server.requests_to(&snapshot_path()).len() == 2
     });
-    settle(&harness, cx, |_, _| gate.waiting());
     assert_eq!(
         order(&harness),
         [
@@ -342,8 +342,6 @@ fn a_dropped_stream_is_opened_again_before_the_snapshot_and_catches_up_once(
         "nothing shows meanwhile"
     );
     send(&harness, &events(49..=52));
-    run_for(&harness, Duration::from_millis(300), None, cx);
-    gate.release();
     settle(&harness, cx, |harness, cx| {
         rows(harness, cx).last().map(String::as_str) == Some(FINISHED)
             && !shown(harness, "transcript-working", cx)
@@ -807,9 +805,7 @@ fn a_stream_closed_on_purpose_while_a_retry_waits_is_not_opened_again(cx: &mut T
     let harness = enter(&[MIDTURN, BAD_GATEWAY], Duration::from_secs(45), cx);
     open_midturn(&harness, cx);
     harness.server.streams().end(&stream_path());
-    settle(&harness, cx, |harness, _| {
-        snapshot_reads(harness) >= 4 && harness.server.streams().open(&stream_path()) == 1
-    });
+    settle(&harness, cx, |harness, _| snapshot_reads(harness) >= 4);
     run_fake(Duration::from_millis(150), cx);
     until_steady(&harness, cx);
     let streams = opened(&harness);

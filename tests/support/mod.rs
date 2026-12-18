@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use omnigent_native::browser_sign_in::{Browser, BrowserError};
 use rustls::pki_types::pem::PemObject as _;
@@ -121,7 +121,11 @@ impl FixtureServer {
     }
 
     /// From now on, a request to `path` is recorded at once but answered
-    /// only after the returned gate is released.
+    /// only after the returned gate is released. The GPUI test scheduler
+    /// runs `cx.background_spawn` inline, so only hold a route read off it
+    /// (on a named thread, as the approval resolve POST is): driving the
+    /// page while it reads a held path blocks the test thread until the
+    /// client's request timeout.
     pub fn hold(&self, path: &str) -> Gate {
         let gate = Gate::default();
         self.holds
@@ -828,6 +832,25 @@ impl UpdatesStub {
                             reason: reason.into(),
                         }))
                         .ok();
+                    socket.flush().ok();
+                    let deadline = Instant::now() + Duration::from_secs(5);
+                    loop {
+                        match socket.read() {
+                            Ok(Message::Close(_)) => break,
+                            Ok(_) => {}
+                            Err(tungstenite::Error::Io(error))
+                                if matches!(
+                                    error.kind(),
+                                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+                                ) =>
+                            {
+                                if Instant::now() >= deadline {
+                                    break;
+                                }
+                            }
+                            Err(_) => break,
+                        }
+                    }
                     socket.flush().ok();
                     break;
                 }
