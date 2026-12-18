@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use omnigent_native::browser_sign_in::{Browser, BrowserError};
 use rustls::pki_types::pem::PemObject as _;
@@ -832,6 +832,25 @@ impl UpdatesStub {
                             reason: reason.into(),
                         }))
                         .ok();
+                    socket.flush().ok();
+                    let deadline = Instant::now() + Duration::from_secs(5);
+                    loop {
+                        match socket.read() {
+                            Ok(Message::Close(_)) => break,
+                            Ok(_) => {}
+                            Err(tungstenite::Error::Io(error))
+                                if matches!(
+                                    error.kind(),
+                                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+                                ) =>
+                            {
+                                if Instant::now() >= deadline {
+                                    break;
+                                }
+                            }
+                            Err(_) => break,
+                        }
+                    }
                     socket.flush().ok();
                     break;
                 }
