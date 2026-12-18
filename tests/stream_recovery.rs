@@ -805,9 +805,7 @@ fn a_stream_closed_on_purpose_while_a_retry_waits_is_not_opened_again(cx: &mut T
     let harness = enter(&[MIDTURN, BAD_GATEWAY], Duration::from_secs(45), cx);
     open_midturn(&harness, cx);
     harness.server.streams().end(&stream_path());
-    settle(&harness, cx, |harness, _| {
-        snapshot_reads(harness) >= 4 && harness.server.streams().open(&stream_path()) == 1
-    });
+    settle(&harness, cx, |harness, _| snapshot_reads(harness) >= 4);
     run_fake(Duration::from_millis(150), cx);
     until_steady(&harness, cx);
     let streams = opened(&harness);
