@@ -151,6 +151,7 @@ jobs:
         run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
 
       - name: Set up WSL (WSL 1, Ubuntu 24.04)
+        id: wsl
         if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
         uses: Vampire/setup-wsl@v7
         with:
@@ -159,14 +160,16 @@ jobs:
           additional-packages: curl ca-certificates
 
       - name: Install Omnigent ${{ env.OMNIGENT_VERSION }} in WSL
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
+        id: install
+        if: ${{ !cancelled() && steps.wsl.outcome == 'success' }}
         shell: wsl-bash {0}
         run: |
           set -euo pipefail
           echo "pwd: $(pwd); evidence: $EVIDENCE_DIR"
           mkdir -p /root/omni/home /root/omni/data /root/omni/config
           cd /root/omni
-          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/root/omni/bin INSTALLER_NO_MODIFY_PATH=1 sh
+          # uv 0.14.0 fails to rename distribution cache entries under WSL 1.
+          curl -LsSf https://astral.sh/uv/0.13.17/install.sh | env UV_INSTALL_DIR=/root/omni/bin INSTALLER_NO_MODIFY_PATH=1 sh
           export PATH=/root/omni/bin:$PATH
           uv venv --python 3.12 venv
           VIRTUAL_ENV=/root/omni/venv uv pip install "omnigent==$OMNIGENT_VERSION"
@@ -198,7 +201,7 @@ jobs:
 
       - name: Start the server in WSL and check /v1/info from Windows
         id: server
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.connect }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           $ev = Join-Path $env:EVIDENCE evidence.txt
           # A WSL 1 background task: it keeps running after this wsl.exe exits,
