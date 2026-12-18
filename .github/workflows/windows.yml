@@ -166,7 +166,9 @@ jobs:
           echo "pwd: $(pwd); evidence: $EVIDENCE_DIR"
           mkdir -p /root/omni/home /root/omni/data /root/omni/config
           cd /root/omni
-          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/root/omni/bin INSTALLER_NO_MODIFY_PATH=1 sh
+          # uv 0.14 cannot move a package into its cache in WSL 1 (certifi:
+          # permission denied on rename).
+          curl -LsSf https://astral.sh/uv/0.13.17/install.sh | env UV_INSTALL_DIR=/root/omni/bin INSTALLER_NO_MODIFY_PATH=1 sh
           export PATH=/root/omni/bin:$PATH
           uv venv --python 3.12 venv
           VIRTUAL_ENV=/root/omni/venv uv pip install "omnigent==$OMNIGENT_VERSION"
