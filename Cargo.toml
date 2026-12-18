@@ -1,6 +1,6 @@
 [package]
 name = "omnigent_native"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Unofficial native desktop client for Omnigent, built with Rust and GPUI"
 repository = "https://github.com/eibrahim95/omnigent-native"
